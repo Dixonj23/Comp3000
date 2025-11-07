@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using UnityEngine.InputSystem; // NEW: Input System
+using UnityEngine.InputSystem; 
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -20,7 +20,6 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector] public float sprintSpeed;
 
     [Header("Keybinds (legacy, Space only)")]
-    // Note: kept for inspector compatibility, but handled via the new Input System below.
     public KeyCode jumpKey = KeyCode.Space;
 
     [Header("Ground Check")]
@@ -58,7 +57,7 @@ public class PlayerMovement : MonoBehaviour
         ReadInput_NewInputSystem();
         SpeedControl();
 
-        // handle drag (using your existing linearDamping field)
+        // handle drag 
         if (grounded)
             rb.linearDamping = groundDrag;
         else
@@ -70,7 +69,6 @@ public class PlayerMovement : MonoBehaviour
         MovePlayer();
     }
 
-    // --- NEW INPUT SYSTEM REPLACEMENT FOR MyInput() ---
     private void ReadInput_NewInputSystem()
     {
         horizontalInput = 0f;
@@ -86,7 +84,7 @@ public class PlayerMovement : MonoBehaviour
             if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) verticalInput -= 1f;
         }
 
-        // Gamepad — left stick (optional; overrides if stronger magnitude)
+        // Gamepad — left stick 
         if (Gamepad.current != null)
         {
             Vector2 stick = Gamepad.current.leftStick.ReadValue();
@@ -94,11 +92,11 @@ public class PlayerMovement : MonoBehaviour
             if (Mathf.Abs(stick.y) > Mathf.Abs(verticalInput)) verticalInput = stick.y;
         }
 
-        // normalize digital inputs to -1/0/1 (keeps analog from gamepad as-is)
+        // normalize digital inputs to -1/0/1 
         horizontalInput = Mathf.Clamp(horizontalInput, -1f, 1f);
         verticalInput = Mathf.Clamp(verticalInput, -1f, 1f);
 
-        // Jump (Space or gamepad south button)
+        // Jump 
         bool jumpPressed = IsJumpPressed();
 
         if (jumpPressed && readyToJump && grounded)
@@ -111,7 +109,6 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    // Map your legacy KeyCode (Space) + support gamepad "south" (A/Cross)
     private bool IsJumpPressed()
     {
         bool kbPressed = false;
