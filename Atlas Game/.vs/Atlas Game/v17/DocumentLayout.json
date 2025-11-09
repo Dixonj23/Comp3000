@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\scripts\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\scripts\\player\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\thirdpersoncam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\thirdpersoncam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\scripts\\player\\playermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\playermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\input\\inputmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\input\\inputmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -24,26 +28,39 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "PlayerMovement.cs",
-              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\PlayerMovement.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerMovement.cs",
-              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\PlayerMovement.cs",
-              "RelativeToolTip": "Assets\\Scripts\\PlayerMovement.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAfAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Player\\PlayerMovement.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\PlayerMovement.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Player\\PlayerMovement.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Player\\PlayerMovement.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-05T21:26:24.312Z",
+              "WhenOpened": "2025-11-09T12:51:17.932Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "InputManager.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Input\\InputManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Input\\InputManager.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Input\\InputManager.cs",
+              "RelativeToolTip": "Assets\\Input\\InputManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T12:49:56.792Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "ThirdPersonCam.cs",
-              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\ThirdPersonCam.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\ThirdPersonCam.cs",
-              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\ThirdPersonCam.cs",
-              "RelativeToolTip": "Assets\\Scripts\\ThirdPersonCam.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAABAAAAAAAAAAA==",
+              "Title": "PlayerManager.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Player\\PlayerManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\PlayerManager.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Player\\PlayerManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Player\\PlayerManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-05T21:18:01.967Z",
+              "WhenOpened": "2025-11-09T12:48:12.132Z",
               "EditorCaption": ""
             }
           ]

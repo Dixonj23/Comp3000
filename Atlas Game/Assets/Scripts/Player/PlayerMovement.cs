@@ -19,7 +19,9 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector] public float walkSpeed;
     [HideInInspector] public float sprintSpeed;
 
-    [Header("Keybinds (legacy, Space only)")]
+    [Header("Keybinds")]
+    InputManager inputManager;
+    PlayerControls playerControls;
     public KeyCode jumpKey = KeyCode.Space;
 
     [Header("Ground Check")]
@@ -29,12 +31,14 @@ public class PlayerMovement : MonoBehaviour
 
     public Transform orientation;
 
-    float horizontalInput;
-    float verticalInput;
-
     Vector3 moveDirection;
 
     Rigidbody rb;
+
+    private void Awake()
+    {
+        inputManager = GetComponent<InputManager>();
+    }
 
     private void Start()
     {
@@ -44,8 +48,10 @@ public class PlayerMovement : MonoBehaviour
         readyToJump = true;
     }
 
-    private void Update()
+    public void HandleAllMovement()
     {
+        MovePlayer();
+
         // ground check
         grounded = Physics.Raycast(
             transform.position,
@@ -62,40 +68,11 @@ public class PlayerMovement : MonoBehaviour
             rb.linearDamping = groundDrag;
         else
             rb.linearDamping = 0;
-    }
 
-    private void FixedUpdate()
-    {
-        MovePlayer();
     }
 
     private void ReadInput_NewInputSystem()
     {
-        horizontalInput = 0f;
-        verticalInput = 0f;
-
-        // Keyboard — digital WASD/Arrows
-        if (Keyboard.current != null)
-        {
-            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontalInput -= 1f;
-            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontalInput += 1f;
-
-            if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) verticalInput += 1f;
-            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) verticalInput -= 1f;
-        }
-
-        // Gamepad — left stick 
-        if (Gamepad.current != null)
-        {
-            Vector2 stick = Gamepad.current.leftStick.ReadValue();
-            if (Mathf.Abs(stick.x) > Mathf.Abs(horizontalInput)) horizontalInput = stick.x;
-            if (Mathf.Abs(stick.y) > Mathf.Abs(verticalInput)) verticalInput = stick.y;
-        }
-
-        // normalize digital inputs to -1/0/1 
-        horizontalInput = Mathf.Clamp(horizontalInput, -1f, 1f);
-        verticalInput = Mathf.Clamp(verticalInput, -1f, 1f);
-
         // Jump 
         bool jumpPressed = IsJumpPressed();
 
@@ -128,7 +105,7 @@ public class PlayerMovement : MonoBehaviour
     private void MovePlayer()
     {
         // calculate movement direction
-        moveDirection = orientation.forward * verticalInput + orientation.right * horizontalInput;
+        moveDirection = orientation.forward * inputManager.verticalInput + orientation.right * inputManager.horizontalInput;
 
         // on ground
         if (grounded)
