@@ -3,16 +3,20 @@ using UnityEngine;
 public class InputManager : MonoBehaviour
 {
     PlayerControls playerControls;
+    PlayerMovement playerMovement;
     AnimatorManager animatorManager;
 
     public Vector2 movementInput;
-    private float moveAmount;
+    public float moveAmount;
     public float verticalInput;
     public float horizontalInput;
+
+    public bool sprint_Input;
 
     private void Awake()
     {
         animatorManager = GetComponent<AnimatorManager>();
+        playerMovement = GetComponent<PlayerMovement>();
     }
 
     private void OnEnable()
@@ -22,6 +26,8 @@ public class InputManager : MonoBehaviour
             playerControls = new PlayerControls();
 
             playerControls.PlayerMovement.Movement.performed += i => movementInput = i.ReadValue<Vector2>();
+            playerControls.PlayerActions.Sprint.performed += i => sprint_Input = true;
+            playerControls.PlayerActions.Sprint.canceled += i => sprint_Input = false;
 
         }
 
@@ -36,6 +42,7 @@ public class InputManager : MonoBehaviour
     public void HandleAllInputs()
     {
         HandleMovementInput();
+        HandleSprintingInput();
         //HandleJumpInput();
 
     }
@@ -45,6 +52,18 @@ public class InputManager : MonoBehaviour
         verticalInput = movementInput.y;
         horizontalInput = movementInput.x;
         moveAmount = Mathf.Clamp01(Mathf.Abs(horizontalInput) + Mathf.Abs(verticalInput));
-        animatorManager.UpdateAnimatorValues(0, moveAmount);
+        animatorManager.UpdateAnimatorValues(0, moveAmount, playerMovement.isSprinting);
+    }
+
+    private void HandleSprintingInput()
+    {
+        if (sprint_Input && moveAmount > 0.5f)
+        {
+            playerMovement.isSprinting = true;
+        }
+        else
+        {
+            playerMovement.isSprinting = false;
+        }
     }
 }

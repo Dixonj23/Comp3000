@@ -6,28 +6,26 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [Header("Movement")]
-    public float moveSpeed;
+    [Header("Movement Flags")]
+    public bool isSprinting;
+    public bool isGrounded;
 
-    public float groundDrag;
+    [Header("Movement speeds")]
+    public float walkSpeed = 1.5f;
+    public float runSpeed = 5f;
+    public float sprintSpeed = 7f;
 
-    public float jumpForce;
-    public float jumpCooldown;
-    public float airMultiplier;
-    bool readyToJump;
-
-    [HideInInspector] public float walkSpeed;
-    [HideInInspector] public float sprintSpeed;
-
-    [Header("Keybinds")]
+    PlayerManager playerManager;
+    AnimatorManager animatorManager;
     InputManager inputManager;
-    PlayerControls playerControls;
-    public KeyCode jumpKey = KeyCode.Space;
 
-    [Header("Ground Check")]
-    public float playerHeight;
+    [Header("Falling")]
+    public float inAirTimer;
+    public float leapingVelocity;
+    public float fallingVelocity;
+
+    public float raycastOriginOffset = 0.5f;
     public LayerMask whatIsGround;
-    bool grounded;
 
     public Transform orientation;
 
@@ -38,106 +36,96 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         inputManager = GetComponent<InputManager>();
+        playerManager = GetComponent<PlayerManager>();
+        animatorManager = GetComponent<AnimatorManager>();
     }
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
-
-        readyToJump = true;
     }
 
     public void HandleAllMovement()
     {
+        HandleFallingAndLanding();
+
+        if (playerManager.isInteracting)
+        {
+            return;
+        }
+
         MovePlayer();
 
-        // ground check
-        grounded = Physics.Raycast(
-            transform.position,
-            Vector3.down,
-            playerHeight * 0.5f + 0.3f,
-            whatIsGround
-        );
-
-        ReadInput_NewInputSystem();
-        SpeedControl();
-
-        // handle drag 
-        if (grounded)
-            rb.linearDamping = groundDrag;
-        else
-            rb.linearDamping = 0;
-
     }
-
-    private void ReadInput_NewInputSystem()
-    {
-        // Jump 
-        bool jumpPressed = IsJumpPressed();
-
-        if (jumpPressed && readyToJump && grounded)
-        {
-            readyToJump = false;
-
-            Jump();
-
-            Invoke(nameof(ResetJump), jumpCooldown);
-        }
-    }
-
-    private bool IsJumpPressed()
-    {
-        bool kbPressed = false;
-
-        if (Keyboard.current != null)
-        {
-            // Only Space is used in your script; extend as needed
-            if (jumpKey == KeyCode.Space)
-                kbPressed = Keyboard.current.spaceKey.isPressed;
-        }
-
-        bool padPressed = Gamepad.current != null && Gamepad.current.buttonSouth.isPressed;
-
-        return kbPressed || padPressed;
-    }
+ 
 
     private void MovePlayer()
     {
         // calculate movement direction
         moveDirection = orientation.forward * inputManager.verticalInput + orientation.right * inputManager.horizontalInput;
+        moveDirection.Normalize();
+        moveDirection.y = 0;
 
-        // on ground
-        if (grounded)
-            rb.AddForce(moveDirection.normalized * moveSpeed * 10f, ForceMode.Force);
-
-        // in air
-        else
-            rb.AddForce(moveDirection.normalized * moveSpeed * 10f * airMultiplier, ForceMode.Force);
-    }
-
-    private void SpeedControl()
-    {
-        Vector3 flatVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-
-        // limit velocity if needed
-        if (flatVel.magnitude > moveSpeed)
+        if (isSprinting)
         {
-            Vector3 limitedVel = flatVel.normalized * moveSpeed;
-            rb.linearVelocity = new Vector3(limitedVel.x, rb.linearVelocity.y, limitedVel.z);
+            moveDirection = moveDirection * sprintSpeed;
         }
+        else
+        {
+            if (inputManager.moveAmount >= 0.5f)
+            {
+                moveDirection = moveDirection * runSpeed;
+            }
+            else
+            {
+                moveDirection = moveDirection * walkSpeed;
+            }
+        }
+
+       
+        
+
+        Vector3 movementVelocity = moveDirection;
+        rb.linearVelocity = movementVelocity;
+        
     }
 
-    private void Jump()
+    private void HandleFallingAndLanding()
     {
-        // reset y velocity
-        rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        RaycastHit hit;
+        Vector3 raycastOrigin = transform.position;
+        raycastOrigin.y = raycastOrigin.y + raycastOriginOffset;
 
-        rb.AddForce(transform.up * jumpForce, ForceMode.Impulse);
-    }
+        if (!isGrounded)
+        {
+            if (!playerManager.isInteracting)
+            {
+                animatorManager.PlayTargetAnimation("Falling", true);
+            }
 
-    private void ResetJump()
-    {
-        readyToJump = true;
+            inAirTimer = inAirTimer + Time.deltaTime;
+            rb.AddForce(transform.forward * leapingVelocity);
+            rb.AddForce(-Vector3.up * fallingVelocity * inAirTimer);
+        }
+
+        if (Physics.SphereCast(raycastOrigin, 0.2f, -Vector3.up, out hit, 2, whatIsGround))
+        {
+            if (!isGrounded && playerManager.isInteracting && inAirTimer < 1f)
+            {
+                animatorManager.PlayTargetAnimation("Land", true);
+            }
+            else if (!isGrounded && playerManager.isInteracting && inAirTimer >= 1f)
+            {
+                animatorManager.PlayTargetAnimation("HardLand", true);
+            }
+
+                inAirTimer = 0;
+            isGrounded = true;
+        }
+        else
+        {
+            isGrounded = false;
+        }
     }
 }

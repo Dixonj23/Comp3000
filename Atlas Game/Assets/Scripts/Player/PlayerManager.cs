@@ -2,8 +2,11 @@ using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
+    public Animator animator;
     InputManager inputManager;
     PlayerMovement playerMovement;
+
+    public bool isInteracting;
 
     private void Awake()
     {
@@ -20,5 +23,10 @@ public class PlayerManager : MonoBehaviour
     private void FixedUpdate()
     {
         playerMovement.HandleAllMovement();
+    }
+
+    private void LateUpdate()
+    {
+        isInteracting = animator.GetBool("isInteracting");
     }
 }

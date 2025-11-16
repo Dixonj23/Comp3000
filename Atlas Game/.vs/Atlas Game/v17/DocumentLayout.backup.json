@@ -7,12 +7,20 @@
       "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\scripts\\player\\playermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\player\\playermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\playermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\input\\inputmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\animations\\animatormanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\animations\\animatormanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\input\\inputmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\input\\inputmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\player\\thirdpersoncam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\thirdpersoncam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,8 +30,32 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ThirdPersonCam.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Player\\ThirdPersonCam.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\ThirdPersonCam.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Player\\ThirdPersonCam.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Player\\ThirdPersonCam.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAAAD0AAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T15:29:55.621Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AnimatorManager.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Animations\\AnimatorManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Animations\\AnimatorManager.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Animations\\AnimatorManager.cs",
+              "RelativeToolTip": "Assets\\Animations\\AnimatorManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T13:23:04.736Z"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -32,23 +64,22 @@
               "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\PlayerMovement.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Player\\PlayerMovement.cs",
               "RelativeToolTip": "Assets\\Scripts\\Player\\PlayerMovement.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEgAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAACoAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-09T12:51:17.932Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "InputManager.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Input\\InputManager.cs",
               "RelativeDocumentMoniker": "Assets\\Input\\InputManager.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Input\\InputManager.cs",
               "RelativeToolTip": "Assets\\Input\\InputManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAcAAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAADIAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-09T12:49:56.792Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-09T12:49:56.792Z"
             },
             {
               "$type": "Document",
@@ -58,10 +89,9 @@
               "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\PlayerManager.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Player\\PlayerManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\Player\\PlayerManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-09T12:48:12.132Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-09T12:48:12.132Z"
             }
           ]
         }

@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class ThirdPersonCam : MonoBehaviour
 {
     [Header("References")]
+    public InputManager inputManager;
     public Transform orientation;
     public Transform player;
     public Transform playerObj;
@@ -47,12 +48,7 @@ public class ThirdPersonCam : MonoBehaviour
         // rotate player object
         if(currentStyle == CameraStyle.Basic || currentStyle == CameraStyle.Topdown)
         {
-            float horizontalInput = Keyboard.current.aKey.isPressed ? -1 :
-                        Keyboard.current.dKey.isPressed ? 1 : 0;
-
-            float verticalInput = Keyboard.current.sKey.isPressed ? -1 :
-                                  Keyboard.current.wKey.isPressed ? 1 : 0;
-            Vector3 inputDir = orientation.forward * verticalInput + orientation.right * horizontalInput;
+            Vector3 inputDir = orientation.forward * inputManager.verticalInput + orientation.right * inputManager.horizontalInput;
 
             if (inputDir != Vector3.zero)
                 playerObj.forward = Vector3.Slerp(playerObj.forward, inputDir.normalized, Time.deltaTime * rotationSpeed);
