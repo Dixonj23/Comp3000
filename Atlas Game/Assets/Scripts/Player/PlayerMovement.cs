@@ -6,18 +6,23 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    PlayerManager playerManager;
+    AnimatorManager animatorManager;
+    InputManager inputManager;
+
     [Header("Movement Flags")]
     public bool isSprinting;
     public bool isGrounded;
+    public bool isJumping;
 
     [Header("Movement speeds")]
     public float walkSpeed = 1.5f;
     public float runSpeed = 5f;
     public float sprintSpeed = 7f;
 
-    PlayerManager playerManager;
-    AnimatorManager animatorManager;
-    InputManager inputManager;
+    [Header("Jump speeds")]
+    public float jumpHeight = 3f;
+    public float gravityIntensity = -15f;
 
     [Header("Falling")]
     public float inAirTimer;
@@ -65,7 +70,7 @@ public class PlayerMovement : MonoBehaviour
         // calculate movement direction
         moveDirection = orientation.forward * inputManager.verticalInput + orientation.right * inputManager.horizontalInput;
         moveDirection.Normalize();
-        moveDirection.y = 0;
+        //moveDirection.y = 0;
 
         if (isSprinting)
         {
@@ -87,6 +92,7 @@ public class PlayerMovement : MonoBehaviour
         
 
         Vector3 movementVelocity = moveDirection;
+        movementVelocity.y = rb.linearVelocity.y;
         rb.linearVelocity = movementVelocity;
         
     }
@@ -97,7 +103,8 @@ public class PlayerMovement : MonoBehaviour
         Vector3 raycastOrigin = transform.position;
         raycastOrigin.y = raycastOrigin.y + raycastOriginOffset;
 
-        if (!isGrounded)
+
+        if (!isGrounded && !isJumping)
         {
             if (!playerManager.isInteracting)
             {
@@ -120,12 +127,26 @@ public class PlayerMovement : MonoBehaviour
                 animatorManager.PlayTargetAnimation("HardLand", true);
             }
 
-                inAirTimer = 0;
+            inAirTimer = 0;
             isGrounded = true;
         }
         else
         {
             isGrounded = false;
+        }
+    }
+
+    public void HandleJumping()
+    {
+        if (isGrounded)
+        {
+            animatorManager.animator.SetBool("isJumping", true);
+            animatorManager.PlayTargetAnimation("Jump", false);
+
+            float jumpingVelocity = Mathf.Sqrt(-2 * gravityIntensity * jumpHeight);
+            Vector3 playerVelocity = moveDirection;
+            playerVelocity.y = jumpingVelocity;
+            rb.linearVelocity = playerVelocity;
         }
     }
 }

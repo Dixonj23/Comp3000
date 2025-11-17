@@ -12,6 +12,7 @@ public class InputManager : MonoBehaviour
     public float horizontalInput;
 
     public bool sprint_Input;
+    public bool jump_Input;
 
     private void Awake()
     {
@@ -28,6 +29,7 @@ public class InputManager : MonoBehaviour
             playerControls.PlayerMovement.Movement.performed += i => movementInput = i.ReadValue<Vector2>();
             playerControls.PlayerActions.Sprint.performed += i => sprint_Input = true;
             playerControls.PlayerActions.Sprint.canceled += i => sprint_Input = false;
+            playerControls.PlayerActions.Jump.performed += i => jump_Input = true;
 
         }
 
@@ -43,7 +45,7 @@ public class InputManager : MonoBehaviour
     {
         HandleMovementInput();
         HandleSprintingInput();
-        //HandleJumpInput();
+        HandleJumpInput();
 
     }
 
@@ -64,6 +66,15 @@ public class InputManager : MonoBehaviour
         else
         {
             playerMovement.isSprinting = false;
+        }
+    }
+
+    private void HandleJumpInput()
+    {
+        if (jump_Input)
+        {
+            jump_Input = false;
+            playerMovement.HandleJumping();
         }
     }
 }
