@@ -9,14 +9,17 @@ public class PlayerMovement : MonoBehaviour
     PlayerManager playerManager;
     AnimatorManager animatorManager;
     InputManager inputManager;
+    public ThirdPersonCam cam;
 
     [Header("Movement Flags")]
     public bool isSprinting;
     public bool isGrounded;
     public bool isJumping;
+    public bool isInCombat;
 
     [Header("Movement speeds")]
     public float walkSpeed = 1.5f;
+    public float strafeSpeed = 3f;
     public float runSpeed = 5f;
     public float sprintSpeed = 7f;
 
@@ -53,7 +56,16 @@ public class PlayerMovement : MonoBehaviour
 
     public void HandleAllMovement()
     {
-        HandleFallingAndLanding();
+        if (cam.currentStyle == ThirdPersonCam.CameraStyle.Combat)
+        {
+            isInCombat = true;
+        }
+        else
+        {
+            isInCombat = false;
+        }
+
+            HandleFallingAndLanding();
 
         if (playerManager.isInteracting)
         {
@@ -71,22 +83,29 @@ public class PlayerMovement : MonoBehaviour
         moveDirection = orientation.forward * inputManager.verticalInput + orientation.right * inputManager.horizontalInput;
         moveDirection.Normalize();
         //moveDirection.y = 0;
-
-        if (isSprinting)
+        if (isInCombat)
         {
-            moveDirection = moveDirection * sprintSpeed;
+            moveDirection = moveDirection * strafeSpeed;
         }
         else
         {
-            if (inputManager.moveAmount >= 0.5f)
+            if (isSprinting)
             {
-                moveDirection = moveDirection * runSpeed;
+                moveDirection = moveDirection * sprintSpeed;
             }
             else
             {
-                moveDirection = moveDirection * walkSpeed;
+                if (inputManager.moveAmount >= 0.5f)
+                {
+                    moveDirection = moveDirection * runSpeed;
+                }
+                else
+                {
+                    moveDirection = moveDirection * walkSpeed;
+                }
             }
         }
+
 
        
         

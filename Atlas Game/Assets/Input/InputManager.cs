@@ -54,7 +54,15 @@ public class InputManager : MonoBehaviour
         verticalInput = movementInput.y;
         horizontalInput = movementInput.x;
         moveAmount = Mathf.Clamp01(Mathf.Abs(horizontalInput) + Mathf.Abs(verticalInput));
-        animatorManager.UpdateAnimatorValues(0, moveAmount, playerMovement.isSprinting);
+
+        if (playerMovement.isInCombat)
+        {
+            animatorManager.UpdateAnimatorValues(horizontalInput, verticalInput, playerMovement.isSprinting);
+        }
+        else
+        {
+            animatorManager.UpdateAnimatorValues(0, moveAmount, playerMovement.isSprinting);
+        }
     }
 
     private void HandleSprintingInput()

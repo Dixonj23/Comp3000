@@ -30,5 +30,6 @@ public class PlayerManager : MonoBehaviour
         isInteracting = animator.GetBool("isInteracting");
         playerMovement.isJumping = animator.GetBool("isJumping");
         animator.SetBool("isGrounded", playerMovement.isGrounded);
+        animator.SetBool("isInCombat", playerMovement.isInCombat);
     }
 }
