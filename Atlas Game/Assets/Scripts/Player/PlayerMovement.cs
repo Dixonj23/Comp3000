@@ -18,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
     public bool isInCombat;
 
     [Header("Movement speeds")]
+    float moveSpeed = 0f;
     public float walkSpeed = 1.5f;
     public float strafeSpeed = 3f;
     public float runSpeed = 5f;
@@ -26,8 +27,15 @@ public class PlayerMovement : MonoBehaviour
     [Header("Player Step Climb")]
     [SerializeField] GameObject stepRayUpper;
     [SerializeField] GameObject stepRayLower;
-    [SerializeField] float stepHeight = 0.3f;
     [SerializeField] float stepSmooth = 0.1f;
+
+    [Header("Slope Handling")]
+    public float maxSlopeAngle;
+    public float playerHeight;
+    private bool exitingSlope;
+    private RaycastHit slopeHit;
+
+    private bool justLanded = false;
 
     [Header("Jump speeds")]
     public float jumpHeight = 3f;
@@ -53,7 +61,6 @@ public class PlayerMovement : MonoBehaviour
         playerManager = GetComponent<PlayerManager>();
         animatorManager = GetComponent<AnimatorManager>();
 
-        //stepRayUpper.transform.position = new Vector3(stepRayUpper.transform.position.x, stepHeight, stepRayUpper.transform.position.z);
     }
 
     private void Start()
@@ -62,6 +69,7 @@ public class PlayerMovement : MonoBehaviour
         rb.freezeRotation = true;
     }
 
+    //bags all movement into one function
     public void HandleAllMovement()
     {
         if (cam.currentStyle == ThirdPersonCam.CameraStyle.Combat)
@@ -81,54 +89,98 @@ public class PlayerMovement : MonoBehaviour
         }
 
         MovePlayer();
-        if (isGrounded && !isJumping)
+        SpeedControl();
+        if (isGrounded && !isJumping && !OnSlope())
         {
-          stepClimb();
+          StepClimb();
         }
 
 
     }
  
-
+    // player movement, handles speed and final force calculations
     private void MovePlayer()
     {
         // calculate movement direction
         moveDirection = orientation.forward * inputManager.verticalInput + orientation.right * inputManager.horizontalInput;
         moveDirection.Normalize();
         //moveDirection.y = 0;
+
         if (isInCombat)
         {
-            moveDirection = moveDirection * strafeSpeed;
+            moveSpeed = strafeSpeed;
         }
         else
         {
             if (isSprinting)
             {
-                moveDirection = moveDirection * sprintSpeed;
+                moveSpeed = sprintSpeed;
             }
             else
             {
-                if (inputManager.moveAmount >= 0.5f)
                 {
-                    moveDirection = moveDirection * runSpeed;
-                }
-                else
-                {
-                    moveDirection = moveDirection * walkSpeed;
+                    if (inputManager.moveAmount >= 0.5f)
+                    {
+                        moveSpeed = runSpeed;
+                    }
+                    else
+                    {
+                        moveSpeed = walkSpeed;
+                    }
                 }
             }
         }
-
-
-       
         
+        if (OnSlope() && !isJumping)
+        {
+           rb.AddForce(GetSlopeMoveDirection() * moveSpeed * 20f, ForceMode.Force);
+           if(rb.linearVelocity.y > 0)
+            {
+                rb.AddForce(Vector3.down * 80f, ForceMode.Force);
+           }
+        }
+
+        if (justLanded)
+        {
+            // Strong downward force for one frame to lock to slope
+            rb.AddForce(Vector3.down * 200f, ForceMode.Impulse);
+            justLanded = false;
+        }
+
+        moveDirection = moveDirection * moveSpeed;
 
         Vector3 movementVelocity = moveDirection;
         movementVelocity.y = rb.linearVelocity.y;
         rb.linearVelocity = movementVelocity;
-        
+
+        rb.useGravity = !OnSlope();
     }
 
+    private void SpeedControl()
+    {
+
+
+        //limit speed on slope
+        if (OnSlope() && !isJumping)
+        {
+            if(rb.linearVelocity.magnitude > moveSpeed)
+                rb.linearVelocity = rb.linearVelocity.normalized * moveSpeed;
+        }
+
+        //limit speed on ground
+        else
+        {
+            Vector3 flatVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+
+            if (flatVel.magnitude > moveSpeed)
+            {
+                Vector3 limitedVel = flatVel.normalized * moveSpeed;
+                rb.linearVelocity = new Vector3(limitedVel.x, rb.linearVelocity.y, limitedVel.z);
+            }
+        }
+    }
+
+    //handles fall and land animations as well as grounded raycasts
     private void HandleFallingAndLanding()
     {
         RaycastHit hit;
@@ -144,12 +196,13 @@ public class PlayerMovement : MonoBehaviour
             }
 
             inAirTimer = inAirTimer + Time.deltaTime;
-            rb.AddForce(transform.forward * leapingVelocity);
+            //rb.AddForce(transform.forward * leapingVelocity);
             rb.AddForce(-Vector3.up * fallingVelocity * inAirTimer);
         }
 
         if (Physics.SphereCast(raycastOrigin, 0.2f, -Vector3.up, out hit, 2, whatIsGround))
         {
+
             if (!isGrounded && playerManager.isInteracting && inAirTimer < 1f)
             {
                 animatorManager.PlayTargetAnimation("Land", true);
@@ -161,6 +214,13 @@ public class PlayerMovement : MonoBehaviour
 
             inAirTimer = 0;
             isGrounded = true;
+            if (isJumping && rb.linearVelocity.y <= 0f)
+            {
+                isJumping = false;
+                justLanded = false;
+                animatorManager.animator.SetBool("isJumping", false);
+            }
+            Invoke(nameof(ResetJump), 0.25f);
         }
         else
         {
@@ -168,12 +228,17 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    //plays jump animation and applies jump force
     public void HandleJumping()
     {
         if (isGrounded)
         {
+            isJumping = true;
             animatorManager.animator.SetBool("isJumping", true);
             animatorManager.PlayTargetAnimation("Jump", false);
+
+            Vector3 jumpDirection = moveDirection.normalized;
+            rb.AddForce(jumpDirection * leapingVelocity, ForceMode.Impulse);
 
             float jumpingVelocity = Mathf.Sqrt(-2 * gravityIntensity * jumpHeight);
             Vector3 playerVelocity = moveDirection;
@@ -182,7 +247,32 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    void stepClimb()
+    private void ResetJump()
+    {
+        isJumping = false;
+    }
+
+    //checks if player is on a slope greater than the max slope angle set
+    private bool OnSlope()
+    {
+
+        if (Physics.Raycast(transform.position, Vector3.down, out slopeHit, playerHeight * 0.5f + 0.3f))
+        {
+            float angle = Vector3.Angle(Vector3.up, slopeHit.normal);
+            return angle < maxSlopeAngle && angle != 0;
+        }
+    return false;
+    }
+
+    //finds direction to move along slope
+    private Vector3 GetSlopeMoveDirection()
+    {
+        return Vector3.ProjectOnPlane(moveDirection, slopeHit.normal);
+    }
+
+
+    // function to step over small obstacles and walk up stairs
+    void StepClimb()
     {
         moveDirection = transform.TransformDirection(moveDirection).normalized;
         float stepRayLowerOffset = 0.25f;
@@ -206,13 +296,6 @@ public class PlayerMovement : MonoBehaviour
                 {
                     Debug.Log("No upper step hit, stepping up");
                     rb.position -= new Vector3(0f, -stepSmooth, 0f);
-                    /*
-                    rb.linearVelocity = new Vector3(
-                        rb.linearVelocity.x,
-                        stepSmooth * Time.deltaTime,
-                        rb.linearVelocity.z
-                    );
-                    */
                 }
             }
         }
