@@ -23,6 +23,12 @@ public class PlayerMovement : MonoBehaviour
     public float runSpeed = 5f;
     public float sprintSpeed = 7f;
 
+    [Header("Player Step Climb")]
+    [SerializeField] GameObject stepRayUpper;
+    [SerializeField] GameObject stepRayLower;
+    [SerializeField] float stepHeight = 0.3f;
+    [SerializeField] float stepSmooth = 0.1f;
+
     [Header("Jump speeds")]
     public float jumpHeight = 3f;
     public float gravityIntensity = -15f;
@@ -46,6 +52,8 @@ public class PlayerMovement : MonoBehaviour
         inputManager = GetComponent<InputManager>();
         playerManager = GetComponent<PlayerManager>();
         animatorManager = GetComponent<AnimatorManager>();
+
+        //stepRayUpper.transform.position = new Vector3(stepRayUpper.transform.position.x, stepHeight, stepRayUpper.transform.position.z);
     }
 
     private void Start()
@@ -73,6 +81,11 @@ public class PlayerMovement : MonoBehaviour
         }
 
         MovePlayer();
+        if (isGrounded && !isJumping)
+        {
+          stepClimb();
+        }
+
 
     }
  
@@ -166,6 +179,42 @@ public class PlayerMovement : MonoBehaviour
             Vector3 playerVelocity = moveDirection;
             playerVelocity.y = jumpingVelocity;
             rb.linearVelocity = playerVelocity;
+        }
+    }
+
+    void stepClimb()
+    {
+        moveDirection = transform.TransformDirection(moveDirection).normalized;
+        float stepRayLowerOffset = 0.25f;
+        float stepRayUpperOffset = 0.35f;
+
+        Debug.DrawRay(stepRayLower.transform.position, moveDirection * stepRayLowerOffset, Color.green);
+        Debug.DrawRay(stepRayUpper.transform.position, moveDirection * stepRayUpperOffset, Color.red);
+        if (moveDirection.sqrMagnitude > 0.1f)
+        {
+            if (Physics.Raycast(stepRayLower.transform.position, moveDirection, out RaycastHit hitLower, stepRayLowerOffset))
+            {
+                Debug.Log($"Hit lower step: {hitLower.collider.name}");
+                float hitLowerAngle = Vector3.Angle(transform.up, hitLower.normal);
+                if (Mathf.Abs(hitLowerAngle - 90f) > 1f)
+                {
+                    Debug.Log("Step is not 90 degrees (probably terrain deformation / slope), not stepping up");
+                    return;
+                }
+
+                if (!Physics.Raycast(stepRayUpper.transform.position, moveDirection, stepRayUpperOffset))
+                {
+                    Debug.Log("No upper step hit, stepping up");
+                    rb.position -= new Vector3(0f, -stepSmooth, 0f);
+                    /*
+                    rb.linearVelocity = new Vector3(
+                        rb.linearVelocity.x,
+                        stepSmooth * Time.deltaTime,
+                        rb.linearVelocity.z
+                    );
+                    */
+                }
+            }
         }
     }
 }
