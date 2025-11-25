@@ -1,0 +1,100 @@
+using UnityEngine;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public enum DamageStage { Healthy, Bruised, Wounded, Crippled, Destroyed}
+
+
+
+public class BodyHealth : MonoBehaviour
+{
+    public BodyPlan plan;
+    public class SectionState
+    {
+        public SectionDef def;
+        public float health;
+        public DamageStage stage;
+    }
+
+    Dictionary<string, SectionState> sections = new();
+
+    public event Action<string, DamageStage> OnSectionStageChanged;
+
+    void Start()
+    {
+        foreach (var s in plan.sections)
+        {
+            var st = new SectionState
+            {
+                def = s,
+                health = s.maxHealth,
+                stage = DamageStage.Healthy
+            };
+            sections.Add(s.id, st);
+        }
+    }
+
+    public void ApplyHit(string sectionID, float damage)
+    {
+        if (!sections.TryGetValue(sectionID, out var sec)) return;
+
+        sec.health = Mathf.Max(0, sec.health - damage);
+
+        float pct = sec.health / sec.def.maxHealth;
+
+        DamageStage newStage = DamageStage.Healthy;
+        if (pct <= sec.def.crippled)
+        {
+            newStage = DamageStage.Crippled;
+        } else if (pct <= sec.def.wounded)
+        {
+            newStage = DamageStage.Wounded;
+        } else if (pct <= sec.def.bruised) { 
+            newStage = DamageStage.Bruised;
+        }
+
+        if (sec.health == 0) newStage = DamageStage.Destroyed;
+
+        if (newStage != sec.stage)
+        {
+            sec.stage = newStage;
+        }
+
+        OnSectionStageChanged?.Invoke(sectionID, newStage);
+
+    }
+
+    void OnDrawGizmos()
+    {
+        if (sections == null) return;
+
+        Gizmos.color = Color.yellow;
+
+        foreach (var pair in sections)
+        {
+            var sectionId = pair.Key;
+            var state = pair.Value;
+
+            Transform t = GetSectionTransform(sectionId);
+            if (!t) continue;
+
+            // Display text above the collider/bone
+            UnityEditor.Handles.Label(
+                t.position + Vector3.up * 0.1f,
+                $"{sectionId}\nHP: {state.health}\n{state.stage}"
+            );
+        }
+    }
+
+    Transform GetSectionTransform(string id)
+    {
+        // Look for a hitbox with matching sectionId
+        foreach (var tag in GetComponentsInChildren<BodySectionTag>())
+        {
+            if (tag.sectionId == id)
+                return tag.transform;
+        }
+        return null;
+    }
+}
