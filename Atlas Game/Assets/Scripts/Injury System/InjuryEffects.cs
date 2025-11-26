@@ -3,8 +3,8 @@ using UnityEngine;
 public class InjuryEffects : MonoBehaviour
 {
     public BodyHealth health;
-    public AnimatorManager anim;
-    public PlayerMovement playerMovement;
+    public Animator anim;
+    public Rigidbody rb;
 
     private void Start()
     {
@@ -15,18 +15,19 @@ public class InjuryEffects : MonoBehaviour
     {
         switch (id)
         {
+            //example effects, currently dont do anything
             case "LeftLeg":
                 if (stage == DamageStage.Crippled)
-                    anim.animator.SetFloat("LimpAmount", 1f);
+                    anim.SetFloat("LimpAmount", 1f);
                 break;
             case "Head":
                 if (stage == DamageStage.Crippled)
-                    anim.animator.SetTrigger("Stunned");
+                    anim.SetTrigger("Stunned");
                 break;
 
             case "Torso":
                 if (stage == DamageStage.Wounded)
-                    anim.animator.SetBool("BreathingHard", true);
+                    anim.SetBool("BreathingHard", true);
                 break;
 
         }
