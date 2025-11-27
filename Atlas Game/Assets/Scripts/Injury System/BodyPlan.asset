@@ -23,23 +23,68 @@ MonoBehaviour:
     bruised: 0.9
     wounded: 0.7
     crippled: 0.4
-  - id: LeftArm
+  - id: Hips
     maxHealth: 40
+    bruised: 0.9
+    wounded: 0.8
+    crippled: 0.4
+  - id: LeftArm
+    maxHealth: 30
     bruised: 0.8
     wounded: 0.6
     crippled: 0.3
+  - id: LeftForeArm
+    maxHealth: 20
+    bruised: 0.7
+    wounded: 0.5
+    crippled: 0.3
+  - id: LeftHand
+    maxHealth: 20
+    bruised: 0.7
+    wounded: 0.5
+    crippled: 0.2
   - id: RightArm
     maxHealth: 40
     bruised: 0.8
     wounded: 0.6
     crippled: 0.3
-  - id: LeftLeg
+  - id: RightForeArm
+    maxHealth: 20
+    bruised: 0.7
+    wounded: 0.5
+    crippled: 0.3
+  - id: RightHand
+    maxHealth: 20
+    bruised: 0.7
+    wounded: 0.5
+    crippled: 0.2
+  - id: LeftLegUpper
     maxHealth: 50
     bruised: 0.7
     wounded: 0.5
     crippled: 0.3
-  - id: RightLeg
+  - id: LeftLegLower
+    maxHealth: 30
+    bruised: 0.7
+    wounded: 0.5
+    crippled: 0.3
+  - id: RightLegUpper
     maxHealth: 50
     bruised: 0.7
     wounded: 0.5
     crippled: 0.3
+  - id: RightLegLower
+    maxHealth: 30
+    bruised: 0.7
+    wounded: 0.5
+    crippled: 0.3
+  - id: LeftFoot
+    maxHealth: 20
+    bruised: 0.7
+    wounded: 0.5
+    crippled: 0.2
+  - id: RightFoot
+    maxHealth: 20
+    bruised: 0.7
+    wounded: 0.5
+    crippled: 0.2

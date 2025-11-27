@@ -415,7 +415,7 @@
     "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
     "m_ObjectId": "0224d7b7884a4b6bb8fe618e68490614",
     "m_Id": 0,
-    "m_DisplayName": "Color",
+    "m_DisplayName": "FlashColor",
     "m_SlotType": 1,
     "m_Hidden": false,
     "m_ShaderOutputName": "Out",
@@ -1554,10 +1554,10 @@
     "m_Guid": {
         "m_GuidSerialized": "b6e7d40e-27de-4f77-9f86-81abee59517b"
     },
-    "m_Name": "Color",
+    "m_Name": "FlashColor",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Color",
-    "m_DefaultReferenceName": "_Color",
+    "m_RefNameGeneratedByDisplayName": "FlashColor",
+    "m_DefaultReferenceName": "_FlashColor",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,

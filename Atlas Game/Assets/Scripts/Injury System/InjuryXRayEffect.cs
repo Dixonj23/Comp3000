@@ -1,22 +1,64 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class InjuryXRayFlash : MonoBehaviour
 {
     public BodyHealth health;
-    public SkinnedMeshRenderer renderer;
+    public Renderer[] renderers;
     public float flashDuration = 0.25f;
     public float flashRadius = 0.35f;
 
-    // Assign these to your bone transforms
-    public Transform leftArmBone;
-    public Transform rightArmBone;
-    public Transform leftLegBone;
-    public Transform rightLegBone;
-    public Transform headBone;
-    public Transform torsoBone;
+
+    public Transform leftArmHit;
+    public Transform rightArmHit;
+    public Transform leftForearmHit;
+    public Transform rightForearmHit;
+
+    public Transform leftHandHit;
+    public Transform rightHandHit;
+
+    public Transform leftThighHit;
+    public Transform rightThighHit;
+    public Transform leftShinHit;
+    public Transform rightShinHit;
+
+    public Transform leftFootHit;
+    public Transform rightFootHit;
+
+    public Transform headHit;
+    public Transform torsoHit;
+    public Transform hipHit;
 
     MaterialPropertyBlock mpb;
+
+    Dictionary<string, float> limbRadius = new Dictionary<string, float>()
+{
+    { "Head",          0.25f },
+    { "Torso",         0.35f },
+    { "LeftArm",       0.30f },
+    { "RightArm",      0.30f },
+    { "LeftForeArm",   0.15f },
+    { "RightForeArm",  0.15f },
+    { "LeftHand",      0.18f },
+    { "RightHand",     0.18f },
+    { "LeftLegUpper",  0.25f },
+    { "RightLegUpper", 0.20f },
+    { "LeftLegLower",  0.20f }, 
+    { "RightLegLower", 0.25f },
+    { "LeftFoot",      0.15f },
+    { "RightFoot",     0.15f },
+};
+
+    Dictionary<DamageStage, Color> stageColors = new Dictionary<DamageStage, Color>()
+{
+    { DamageStage.Healthy,   new Color(0,0,0,0) },           // no flash
+    { DamageStage.Bruised,   new Color(2.5f, 2.0f, 0f) },    // yellow
+    { DamageStage.Wounded,   new Color(3.5f, 0.5f, 0f) },    // orange
+    { DamageStage.Crippled,  new Color(4.0f, 0f, 0f) },      // red
+    { DamageStage.Destroyed, new Color(2f, 4f, 8f) },        // blue/white electric
+};
+
 
     void Start()
     {
@@ -26,22 +68,36 @@ public class InjuryXRayFlash : MonoBehaviour
 
     void FlashLimb(string sectionId, DamageStage stage)
     {
-        Transform bone = sectionId switch
+        Transform hitPos = sectionId switch
         {
-            "LeftArm" => leftArmBone,
-            "RightArm" => rightArmBone,
-            "LeftLeg" => leftLegBone,
-            "RightLeg" => rightLegBone,
-            "Head" => headBone,
-            "Torso" => torsoBone,
+            "LeftArm" => leftArmHit,
+            "RightArm" => rightArmHit,
+            "LeftForeArm" => leftForearmHit,
+            "RightForeArm" => rightForearmHit,
+            "LeftHand" => leftHandHit,
+            "RightHand" => rightHandHit,
+            "LeftLegUpper" => leftThighHit,
+            "RightLegUpper" => rightThighHit,
+            "LeftLegLower" => leftShinHit,     
+            "RightLegLower" => rightShinHit,
+            "LeftFoot" => leftFootHit,
+            "RightFoot" => rightFootHit,
+            "Head" => headHit,
+            "Torso" => torsoHit,
+            "Hips" => hipHit,
             _ => null
         };
 
-        if (bone != null)
-            StartCoroutine(DoFlash(bone));
+
+        if (hitPos == null) return;
+
+        float radius = limbRadius.TryGetValue(sectionId, out float r) ? r : 0.3f;
+        Color color = stageColors.TryGetValue(stage, out Color c) ? c : Color.white;
+
+        StartCoroutine(DoFlash(hitPos, radius, color));
     }
 
-    IEnumerator DoFlash(Transform bone)
+    IEnumerator DoFlash(Transform hitPos, float radius, Color color)
     {
         float timer = 0f;
 
@@ -50,20 +106,26 @@ public class InjuryXRayFlash : MonoBehaviour
             timer += Time.deltaTime;
             float strength = 1f - (timer / flashDuration);
 
-            renderer.GetPropertyBlock(mpb);
-            mpb.SetVector("_FlashOrigin", bone.position);
-            mpb.SetFloat("_FlashStrength", strength);
-            mpb.SetFloat("_FlashRadius", flashRadius);
-            renderer.SetPropertyBlock(mpb);
-            Debug.Log(bone.name + " flash at " + bone.position);
-            Debug.Log(mpb.GetVector("_FlashOrigin"));
+            foreach (var r in renderers)
+            {
+                r.GetPropertyBlock(mpb);
+                mpb.SetVector("_FlashOrigin", hitPos.position);
+                mpb.SetFloat("_FlashStrength", strength);
+                mpb.SetFloat("_FlashRadius", radius);
+                mpb.SetColor("_FlashColor", color);
+                r.SetPropertyBlock(mpb);
+                Debug.Log(hitPos.name + " flash at " + hitPos.position);
+            }
 
             yield return null;
         }
 
         // Reset
-        renderer.GetPropertyBlock(mpb);
-        mpb.SetFloat("_FlashStrength", 0);
-        renderer.SetPropertyBlock(mpb);
+        foreach (var r in renderers)
+        {
+            r.GetPropertyBlock(mpb);
+            mpb.SetFloat("_FlashStrength", 0);
+            r.SetPropertyBlock(mpb);
+        }
     }
 }

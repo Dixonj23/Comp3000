@@ -28,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] GameObject stepRayUpper;
     [SerializeField] GameObject stepRayLower;
     [SerializeField] float stepSmooth = 0.1f;
+    [SerializeField] LayerMask whatIsStep;
 
     [Header("Slope Handling")]
     public float maxSlopeAngle;
@@ -282,7 +283,7 @@ public class PlayerMovement : MonoBehaviour
         Debug.DrawRay(stepRayUpper.transform.position, moveDirection * stepRayUpperOffset, Color.red);
         if (moveDirection.sqrMagnitude > 0.1f)
         {
-            if (Physics.Raycast(stepRayLower.transform.position, moveDirection, out RaycastHit hitLower, stepRayLowerOffset))
+            if (Physics.Raycast(stepRayLower.transform.position, moveDirection, out RaycastHit hitLower, stepRayLowerOffset, whatIsStep))
             {
                 Debug.Log($"Hit lower step: {hitLower.collider.name}");
                 float hitLowerAngle = Vector3.Angle(transform.up, hitLower.normal);
@@ -292,7 +293,7 @@ public class PlayerMovement : MonoBehaviour
                     return;
                 }
 
-                if (!Physics.Raycast(stepRayUpper.transform.position, moveDirection, stepRayUpperOffset))
+                if (!Physics.Raycast(stepRayUpper.transform.position, moveDirection, stepRayUpperOffset, whatIsStep))
                 {
                     Debug.Log("No upper step hit, stepping up");
                     rb.position -= new Vector3(0f, -stepSmooth, 0f);
