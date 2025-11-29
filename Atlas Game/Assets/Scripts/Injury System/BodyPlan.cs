@@ -17,4 +17,12 @@ public class SectionDef
     public float bruised = 0.75f;
     public float wounded = 0.5f;
     public float crippled = 0.25f;
+
+    [Header("Damage type thresholds")]
+    public float bludgeoning = 10f;
+    public float piercing = 10f;
+    public float slashing = 10f;
+
+
 }
+

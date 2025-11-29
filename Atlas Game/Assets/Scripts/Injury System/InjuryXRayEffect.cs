@@ -52,7 +52,7 @@ public class InjuryXRayFlash : MonoBehaviour
 
     Dictionary<DamageStage, Color> stageColors = new Dictionary<DamageStage, Color>()
 {
-    { DamageStage.Healthy,   new Color(0,0,0,0) },           // no flash
+    { DamageStage.Healthy,   new Color(1f,1f,1f) },           // white
     { DamageStage.Bruised,   new Color(2.5f, 2.0f, 0f) },    // yellow
     { DamageStage.Wounded,   new Color(3.5f, 0.5f, 0f) },    // orange
     { DamageStage.Crippled,  new Color(4.0f, 0f, 0f) },      // red

@@ -18,73 +18,118 @@ MonoBehaviour:
     bruised: 0.8
     wounded: 0.5
     crippled: 0.2
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: Torso
     maxHealth: 60
     bruised: 0.9
     wounded: 0.7
     crippled: 0.4
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: Hips
     maxHealth: 40
     bruised: 0.9
     wounded: 0.8
     crippled: 0.4
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: LeftArm
     maxHealth: 30
     bruised: 0.8
     wounded: 0.6
     crippled: 0.3
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: LeftForeArm
     maxHealth: 20
     bruised: 0.7
     wounded: 0.5
     crippled: 0.3
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: LeftHand
     maxHealth: 20
     bruised: 0.7
     wounded: 0.5
     crippled: 0.2
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: RightArm
     maxHealth: 40
     bruised: 0.8
     wounded: 0.6
     crippled: 0.3
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: RightForeArm
     maxHealth: 20
     bruised: 0.7
     wounded: 0.5
     crippled: 0.3
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: RightHand
     maxHealth: 20
     bruised: 0.7
     wounded: 0.5
     crippled: 0.2
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: LeftLegUpper
     maxHealth: 50
     bruised: 0.7
     wounded: 0.5
     crippled: 0.3
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: LeftLegLower
     maxHealth: 30
     bruised: 0.7
     wounded: 0.5
     crippled: 0.3
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: RightLegUpper
     maxHealth: 50
     bruised: 0.7
     wounded: 0.5
     crippled: 0.3
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: RightLegLower
     maxHealth: 30
     bruised: 0.7
     wounded: 0.5
     crippled: 0.3
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: LeftFoot
     maxHealth: 20
     bruised: 0.7
     wounded: 0.5
     crippled: 0.2
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1
   - id: RightFoot
     maxHealth: 20
     bruised: 0.7
     wounded: 0.5
     crippled: 0.2
+    bludgeoningMultiplier: 1
+    slashingMultiplier: 1
+    piercingMultiplier: 1

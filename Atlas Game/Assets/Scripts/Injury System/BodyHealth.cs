@@ -3,9 +3,19 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-public enum DamageStage { Healthy, Bruised, Wounded, Crippled, Destroyed}
+public enum DamageStage { Healthy, 
+    Crippled,
+    Bruised, Fractured, Shattered, 
+    Cut, Wounded, Cleaved, 
+    Stabbed, Punctured, Impaled, 
+    Destroyed}
 
-
+public enum DamageType
+{
+    Bludgeoning,
+    Piercing,
+    Slashing
+}
 
 public class BodyHealth : MonoBehaviour
 {
@@ -15,6 +25,11 @@ public class BodyHealth : MonoBehaviour
         public SectionDef def;
         public float health;
         public DamageStage stage;
+
+        // Track damage accumulated by type
+        public float bludgeoningDamage;
+        public float slashingDamage;
+        public float piercingDamage;
     }
 
     Dictionary<string, SectionState> sections = new();
@@ -35,27 +50,54 @@ public class BodyHealth : MonoBehaviour
         }
     }
 
-    public void ApplyHit(string sectionID, float damage)
+
+    public void ApplyHit(string sectionID, float damage, DamageType type)
     {
         if (!sections.TryGetValue(sectionID, out var sec)) return;
 
         sec.health = Mathf.Max(0, sec.health - damage);
 
+        //track accumulated damage
+        switch (type)
+        {
+            case DamageType.Bludgeoning:
+                sec.bludgeoningDamage += damage;
+                break;
+            case DamageType.Piercing:
+                sec.piercingDamage += damage;
+                break;
+            case DamageType.Slashing:
+                sec.slashingDamage += damage;
+                break;  
+        }
+
+        UpdateLimbStage(sectionID);
+    }
+
+    void UpdateLimbStage(string sectionID)
+    {
+        if (!sections.TryGetValue(sectionID, out var sec)) return;
+        
         float pct = sec.health / sec.def.maxHealth;
 
+        //stage based on hp percent
         DamageStage newStage = DamageStage.Healthy;
         if (pct <= sec.def.crippled)
         {
             newStage = DamageStage.Crippled;
-        } else if (pct <= sec.def.wounded)
+        }
+        else if (pct <= sec.def.wounded)
         {
             newStage = DamageStage.Wounded;
-        } else if (pct <= sec.def.bruised) { 
+        }
+        else if (pct <= sec.def.bruised)
+        {
             newStage = DamageStage.Bruised;
         }
 
         if (sec.health == 0) newStage = DamageStage.Destroyed;
 
+        // set new stage
         if (newStage != sec.stage)
         {
             sec.stage = newStage;

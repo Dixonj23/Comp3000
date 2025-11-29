@@ -13,6 +13,11 @@ public class InjuryEffects : MonoBehaviour
 
     void HandleStage(string id, DamageStage stage)
     {
+        //NEED TO LINK DAMAGE TYPES TO INJURY EFFECTS
+
+
+
+
         switch (id)
         {
             //example effects, currently dont do anything
