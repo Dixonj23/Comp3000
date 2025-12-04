@@ -37,8 +37,7 @@ public class InjuryEffects : MonoBehaviour
             //example effects, currently dont do anything
             case "LeftArm":
                 if (stage == DamageStage.Destroyed)
-                {            
-                    print("broken left arm");
+                {
                 }
                 break;
             case "Head":

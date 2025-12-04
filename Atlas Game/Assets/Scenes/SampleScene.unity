@@ -4396,6 +4396,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 572431a3b9019a64db099c54be531ba3, type: 2}
@@ -6813,6 +6817,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   plan: {fileID: 11400000, guid: 08bb25ac1db8ca649a0a5df9bd026579, type: 2}
+  limbRagdoll: {fileID: 0}
 --- !u!114 &2035543553
 MonoBehaviour:
   m_ObjectHideFlags: 0
