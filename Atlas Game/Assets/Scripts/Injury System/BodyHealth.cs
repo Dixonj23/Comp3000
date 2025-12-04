@@ -5,9 +5,8 @@ using System.Linq;
 
 public enum DamageStage { Healthy, 
     Crippled,
-    Bruised, Fractured, Shattered, 
-    Cut, Wounded, Cleaved, 
-    Stabbed, Punctured, Impaled, 
+    Bruised,
+    Wounded, 
     Destroyed}
 
 public enum DamageType
@@ -32,7 +31,7 @@ public class BodyHealth : MonoBehaviour
         public float piercingDamage;
     }
 
-    Dictionary<string, SectionState> sections = new();
+    public Dictionary<string, SectionState> sections = new();
 
     public event Action<string, DamageStage> OnSectionStageChanged;
 
@@ -72,6 +71,7 @@ public class BodyHealth : MonoBehaviour
         }
 
         UpdateLimbStage(sectionID);
+        HandleStatusEffects(sectionID);
     }
 
     void UpdateLimbStage(string sectionID)
@@ -85,6 +85,7 @@ public class BodyHealth : MonoBehaviour
         if (pct <= sec.def.crippled)
         {
             newStage = DamageStage.Crippled;
+          
         }
         else if (pct <= sec.def.wounded)
         {
@@ -104,6 +105,11 @@ public class BodyHealth : MonoBehaviour
         }
 
         OnSectionStageChanged?.Invoke(sectionID, newStage);
+
+    }
+
+    void HandleStatusEffects(string sectionID)
+    {
 
     }
 

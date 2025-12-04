@@ -114,7 +114,7 @@ public class InjuryXRayFlash : MonoBehaviour
                 mpb.SetFloat("_FlashRadius", radius);
                 mpb.SetColor("_FlashColor", color);
                 r.SetPropertyBlock(mpb);
-                Debug.Log(hitPos.name + " flash at " + hitPos.position);
+                //Debug.Log(hitPos.name + " flash at " + hitPos.position);
             }
 
             yield return null;

@@ -198,6 +198,54 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Debug",
+            "id": "04a23353-612d-4b60-9f23-a0f222a59b03",
+            "actions": [
+                {
+                    "name": "Debug Key 1",
+                    "type": "Button",
+                    "id": "e127b0da-6e44-4655-8593-1cd521e57fe2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Debug Key 2",
+                    "type": "Button",
+                    "id": "763c9500-7ad3-455e-956a-bd0ce856eed9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "e6306a69-19a1-40f5-ba02-bf2ea6d31780",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Debug Key 1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "db8e2ec5-9427-430b-b3c8-ff7faa07aaf8",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Debug Key 2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []
