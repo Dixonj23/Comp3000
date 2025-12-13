@@ -4,6 +4,7 @@ public class InputManager : MonoBehaviour
 {
     PlayerControls playerControls;
     PlayerMovement playerMovement;
+    PlayerCombatController combatController;
     AnimatorManager animatorManager;
 
     public Vector2 movementInput;
@@ -18,6 +19,7 @@ public class InputManager : MonoBehaviour
     {
         animatorManager = GetComponent<AnimatorManager>();
         playerMovement = GetComponent<PlayerMovement>();
+        combatController = GetComponent<PlayerCombatController>();
     }
 
     private void OnEnable()
@@ -30,6 +32,15 @@ public class InputManager : MonoBehaviour
             playerControls.PlayerActions.Sprint.performed += i => sprint_Input = true;
             playerControls.PlayerActions.Sprint.canceled += i => sprint_Input = false;
             playerControls.PlayerActions.Jump.performed += i => jump_Input = true;
+
+            playerControls.PlayerCombat.LightAttack.performed +=
+           i => HandleCombatInput(CombatInput.Light);
+
+            playerControls.PlayerCombat.HeavyAttack.performed +=
+                i => HandleCombatInput(CombatInput.Heavy);
+
+            playerControls.PlayerCombat.Empower.performed +=
+                i => HandleCombatInput(CombatInput.Enhance);
 
         }
 
@@ -46,7 +57,6 @@ public class InputManager : MonoBehaviour
         HandleMovementInput();
         HandleSprintingInput();
         HandleJumpInput();
-
     }
 
     private void HandleMovementInput()
@@ -84,5 +94,15 @@ public class InputManager : MonoBehaviour
             jump_Input = false;
             playerMovement.HandleJumping();
         }
+    }
+
+    private void HandleCombatInput(CombatInput input)
+    {
+        if (!playerMovement.isInCombat)
+            return;
+
+        //Debug.Log($"Combat input received: {input}");
+
+        combatController.HandleInput(input);
     }
 }

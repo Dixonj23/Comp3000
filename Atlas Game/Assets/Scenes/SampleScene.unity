@@ -6670,6 +6670,10 @@ GameObject:
   - component: {fileID: 2035543552}
   - component: {fileID: 2035543553}
   - component: {fileID: 2035543554}
+  - component: {fileID: 2035543559}
+  - component: {fileID: 2035543557}
+  - component: {fileID: 2035543556}
+  - component: {fileID: 2035543555}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -6848,6 +6852,68 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animatorManager: {fileID: 2035543549}
   limbBones: []
+--- !u!114 &2035543555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035543544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f344bd9526b77604ea36c658337d624c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isEnhanced: 0
+--- !u!114 &2035543556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035543544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50ff78baf36f5004da20a6f1d4334362, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 1243142555}
+  hitboxRoot: {fileID: 286511546}
+--- !u!114 &2035543557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035543544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48a47b9a3706b0f4ea8de5d0c6e81aba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultLightAttack: {fileID: 11400000, guid: 0393cf1d95c6c9f4e96d07fb02c7ab89, type: 2}
+  defaultHeavyAttack: {fileID: 11400000, guid: 2b4eb10d5e2df704489bc4e972945ff5, type: 2}
+  enhancedLightAttack: {fileID: 11400000, guid: da4574217f1a9b64091a7d60aff1bbc1, type: 2}
+  enhancedHeavyAttack: {fileID: 11400000, guid: 5c467a3452c8775478184f14218f8025, type: 2}
+  comboChains:
+  - {fileID: 11400000, guid: 823018d5d7d62624fa837a5d5745ed56, type: 2}
+  - {fileID: 11400000, guid: a855e16fd839ccf439ab7077b8dfb0a4, type: 2}
+  comboTimeout: 2
+--- !u!114 &2035543559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035543544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19ef3f6d4bd33341a01dcf740919d2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comboChainResolver: {fileID: 2035543557}
+  combatController: {fileID: 2035543556}
+  enhance: {fileID: 2035543555}
 --- !u!4 &2056204212 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2072040086291044643, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}

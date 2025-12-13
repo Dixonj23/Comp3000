@@ -1,0 +1,56 @@
+﻿using UnityEngine;
+
+public class PlayerCombatController : MonoBehaviour
+{
+    //public ComboBuffer comboBuffer;
+    public ComboChainResolver comboChainResolver;
+    public CombatController combatController;
+    public EnhanceState enhance;
+
+    CombatInput? bufferedInput;
+
+    public void HandleInput(CombatInput input)
+    {
+        if (input == CombatInput.Enhance)
+        {
+            enhance.Activate();
+            return;
+        }
+
+        // If an attack is playing, buffer ONE input
+        if (combatController.IsAttacking)
+        {
+            bufferedInput = input;
+            return;
+        }
+
+        ExecuteInput(input);
+    }
+
+    void ExecuteInput(CombatInput input)
+    {
+        bool enhanced = enhance.isEnhanced;
+
+        AttackData attack = comboChainResolver.ResolveNext(input, enhanced);
+
+        if (enhanced)
+            enhance.Consume();
+
+        comboChainResolver.NotifyAttackStarted();
+        combatController.PerformAttack(attack);
+    }
+
+    public void OnAttackFinished()
+    {
+        //Debug.Log("OnAttackFinished called");
+
+        if (bufferedInput.HasValue)
+        {
+            CombatInput next = bufferedInput.Value;
+            bufferedInput = null;
+
+            ExecuteInput(next);
+        }
+    }
+}
+
