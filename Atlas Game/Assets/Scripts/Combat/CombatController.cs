@@ -1,20 +1,26 @@
 using System.Collections;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class CombatController : MonoBehaviour
 {
     public Animator animator;
-    public Transform hitboxRoot;
+    HitboxAnchorMap anchorMap;
 
     public bool IsAttacking { get; private set; }
 
+    void Awake()
+    {
+        anchorMap = GetComponent<HitboxAnchorMap>();
+    }
+
     public void PerformAttack(AttackData attack)
     {
-        Debug.Log("Performing attack: " + attack.attackName);
+        //Debug.Log("Performing attack: " + attack.attackName);
 
         if (attack == null)
         {
-            Debug.LogError("PerformAttack called with NULL AttackData");
+           // Debug.LogError("PerformAttack called with NULL AttackData");
             return;
         }
 
@@ -36,21 +42,32 @@ public class CombatController : MonoBehaviour
         yield return new WaitForSeconds(attack.recoveryTime);
         IsAttacking = false;
 
-        Debug.Log("Attack ended, IsAttacking = " + IsAttacking);
+        //Debug.Log("Attack ended, IsAttacking = " + IsAttacking);
         GetComponent<PlayerCombatController>()?.OnAttackFinished();
     }
 
     GameObject SpawnHitbox(AttackData attack)
     {
-        var hb = Instantiate(
+        Transform anchor = anchorMap.GetAnchor(attack.hitboxAnchor);
+        if (!anchor) return null;
+
+        Vector3 spawnPos =
+            anchor.position +
+            anchor.TransformDirection(attack.hitboxOffset);
+
+        GameObject hb = Instantiate(
             attack.hitboxPrefab,
-            hitboxRoot.position + hitboxRoot.TransformDirection(attack.hitboxOffset),
-            hitboxRoot.rotation,
-            hitboxRoot
+            spawnPos,
+            anchor.rotation
         );
 
-        hb.GetComponent<AttackHitbox>().Init(this, attack);
+        AttackHitbox hitbox = hb.GetComponent<AttackHitbox>();
+        hitbox.Init(this, attack);
+        hitbox.followTarget = anchor;
+
+        Physics.SyncTransforms();
         return hb;
     }
+
 }
 

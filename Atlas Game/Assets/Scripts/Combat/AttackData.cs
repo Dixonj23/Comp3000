@@ -1,5 +1,17 @@
 using UnityEngine;
 
+
+public enum HitboxAnchor
+{
+    LeftHand,
+    RightHand,
+    LeftFoot,
+    RightFoot,
+    Head,
+    Torso,
+    Weapon
+}
+
 public enum AttackType
 {
     Light,
@@ -28,6 +40,7 @@ public class AttackData : ScriptableObject
 
     [Header("Hitbox")]
     public GameObject hitboxPrefab;
+    public HitboxAnchor hitboxAnchor;
     public Vector3 hitboxOffset;
     public Vector3 hitboxSize;
 

@@ -4,22 +4,38 @@ public class AttackHitbox : MonoBehaviour
 {
     AttackData attack;
     CombatController owner;
+    public Transform followTarget;
+    Transform ownerRoot;
 
     public void Init(CombatController owner, AttackData attack)
     {
         this.owner = owner;
         this.attack = attack;
+        ownerRoot = owner.transform.root;
+    }
+
+    void LateUpdate()
+    {
+        if (followTarget)
+            transform.SetPositionAndRotation(
+                followTarget.position,
+                followTarget.rotation
+            );
     }
 
     void OnTriggerEnter(Collider other)
     {
-        var tag = other.GetComponent<BodySectionTag>();
+        if (other.transform.root == ownerRoot)
+            return;
+
+        BodySectionTag tag = other.GetComponent<BodySectionTag>();
         if (tag != null)
         {
-            var body = other.GetComponentInParent<BodyHealth>();
+            BodyHealth body = other.GetComponentInParent<BodyHealth>();
             if (body != null)
             {
-                ApplyDamage(body, tag);
+                //ApplyDamage(body, tag);
+                body.ApplyHit(tag.sectionId, 10, DamageType.Bludgeoning);
             }
         }
     }
