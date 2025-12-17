@@ -20,7 +20,7 @@ public enum DamageType
 public class BodyHealth : MonoBehaviour
 {
     public BodyPlan plan;
-    public RagdollHandler limbRagdoll;
+    //public RagdollHandler limbRagdoll;
     public class SectionState
     {
         public SectionDef def;
@@ -101,8 +101,8 @@ public class BodyHealth : MonoBehaviour
         if (sec.health == 0)
         {
             newStage = DamageStage.Destroyed;
-            limbRagdoll.ActivateLimbRagdoll(sectionID);
-            limbRagdoll.DisableLimbAnimation(sectionID);
+            //limbRagdoll.ActivateLimbRagdoll(sectionID);
+            //limbRagdoll.DisableLimbAnimation(sectionID);
         }
             
 

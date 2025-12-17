@@ -13,6 +13,13 @@ public class WeaponHitbox : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        HitReactionController reaction =
+            other.GetComponentInParent<HitReactionController>();
+
+        if (reaction)
+        {
+            reaction.React(transform.position);
+        }
 
         var tag = other.GetComponent<BodySectionTag>();
         if (tag != null)

@@ -28,6 +28,14 @@ public class AttackHitbox : MonoBehaviour
         if (other.transform.root == ownerRoot)
             return;
 
+        HitReactionController reaction =
+            other.GetComponentInParent<HitReactionController>();
+
+        if (reaction)
+        {
+            reaction.React(transform.position);
+        }
+
         BodySectionTag tag = other.GetComponent<BodySectionTag>();
         if (tag != null)
         {

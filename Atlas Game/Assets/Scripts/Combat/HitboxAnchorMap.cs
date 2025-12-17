@@ -6,6 +6,7 @@ public class HitboxAnchorMap : MonoBehaviour
     [System.Serializable]
     public struct AnchorEntry
     {
+        public string id;
         public HitboxAnchor anchor;
         public Transform transform;
     }
