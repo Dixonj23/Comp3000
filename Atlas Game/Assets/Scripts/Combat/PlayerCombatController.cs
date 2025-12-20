@@ -11,6 +11,7 @@ public class PlayerCombatController : MonoBehaviour
 
     public void HandleInput(CombatInput input)
     {
+
         if (input == CombatInput.Enhance)
         {
             enhance.Activate();

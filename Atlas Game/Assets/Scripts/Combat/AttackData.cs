@@ -34,9 +34,7 @@ public class AttackData : ScriptableObject
     [Header("Damage")]
     public float baseDamage;
 
-    [Range(0, 1)] public float bludgeoning;
-    [Range(0, 1)] public float slashing;
-    [Range(0, 1)] public float piercing;
+    public DamageType damageType;
 
     [Header("Hitbox")]
     public GameObject hitboxPrefab;
@@ -47,4 +45,8 @@ public class AttackData : ScriptableObject
     [Header("Reactions")]
     public float hitStun;
     public float knockback;
+
+    [Header("Block Interaction")]
+    public bool breaksBlock;
+
 }

@@ -6,6 +6,8 @@ public class InputManager : MonoBehaviour
     PlayerMovement playerMovement;
     PlayerCombatController combatController;
     AnimatorManager animatorManager;
+    BlockParryController blockController;
+
 
     public Vector2 movementInput;
     public float moveAmount;
@@ -20,6 +22,7 @@ public class InputManager : MonoBehaviour
         animatorManager = GetComponent<AnimatorManager>();
         playerMovement = GetComponent<PlayerMovement>();
         combatController = GetComponent<PlayerCombatController>();
+        blockController = GetComponent<BlockParryController>();
     }
 
     private void OnEnable()
@@ -42,6 +45,17 @@ public class InputManager : MonoBehaviour
             playerControls.PlayerCombat.Empower.performed +=
                 i => HandleCombatInput(CombatInput.Enhance);
 
+            playerControls.PlayerCombat.Block.performed += i =>
+            {
+                if (playerMovement.isInCombat && blockController)
+                    blockController.StartBlock();
+            };
+
+            playerControls.PlayerCombat.Block.canceled += i =>
+            {
+                if (blockController)
+                    blockController.EndBlock();
+            };
         }
 
         playerControls.Enable();
@@ -99,6 +113,9 @@ public class InputManager : MonoBehaviour
     private void HandleCombatInput(CombatInput input)
     {
         if (!playerMovement.isInCombat)
+            return;
+
+        if (blockController && blockController.isBlocking)
             return;
 
         //Debug.Log($"Combat input received: {input}");

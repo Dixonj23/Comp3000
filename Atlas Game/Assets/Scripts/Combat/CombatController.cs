@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
+
 
 public class CombatController : MonoBehaviour
 {
@@ -67,6 +67,18 @@ public class CombatController : MonoBehaviour
 
         Physics.SyncTransforms();
         return hb;
+    }
+
+    public string GetSectionIdForAnchor(HitboxAnchor anchor)
+    {
+        return anchor switch
+        {
+            HitboxAnchor.LeftHand => "LeftArm",
+            HitboxAnchor.RightHand => "RightArm",
+            HitboxAnchor.LeftFoot => "LeftLeg",
+            HitboxAnchor.RightFoot => "RightLeg",
+            _ => "Torso"
+        };
     }
 
 }

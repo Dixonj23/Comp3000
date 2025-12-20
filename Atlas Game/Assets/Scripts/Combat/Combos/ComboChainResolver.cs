@@ -18,11 +18,6 @@ public class ComboChainResolver : MonoBehaviour
     {
         float now = Time.time;
 
-        // Reset if too slow
-        if (now - state.lastInputTime > comboTimeout)
-            state.Reset();
-
-
         // Try to continue current chain
         if (state.activeChain != null)
         {
@@ -33,6 +28,7 @@ public class ComboChainResolver : MonoBehaviour
                 if (link.input == input)
                 {
                     state.stepIndex++;
+                    state.lastInputTime = now;
 
                     return (isEnhanced && link.enhancedAttack != null)
                         ? link.enhancedAttack
@@ -43,12 +39,15 @@ public class ComboChainResolver : MonoBehaviour
 
         foreach (var chain in comboChains)
         {
+            if (chain.links == null || chain.links.Count == 0) continue;
+
             ComboLink first = chain.links[0];
 
             if (first.input == input)
             {
                 state.activeChain = chain;
                 state.stepIndex = 1;
+                state.lastInputTime = now;
 
                 return (isEnhanced && first.enhancedAttack != null)
                     ? first.enhancedAttack
@@ -56,7 +55,10 @@ public class ComboChainResolver : MonoBehaviour
             }
         }
 
-        state.Reset();
+        // Reset if too slow
+        if (now - state.lastInputTime > comboTimeout)
+            state.Reset();
+
         return GetDefaultAttack(input, isEnhanced);
     }
 

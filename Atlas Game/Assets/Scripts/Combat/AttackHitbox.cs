@@ -6,6 +6,7 @@ public class AttackHitbox : MonoBehaviour
     CombatController owner;
     public Transform followTarget;
     Transform ownerRoot;
+    public HitboxAnchor hitboxAnchor;
 
     public void Init(CombatController owner, AttackData attack)
     {
@@ -36,23 +37,67 @@ public class AttackHitbox : MonoBehaviour
             reaction.React(transform.position);
         }
 
+        BlockParryController block = other.GetComponentInParent<BlockParryController>();
+
+        BlockResult result = BlockResult.None;
+
+        if (block)
+        {
+            result = block.EvaluateHit(transform.position, attack);
+        }
+            
+
         BodySectionTag tag = other.GetComponent<BodySectionTag>();
         if (tag != null)
         {
             BodyHealth body = other.GetComponentInParent<BodyHealth>();
             if (body != null)
             {
-                //ApplyDamage(body, tag);
-                body.ApplyHit(tag.sectionId, 10, DamageType.Bludgeoning);
+                if (result == BlockResult.None)
+                {
+                    body.ApplyHit(tag.sectionId, attack.baseDamage, attack.damageType);
+                }
+
+                if (result == BlockResult.Blocked)
+                {
+                    float reduced = block.ModifyIncomingDamage(attack.baseDamage);
+
+                    body.ApplyHit(tag.sectionId, reduced, attack.damageType);
+                }
+
+                if (result == BlockResult.Parried)
+                {
+                    ApplyParryCounterDamage(other);
+                    return;
+                }
+
+                if (result == BlockResult.BlockBroken)
+                {
+                    body.ApplyHit(tag.sectionId, attack.baseDamage, attack.damageType);
+                    return;
+
+                }
             }
         }
     }
 
-    void ApplyDamage(BodyHealth body, BodySectionTag tag)
+    void ApplyParryCounterDamage(Collider defender)
     {
-        body.ApplyHit(tag.sectionId, attack.baseDamage * attack.bludgeoning, DamageType.Bludgeoning);
-        body.ApplyHit(tag.sectionId, attack.baseDamage * attack.piercing, DamageType.Piercing);
-        body.ApplyHit(tag.sectionId, attack.baseDamage * attack.slashing, DamageType.Slashing);
+        BodyHealth attackerHealth =
+            owner.GetComponent<BodyHealth>();
+
+        if (!attackerHealth)
+            return;
+
+        string limbSection =
+            owner.GetSectionIdForAnchor(attack.hitboxAnchor);
+
+
+        attackerHealth.ApplyHit(limbSection, attack.baseDamage * 0.5f, DamageType.Bludgeoning);
+        
     }
+
+
+
 }
 

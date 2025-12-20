@@ -2205,6 +2205,7 @@ MonoBehaviour:
   animator: {fileID: 2059843550}
   reactionProfile: {fileID: 11400000, guid: 2cc6fb93a8d891747a7a63d66781084e, type: 2}
   reactionLayerName: HitReaction
+  directionReference: {fileID: 0}
 --- !u!114 &368125050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7696,6 +7697,7 @@ MonoBehaviour:
   animator: {fileID: 395210924}
   reactionProfile: {fileID: 11400000, guid: 2cc6fb93a8d891747a7a63d66781084e, type: 2}
   reactionLayerName: HitReaction
+  directionReference: {fileID: 0}
 --- !u!114 &1286422127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7825,9 +7827,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   combatController: {fileID: 1286422135}
+  coreCombatController: {fileID: 0}
   comboSequence: 000000000000000001000000
-  timeBetweenInputs: 0.2
-  timeBetweenCombos: 1.5
+  delayAfterEachAttack: 0.05
+  timeBetweenCombos: 2
 --- !u!114 &1286422135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10696,6 +10699,7 @@ MonoBehaviour:
   animator: {fileID: 44466699}
   reactionProfile: {fileID: 11400000, guid: 2cc6fb93a8d891747a7a63d66781084e, type: 2}
   reactionLayerName: HitReaction
+  directionReference: {fileID: 0}
 --- !u!1 &1983865407 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2715566404302941441, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
@@ -11058,6 +11062,7 @@ GameObject:
   - component: {fileID: 2035543555}
   - component: {fileID: 2035543560}
   - component: {fileID: 2035543561}
+  - component: {fileID: 2035543562}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -11331,6 +11336,33 @@ MonoBehaviour:
   animator: {fileID: 1243142555}
   reactionProfile: {fileID: 11400000, guid: 444f580bda069d547a484f1f52cfba16, type: 2}
   reactionLayerName: HitReaction
+  directionReference: {fileID: 0}
+--- !u!114 &2035543562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035543544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05541784b3d587e4696e4b3408cfce2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canBlock: 1
+  canParry: 1
+  blockDamageMultiplier: 0.4
+  canBeBlockBroken: 1
+  blockBreakState: Block_Break
+  blockBreakStunTime: 0.6
+  parryWindow: 0.15
+  animatorManager: {fileID: 2035543549}
+  blockLayerName: Block
+  blockLoopState: Block_Loop
+  blockHitState: Block_Hit
+  blockBlendInTime: 0.15
+  blockBlendOutTime: 0.1
+  isBlocking: 0
 --- !u!4 &2056204212 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2072040086291044643, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}

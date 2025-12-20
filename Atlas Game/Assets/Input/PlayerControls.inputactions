@@ -231,7 +231,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Block / Parry",
+                    "name": "Block",
                     "type": "Button",
                     "id": "ada7180e-d27e-48f8-805a-5ec8f3c50582",
                     "expectedControlType": "",
@@ -303,7 +303,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Block / Parry",
+                    "action": "Block",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

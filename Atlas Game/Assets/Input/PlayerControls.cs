@@ -317,7 +317,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Block / Parry"",
+                    ""name"": ""Block"",
                     ""type"": ""Button"",
                     ""id"": ""ada7180e-d27e-48f8-805a-5ec8f3c50582"",
                     ""expectedControlType"": """",
@@ -389,7 +389,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Block / Parry"",
+                    ""action"": ""Block"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -458,7 +458,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_PlayerCombat_LightAttack = m_PlayerCombat.FindAction("Light Attack", throwIfNotFound: true);
         m_PlayerCombat_HeavyAttack = m_PlayerCombat.FindAction("Heavy Attack", throwIfNotFound: true);
         m_PlayerCombat_Empower = m_PlayerCombat.FindAction("Empower", throwIfNotFound: true);
-        m_PlayerCombat_BlockParry = m_PlayerCombat.FindAction("Block / Parry", throwIfNotFound: true);
+        m_PlayerCombat_Block = m_PlayerCombat.FindAction("Block", throwIfNotFound: true);
         // Debug
         m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
         m_Debug_DebugKey1 = m_Debug.FindAction("Debug Key 1", throwIfNotFound: true);
@@ -752,7 +752,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_PlayerCombat_LightAttack;
     private readonly InputAction m_PlayerCombat_HeavyAttack;
     private readonly InputAction m_PlayerCombat_Empower;
-    private readonly InputAction m_PlayerCombat_BlockParry;
+    private readonly InputAction m_PlayerCombat_Block;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player Combat".
     /// </summary>
@@ -777,9 +777,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Empower => m_Wrapper.m_PlayerCombat_Empower;
         /// <summary>
-        /// Provides access to the underlying input action "PlayerCombat/BlockParry".
+        /// Provides access to the underlying input action "PlayerCombat/Block".
         /// </summary>
-        public InputAction @BlockParry => m_Wrapper.m_PlayerCombat_BlockParry;
+        public InputAction @Block => m_Wrapper.m_PlayerCombat_Block;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -815,9 +815,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Empower.started += instance.OnEmpower;
             @Empower.performed += instance.OnEmpower;
             @Empower.canceled += instance.OnEmpower;
-            @BlockParry.started += instance.OnBlockParry;
-            @BlockParry.performed += instance.OnBlockParry;
-            @BlockParry.canceled += instance.OnBlockParry;
+            @Block.started += instance.OnBlock;
+            @Block.performed += instance.OnBlock;
+            @Block.canceled += instance.OnBlock;
         }
 
         /// <summary>
@@ -838,9 +838,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Empower.started -= instance.OnEmpower;
             @Empower.performed -= instance.OnEmpower;
             @Empower.canceled -= instance.OnEmpower;
-            @BlockParry.started -= instance.OnBlockParry;
-            @BlockParry.performed -= instance.OnBlockParry;
-            @BlockParry.canceled -= instance.OnBlockParry;
+            @Block.started -= instance.OnBlock;
+            @Block.performed -= instance.OnBlock;
+            @Block.canceled -= instance.OnBlock;
         }
 
         /// <summary>
@@ -1047,12 +1047,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnEmpower(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Block / Parry" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Block" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnBlockParry(InputAction.CallbackContext context);
+        void OnBlock(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Debug" which allows adding and removing callbacks.
