@@ -5,6 +5,7 @@ public class PlayerCombatController : MonoBehaviour
     //public ComboBuffer comboBuffer;
     public ComboChainResolver comboChainResolver;
     public CombatController combatController;
+    public DodgeController dodgeController;
     public EnhanceState enhance;
 
     CombatInput? bufferedInput;
@@ -30,7 +31,7 @@ public class PlayerCombatController : MonoBehaviour
 
     void ExecuteInput(CombatInput input)
     {
-        bool enhanced = enhance.isEnhanced;
+        bool enhanced = enhance.isEnhanced || dodgeController.ConsumePerfectDodge();
 
         AttackData attack = comboChainResolver.ResolveNext(input, enhanced);
 

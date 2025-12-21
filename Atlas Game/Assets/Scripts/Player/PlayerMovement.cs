@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     AnimatorManager animatorManager;
     InputManager inputManager;
     public ThirdPersonCam cam;
+    DodgeController dodgeController;
 
     [Header("Movement Flags")]
     public bool isSprinting;
@@ -61,7 +62,7 @@ public class PlayerMovement : MonoBehaviour
         inputManager = GetComponent<InputManager>();
         playerManager = GetComponent<PlayerManager>();
         animatorManager = GetComponent<AnimatorManager>();
-
+        dodgeController = GetComponent<DodgeController>();
     }
 
     private void Start()
@@ -73,6 +74,12 @@ public class PlayerMovement : MonoBehaviour
     //bags all movement into one function
     public void HandleAllMovement()
     {
+        if (dodgeController != null && dodgeController.IsDodging)
+        {
+            HandleFallingAndLanding(); // still allow gravity / grounding
+            return;
+        }
+
         if (cam.currentStyle == ThirdPersonCam.CameraStyle.Combat)
         {
             isInCombat = true;
@@ -275,12 +282,15 @@ public class PlayerMovement : MonoBehaviour
     // function to step over small obstacles and walk up stairs
     void StepClimb()
     {
+        
+
         moveDirection = transform.TransformDirection(moveDirection).normalized;
         float stepRayLowerOffset = 0.25f;
         float stepRayUpperOffset = 0.35f;
 
         Debug.DrawRay(stepRayLower.transform.position, moveDirection * stepRayLowerOffset, Color.green);
         Debug.DrawRay(stepRayUpper.transform.position, moveDirection * stepRayUpperOffset, Color.red);
+
         if (moveDirection.sqrMagnitude > 0.1f)
         {
             if (Physics.Raycast(stepRayLower.transform.position, moveDirection, out RaycastHit hitLower, stepRayLowerOffset, whatIsStep))

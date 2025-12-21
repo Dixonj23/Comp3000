@@ -3207,7 +3207,7 @@ Transform:
   m_GameObject: {fileID: 477441123}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0.434, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7662,6 +7662,7 @@ GameObject:
   - component: {fileID: 1286422133}
   - component: {fileID: 1286422132}
   - component: {fileID: 1286422136}
+  - component: {fileID: 1286422137}
   m_Layer: 0
   m_Name: Attack Dummy
   m_TagString: Untagged
@@ -7845,6 +7846,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   comboChainResolver: {fileID: 1286422133}
   combatController: {fileID: 1286422125}
+  dodgeController: {fileID: 1286422137}
   enhance: {fileID: 1286422132}
 --- !u!114 &1286422136
 MonoBehaviour:
@@ -7880,6 +7882,23 @@ MonoBehaviour:
   - id: Weapon
     anchor: 6
     transform: {fileID: 664256707}
+--- !u!114 &1286422137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1286422124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df8300a5c5625f14e97b173beeb495b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canDodge: 1
+  dodgeProfile: {fileID: 11400000, guid: b843bf8ec268b394785bdc575d847510, type: 2}
+  animator: {fileID: 395210924}
+  dodgeLayerName: Dodge
+  hasPerfectDodgeBuff: 0
 --- !u!1 &1299028246
 GameObject:
   m_ObjectHideFlags: 0
@@ -11063,6 +11082,7 @@ GameObject:
   - component: {fileID: 2035543560}
   - component: {fileID: 2035543561}
   - component: {fileID: 2035543562}
+  - component: {fileID: 2035543563}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -11286,6 +11306,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   comboChainResolver: {fileID: 2035543557}
   combatController: {fileID: 2035543556}
+  dodgeController: {fileID: 2035543563}
   enhance: {fileID: 2035543555}
 --- !u!114 &2035543560
 MonoBehaviour:
@@ -11354,15 +11375,32 @@ MonoBehaviour:
   blockDamageMultiplier: 0.4
   canBeBlockBroken: 1
   blockBreakState: Block_Break
-  blockBreakStunTime: 0.6
+  blockBreakDuration: 0.6
   parryWindow: 0.15
   animatorManager: {fileID: 2035543549}
   blockLayerName: Block
   blockLoopState: Block_Loop
   blockHitState: Block_Hit
   blockBlendInTime: 0.15
-  blockBlendOutTime: 0.1
+  blockBlendOutTime: 0.6
   isBlocking: 0
+--- !u!114 &2035543563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035543544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df8300a5c5625f14e97b173beeb495b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canDodge: 1
+  dodgeProfile: {fileID: 11400000, guid: b843bf8ec268b394785bdc575d847510, type: 2}
+  animator: {fileID: 1243142555}
+  dodgeLayerName: Dodge
+  hasPerfectDodgeBuff: 0
 --- !u!4 &2056204212 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2072040086291044643, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}

@@ -7,6 +7,7 @@ public class InputManager : MonoBehaviour
     PlayerCombatController combatController;
     AnimatorManager animatorManager;
     BlockParryController blockController;
+    DodgeController dodgeController;
 
 
     public Vector2 movementInput;
@@ -23,6 +24,7 @@ public class InputManager : MonoBehaviour
         playerMovement = GetComponent<PlayerMovement>();
         combatController = GetComponent<PlayerCombatController>();
         blockController = GetComponent<BlockParryController>();
+        dodgeController = GetComponent<DodgeController>();
     }
 
     private void OnEnable()
@@ -36,15 +38,18 @@ public class InputManager : MonoBehaviour
             playerControls.PlayerActions.Sprint.canceled += i => sprint_Input = false;
             playerControls.PlayerActions.Jump.performed += i => jump_Input = true;
 
+            //attacks
             playerControls.PlayerCombat.LightAttack.performed +=
            i => HandleCombatInput(CombatInput.Light);
 
             playerControls.PlayerCombat.HeavyAttack.performed +=
                 i => HandleCombatInput(CombatInput.Heavy);
 
+            // empower/enhance
             playerControls.PlayerCombat.Empower.performed +=
                 i => HandleCombatInput(CombatInput.Enhance);
 
+            //Blocking
             playerControls.PlayerCombat.Block.performed += i =>
             {
                 if (playerMovement.isInCombat && blockController)
@@ -56,6 +61,14 @@ public class InputManager : MonoBehaviour
                 if (blockController)
                     blockController.EndBlock();
             };
+
+            //dodging
+            playerControls.PlayerCombat.Dodge.performed += i =>
+            {
+                if (dodgeController)
+                    dodgeController.StartDodge(movementInput);
+            };
+
         }
 
         playerControls.Enable();

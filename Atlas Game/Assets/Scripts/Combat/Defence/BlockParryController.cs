@@ -24,7 +24,7 @@ public class BlockParryController : MonoBehaviour
     [Header("Block Break")]
     public bool canBeBlockBroken = true;
     [SerializeField] string blockBreakState = "Block_Break";
-    [SerializeField] float blockBreakStunTime = 0.6f;
+    [SerializeField] float blockBreakDuration = 0.6f;
 
     [Header("Parry Settings")]
     public float parryWindow = 0.15f;
@@ -126,15 +126,21 @@ public class BlockParryController : MonoBehaviour
     {
         isBlocking = false;
 
-        animator.Play(blockBreakState, blockLayer, 0f);
-        StartBlend(0f, blockBlendOutTime);
+        if (blendRoutine != null)
+            StopCoroutine(blendRoutine);
 
-        // Optional: disable blocking temporarily
-        Invoke(nameof(EndBlockBreak), blockBreakStunTime);
+        animator.SetLayerWeight(blockLayer, 1f);
+
+        animator.Play(blockBreakState, blockLayer, 0f);
+
+        StartCoroutine(BlockBreakRecovery());
     }
 
-    void EndBlockBreak()
+    IEnumerator BlockBreakRecovery()
     {
-        // Defender can block again after stun
+        yield return new WaitForSeconds(blockBreakDuration);
+
+        // Now blend out smoothly
+        StartBlend(0f, blockBlendOutTime);
     }
 }
