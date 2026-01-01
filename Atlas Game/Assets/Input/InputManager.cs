@@ -65,6 +65,9 @@ public class InputManager : MonoBehaviour
             //dodging
             playerControls.PlayerCombat.Dodge.performed += i =>
             {
+                if (!playerMovement.isInCombat)
+                    return;
+
                 if (dodgeController)
                     dodgeController.StartDodge(movementInput);
             };

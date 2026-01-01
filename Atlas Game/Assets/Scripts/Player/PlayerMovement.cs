@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
     public bool isInCombat;
 
     [Header("Movement speeds")]
-    float moveSpeed = 0f;
+    public float moveSpeed = 0f;
     public float walkSpeed = 1.5f;
     public float strafeSpeed = 3f;
     public float runSpeed = 5f;
@@ -92,6 +92,11 @@ public class PlayerMovement : MonoBehaviour
             HandleFallingAndLanding();
 
         if (playerManager.isInteracting)
+        {
+            return;
+        }
+
+        if (animatorManager.animator.GetBool("moveLock"))
         {
             return;
         }
@@ -284,7 +289,7 @@ public class PlayerMovement : MonoBehaviour
     {
         
 
-        moveDirection = transform.TransformDirection(moveDirection).normalized;
+        //moveDirection = transform.TransformDirection(moveDirection).normalized;
         float stepRayLowerOffset = 0.25f;
         float stepRayUpperOffset = 0.35f;
 

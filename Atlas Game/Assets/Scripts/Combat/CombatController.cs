@@ -6,12 +6,17 @@ public class CombatController : MonoBehaviour
 {
     public Animator animator;
     HitboxAnchorMap anchorMap;
-
     public bool IsAttacking { get; private set; }
+    public bool IsMovementLocked { get; private set; }
+
+    private int combatLayer;
+    private int fullBodyAttackLayer;
 
     void Awake()
     {
         anchorMap = GetComponent<HitboxAnchorMap>();
+        combatLayer = animator.GetLayerIndex("Combat");
+        fullBodyAttackLayer = animator.GetLayerIndex("FullBodyAttack");
     }
 
     public void PerformAttack(AttackData attack)
@@ -30,8 +35,17 @@ public class CombatController : MonoBehaviour
     IEnumerator AttackRoutine(AttackData attack)
     {
         IsAttacking = true;
+        
+        int layer = attack.bodyType == AttackBodyType.FullBody
+        ? fullBodyAttackLayer
+        : combatLayer;
 
-        animator.Play(attack.attackName);
+        if (attack.bodyType == AttackBodyType.FullBody)
+        {
+            animator.SetBool("moveLock", true);
+        }
+
+        animator.Play(attack.attackName, layer, 0f);
 
         yield return new WaitForSeconds(attack.windupTime);
 
@@ -41,6 +55,7 @@ public class CombatController : MonoBehaviour
 
         yield return new WaitForSeconds(attack.recoveryTime);
         IsAttacking = false;
+        animator.SetBool("moveLock", false);
 
         //Debug.Log("Attack ended, IsAttacking = " + IsAttacking);
         GetComponent<PlayerCombatController>()?.OnAttackFinished();

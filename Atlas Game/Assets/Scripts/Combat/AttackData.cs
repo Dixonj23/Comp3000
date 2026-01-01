@@ -20,6 +20,12 @@ public enum AttackType
     Counter
 }
 
+public enum AttackBodyType
+{
+    UpperBody,
+    FullBody
+}
+
 [CreateAssetMenu(menuName = "Combat/Attack")]
 public class AttackData : ScriptableObject
 {
@@ -48,5 +54,8 @@ public class AttackData : ScriptableObject
 
     [Header("Block Interaction")]
     public bool breaksBlock;
+
+    [Header("Animation")]
+    public AttackBodyType bodyType;
 
 }

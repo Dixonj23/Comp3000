@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class PlayerCombatController : MonoBehaviour
 {
@@ -38,6 +39,7 @@ public class PlayerCombatController : MonoBehaviour
         if (enhanced)
             enhance.Consume();
 
+
         comboChainResolver.NotifyAttackStarted();
         combatController.PerformAttack(attack);
     }
@@ -45,6 +47,7 @@ public class PlayerCombatController : MonoBehaviour
     public void OnAttackFinished()
     {
         //Debug.Log("OnAttackFinished called");
+
 
         if (bufferedInput.HasValue)
         {
