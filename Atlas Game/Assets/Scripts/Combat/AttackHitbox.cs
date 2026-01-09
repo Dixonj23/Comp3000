@@ -53,9 +53,17 @@ public class AttackHitbox : MonoBehaviour
             BodyHealth body = other.GetComponentInParent<BodyHealth>();
             if (body != null)
             {
+
+                CombatResourceController resource =
+                        owner.GetComponent<CombatResourceController>();
+
                 if (result == BlockResult.None)
                 {
                     body.ApplyHit(tag.sectionId, attack.baseDamage, attack.damageType);
+                    if (resource)
+                    {
+                        resource.Gain(attack.resourceGain);
+                    }
                 }
 
                 if (result == BlockResult.Blocked)
@@ -63,6 +71,10 @@ public class AttackHitbox : MonoBehaviour
                     float reduced = block.ModifyIncomingDamage(attack.baseDamage);
 
                     body.ApplyHit(tag.sectionId, reduced, attack.damageType);
+                    if (resource)
+                    {
+                        resource.Gain(attack.resourceGain / 2);
+                    }
                 }
 
                 if (result == BlockResult.Parried)
@@ -74,6 +86,10 @@ public class AttackHitbox : MonoBehaviour
                 if (result == BlockResult.BlockBroken)
                 {
                     body.ApplyHit(tag.sectionId, attack.baseDamage, attack.damageType);
+                    if (resource)
+                    {
+                        resource.Gain(attack.resourceGain / 2);
+                    }
                     return;
 
                 }

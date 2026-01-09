@@ -58,4 +58,6 @@ public class AttackData : ScriptableObject
     [Header("Animation")]
     public AttackBodyType bodyType;
 
+    [Header("Resource")]
+    public float resourceGain = 5f;
 }

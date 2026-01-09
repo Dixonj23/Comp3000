@@ -110,10 +110,19 @@ public class BlockParryController : MonoBehaviour
             return BlockResult.BlockBroken;
         }
 
+        CombatResourceController resource = GetComponent<CombatResourceController>();
+
         if (canParry && Time.time - blockStartTime <= parryWindow)
+        {
+            if (resource)
+                resource.Gain(15f);
+
             return BlockResult.Parried;
+        }
 
         animator.Play(blockHitState, blockLayer, 0f);
+        if (resource)
+            resource.Gain(2f);
         return BlockResult.Blocked;
     }
 

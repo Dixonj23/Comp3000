@@ -123,6 +123,14 @@ public class DodgeController : MonoBehaviour
         if (elapsed <= dodgeProfile.perfectWindow)
         {
             hasPerfectDodgeBuff = true;
+
+            // gain combat resource on perfect dodge
+            CombatResourceController resource =
+                GetComponent<CombatResourceController>();
+
+            if (resource)
+                resource.Gain(20f);
+
             return DodgeResult.PerfectDodged;
         }
 

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using UnityEngine.InputSystem; 
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -89,7 +89,7 @@ public class PlayerMovement : MonoBehaviour
             isInCombat = false;
         }
 
-            HandleFallingAndLanding();
+        HandleFallingAndLanding();
 
         if (playerManager.isInteracting)
         {
@@ -105,12 +105,12 @@ public class PlayerMovement : MonoBehaviour
         SpeedControl();
         if (isGrounded && !isJumping && !OnSlope())
         {
-          StepClimb();
+            StepClimb();
         }
 
 
     }
- 
+
     // player movement, handles speed and final force calculations
     private void MovePlayer()
     {
@@ -143,14 +143,14 @@ public class PlayerMovement : MonoBehaviour
                 }
             }
         }
-        
+
         if (OnSlope() && !isJumping)
         {
-           rb.AddForce(GetSlopeMoveDirection() * moveSpeed * 20f, ForceMode.Force);
-           if(rb.linearVelocity.y > 0)
+            rb.AddForce(GetSlopeMoveDirection() * moveSpeed * 20f, ForceMode.Force);
+            if (rb.linearVelocity.y > 0)
             {
                 rb.AddForce(Vector3.down * 80f, ForceMode.Force);
-           }
+            }
         }
 
         if (justLanded)
@@ -176,7 +176,7 @@ public class PlayerMovement : MonoBehaviour
         //limit speed on slope
         if (OnSlope() && !isJumping)
         {
-            if(rb.linearVelocity.magnitude > moveSpeed)
+            if (rb.linearVelocity.magnitude > moveSpeed)
                 rb.linearVelocity = rb.linearVelocity.normalized * moveSpeed;
         }
 
@@ -274,7 +274,7 @@ public class PlayerMovement : MonoBehaviour
             float angle = Vector3.Angle(Vector3.up, slopeHit.normal);
             return angle < maxSlopeAngle && angle != 0;
         }
-    return false;
+        return false;
     }
 
     //finds direction to move along slope
@@ -287,32 +287,29 @@ public class PlayerMovement : MonoBehaviour
     // function to step over small obstacles and walk up stairs
     void StepClimb()
     {
-        
 
-        //moveDirection = transform.TransformDirection(moveDirection).normalized;
-        float stepRayLowerOffset = 0.25f;
-        float stepRayUpperOffset = 0.35f;
 
-        Debug.DrawRay(stepRayLower.transform.position, moveDirection * stepRayLowerOffset, Color.green);
-        Debug.DrawRay(stepRayUpper.transform.position, moveDirection * stepRayUpperOffset, Color.red);
+        if (moveDirection.sqrMagnitude < 0.1f)
+            return;
 
-        if (moveDirection.sqrMagnitude > 0.1f)
+        float stepCheckDistance = 0.5f;
+
+        Debug.DrawRay(stepRayLower.transform.position, moveDirection * stepCheckDistance, Color.green);
+        Debug.DrawRay(stepRayUpper.transform.position, moveDirection * stepCheckDistance, Color.red);
+
+        // Check for obstacle at foot level
+        if (Physics.Raycast(stepRayLower.transform.position, moveDirection, out RaycastHit lowerHit, stepCheckDistance, whatIsStep))
         {
-            if (Physics.Raycast(stepRayLower.transform.position, moveDirection, out RaycastHit hitLower, stepRayLowerOffset, whatIsStep))
-            {
-                Debug.Log($"Hit lower step: {hitLower.collider.name}");
-                float hitLowerAngle = Vector3.Angle(transform.up, hitLower.normal);
-                if (Mathf.Abs(hitLowerAngle - 90f) > 1f)
-                {
-                    Debug.Log("Step is not 90 degrees (probably terrain deformation / slope), not stepping up");
-                    return;
-                }
+            // Optional: ensure it's roughly vertical
+            float angle = Vector3.Angle(lowerHit.normal, Vector3.up);
+            if (angle < 80f || angle > 100f)
+                return;
 
-                if (!Physics.Raycast(stepRayUpper.transform.position, moveDirection, stepRayUpperOffset, whatIsStep))
-                {
-                    Debug.Log("No upper step hit, stepping up");
-                    rb.position -= new Vector3(0f, -stepSmooth, 0f);
-                }
+            // Check clearance above
+            if (!Physics.Raycast(stepRayUpper.transform.position, moveDirection, stepCheckDistance, whatIsStep))
+            {
+                // Step up
+                rb.position += Vector3.up * stepSmooth;
             }
         }
     }

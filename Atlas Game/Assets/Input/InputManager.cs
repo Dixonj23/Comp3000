@@ -65,7 +65,7 @@ public class InputManager : MonoBehaviour
             //dodging
             playerControls.PlayerCombat.Dodge.performed += i =>
             {
-                if (!playerMovement.isInCombat)
+                if (!playerMovement.isInCombat || !playerMovement.isGrounded)
                     return;
 
                 if (dodgeController)
