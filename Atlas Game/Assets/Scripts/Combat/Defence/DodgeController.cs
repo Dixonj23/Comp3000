@@ -113,6 +113,7 @@ public class DodgeController : MonoBehaviour
         animator.SetLayerWeight(dodgeLayer, 0f);
     }
 
+    
     public DodgeResult EvaluateHit()
     {
         if (!isDodging)
@@ -139,6 +140,7 @@ public class DodgeController : MonoBehaviour
 
         return DodgeResult.None;
     }
+    
 
     public bool ConsumePerfectDodge()
     {

@@ -37,6 +37,16 @@ public class AttackHitbox : MonoBehaviour
             reaction.React(transform.position);
         }
 
+        DodgeController dodge = other.GetComponentInParent<DodgeController>();
+
+        DodgeResult dodgeResult = DodgeResult.None;
+
+        if (dodge)
+        {
+            dodgeResult = dodge.EvaluateHit();
+        }
+        
+
         BlockParryController block = other.GetComponentInParent<BlockParryController>();
 
         BlockResult result = BlockResult.None;
