@@ -48,6 +48,10 @@ public class AttackData : ScriptableObject
     public Vector3 hitboxOffset;
     public Vector3 hitboxSize;
 
+    [Header("Attack Movement")]
+    public float lungeDistance = 0.6f;
+    public float lungeDuration = 0.15f;
+
     [Header("Reactions")]
     public float hitStun;
     public float knockback;
