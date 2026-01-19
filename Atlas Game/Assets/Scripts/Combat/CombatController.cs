@@ -18,11 +18,14 @@ public class CombatController : MonoBehaviour
 
     [Header("Soft Targeting")]
     [SerializeField] float minLungeDistance = 0.2f;
-    [SerializeField] float maxOvershoot = 0.1f;
     [SerializeField] float targetSearchRadius = 2.0f;
     [SerializeField] float targetMaxAngle = 45f;
     [SerializeField] LayerMask targetLayers;
     [SerializeField] Transform facingTransform;
+
+    [Header("Attack Spacing")]
+    [SerializeField] float baseCombatGap = 0.25f;
+
 
 
     public Transform CurrentTarget { get; set; }
@@ -164,9 +167,9 @@ public class CombatController : MonoBehaviour
         if (dist <= minLungeDistance)
             yield break;
 
-        
 
-        float contactDist = GetContactDistance(target);
+
+        float contactDist = GetContactDistance(target) + attack.extraCombatGap;
 
         float lungeDist = Mathf.Min(
             attack.lungeDistance,
@@ -211,7 +214,7 @@ public class CombatController : MonoBehaviour
             targetLayers
         );
 
-        Debug.Log($"[LUNGE] Found {hits.Length} colliders in radius");
+        //Debug.Log($"[LUNGE] Found {hits.Length} colliders in radius");
 
 
         Transform bestTarget = null;
@@ -219,7 +222,7 @@ public class CombatController : MonoBehaviour
 
         foreach (var hit in hits)
         {
-            Debug.Log($"[LUNGE] Hit collider: {hit.name} Layer: {LayerMask.LayerToName(hit.gameObject.layer)}");
+            //Debug.Log($"[LUNGE] Hit collider: {hit.name} Layer: {LayerMask.LayerToName(hit.gameObject.layer)}");
 
             if (hit.transform == transform)
                 continue;
@@ -266,7 +269,7 @@ public class CombatController : MonoBehaviour
         else if (targetCol is SphereCollider tsph)
             targetRadius = tsph.radius;
 
-        return attackerRadius + targetRadius + 0.05f;
+        return attackerRadius + targetRadius + baseCombatGap;
     }
 
 

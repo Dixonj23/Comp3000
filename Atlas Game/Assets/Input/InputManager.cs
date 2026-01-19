@@ -68,7 +68,7 @@ public class InputManager : MonoBehaviour
                 if (!playerMovement.isInCombat || !playerMovement.isGrounded)
                     return;
 
-                if (dodgeController)
+                if (dodgeController && !combatController.combatController.IsAttacking)
                     dodgeController.StartDodge(movementInput);
             };
 

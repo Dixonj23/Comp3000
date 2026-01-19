@@ -12,6 +12,11 @@ public class EnemyLocomotion : MonoBehaviour
     int verticalHash;
     int horizontalHash;
 
+    [Header("Enemy Spacing")]
+    public float separationRadius = 1.2f;
+    public float separationStrength = 1.0f;
+    public LayerMask enemyLayers;
+
     Rigidbody rb;
     Animator animator;
     DodgeController dodge;
@@ -64,7 +69,8 @@ public class EnemyLocomotion : MonoBehaviour
             return;
         }
 
-        Vector3 dir = to.normalized;
+        Vector3 separation = ComputeSeparation();
+        Vector3 dir = (to.normalized + separation * separationStrength).normalized;
 
         // Face target smoothly
         if (dir.sqrMagnitude > 0.001f)
@@ -97,8 +103,9 @@ public class EnemyLocomotion : MonoBehaviour
         Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
 
         // directionSign: -1 left, +1 right
-        Vector3 desired = (forward * 0.2f + right * directionSign).normalized;
-
+        Vector3 separation = ComputeSeparation();
+        Vector3 desired =
+         (forward * 0.2f + right * directionSign + separation * separationStrength).normalized;
 
         if (to.sqrMagnitude > 0.001f)
         {
@@ -137,6 +144,41 @@ public class EnemyLocomotion : MonoBehaviour
         animator.SetFloat(verticalHash, vertical, 0.1f, Time.deltaTime);
         animator.SetFloat(horizontalHash, horizontal, 0.1f, Time.deltaTime);
     }
+
+    Vector3 ComputeSeparation()
+    {
+        Collider[] hits = Physics.OverlapSphere(
+            rb.position,
+            separationRadius,
+            enemyLayers,
+            QueryTriggerInteraction.Ignore
+        );
+
+        Vector3 separation = Vector3.zero;
+        int count = 0;
+
+        foreach (var hit in hits)
+        {
+            if (hit.attachedRigidbody == rb)
+                continue;
+
+            Vector3 away = rb.position - hit.attachedRigidbody.position;
+            away.y = 0f;
+
+            float dist = away.magnitude;
+            if (dist < 0.001f)
+                continue;
+
+            separation += away.normalized / dist;
+            count++;
+        }
+
+        if (count > 0)
+            separation /= count;
+
+        return separation;
+    }
+
 
 }
 

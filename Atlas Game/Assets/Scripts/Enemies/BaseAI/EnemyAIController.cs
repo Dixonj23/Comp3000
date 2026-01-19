@@ -18,6 +18,14 @@ public class EnemyAIController : MonoBehaviour
     [Range(0f, 1f)] public float dodgeChance = 0.15f;
     [Range(0f, 1f)] public float blockChance = 0.20f;
 
+    [Header("Reaction")]
+    public float reactionDelay = 0.2f; // lower = harder
+    float reactionTimer;
+
+    [Header("Pressure")]
+    public float pressureAttackDelay = 0.1f; // extra aggression
+    float pressureTimer;
+
     [Header("Strafing")]
     public bool strafeInCombat = true;
     public float strafeDuration = 0.6f;
@@ -42,6 +50,11 @@ public class EnemyAIController : MonoBehaviour
     CombatResourceController resource;
     Animator animator;
 
+    //attack tokens
+    AttackTokenManager tokenManager;
+    bool hasAttackToken;
+
+
     void Awake()
     {
         locomotion = GetComponent<EnemyLocomotion>();
@@ -51,7 +64,43 @@ public class EnemyAIController : MonoBehaviour
         block = GetComponent<BlockParryController>();
         resource = GetComponent<CombatResourceController>();
         animator = GetComponentInChildren<Animator>();
+        tokenManager = FindAnyObjectByType<AttackTokenManager>();
     }
+
+    bool PlayerIsAttacking()
+    {
+        CombatController playerCombat =
+            target.GetComponent<CombatController>();
+
+        return playerCombat != null && playerCombat.IsAttacking;
+    }
+
+    bool PlayerIsVulnerable(float dist)
+    {
+        if (dist > attackDistance)
+            return false;
+
+        CombatController playerCombat =
+            target.GetComponent<CombatController>();
+
+        DodgeController playerDodge =
+            target.GetComponent<DodgeController>();
+
+        BlockParryController playerBlock =
+            target.GetComponent<BlockParryController>();
+
+        if (playerCombat != null && playerCombat.IsAttacking)
+            return false;
+
+        if (playerDodge != null && playerDodge.IsMovementLocked)
+            return false;
+
+        if (playerBlock != null && playerBlock.isBlocking)
+            return false;
+
+        return true;
+    }
+
 
     void Update()
     {
@@ -137,31 +186,58 @@ public class EnemyAIController : MonoBehaviour
 
     void Decide(float dist)
     {
-        if (dist > attackDistance + 0.3f)
+        //reaction timing gate
+        reactionTimer -= Time.deltaTime;
+        if (reactionTimer > 0f)
             return;
 
-        // Empower before combo
-        if (resource != null && resource.CurrentCrystals > 0 && Random.value < empowerChance)
-        {
-            combatInputs.HandleInput(CombatInput.Enhance);
-        }
+        reactionTimer = reactionDelay;
 
-        // Defensive options
-        if (dodge != null && dodge.canDodge && Random.value < dodgeChance)
-        {
-            dodge.StartDodge(Vector2.down);
-            return;
-        }
+        //Count down pressure window
+        if (pressureTimer > 0f)
+            pressureTimer -= Time.deltaTime;
 
-        if (block != null && block.canBlock && Random.value < blockChance)
+        //Player attacking ? defend
+        if (PlayerIsAttacking())
         {
-            block.StartBlock();
-            Invoke(nameof(StopBlockSafe), 0.25f);
+            ReactToPlayerAttack(dist);
             return;
         }
 
-        // Start combo
+        //Punish vulnerability
+        if (PlayerIsVulnerable(dist))
+        {
+            StartCombo();
+            return;
+        }
+
+        //Pressure attacks 
+        if (dist <= attackDistance && pressureTimer <= 0f)
+        {
+            StartCombo();
+            return;
+        }
+
+        //Reposition
+        locomotion.MoveToTarget(target);
+    }
+
+
+    void StartCombo()
+    {
+        if (isPerformingCombo || combat.IsAttacking)
+            return;
+
+        if (tokenManager != null && !hasAttackToken)
+        {
+            if (!tokenManager.TryAcquire(this))
+                return;
+
+            hasAttackToken = true;
+        }
+
         comboRoutine = StartCoroutine(PerformCombo());
+
     }
 
     IEnumerator PerformCombo()
@@ -196,6 +272,36 @@ public class EnemyAIController : MonoBehaviour
         }
 
         isPerformingCombo = false;
+
+        if (hasAttackToken && tokenManager != null)
+        {
+            tokenManager.Release(this);
+            hasAttackToken = false;
+        }
+    }
+
+    void ReactToPlayerAttack(float dist)
+    {
+        // Too close ? dodge
+        if (dist < attackDistance * 0.8f && dodge != null && dodge.canDodge)
+        {
+            dodge.StartDodge(Vector2.down);
+            pressureTimer = pressureAttackDelay;
+
+            return;
+        }
+
+        // Mid range ? block
+        if (block != null && block.canBlock)
+        {
+            block.StartBlock();
+            Invoke(nameof(StopBlockSafe), 0.3f);
+            pressureTimer = pressureAttackDelay;
+            return;
+        }
+
+        // Fallback ? reposition
+        locomotion.MoveToTarget(target);
     }
 
     void StopBlockSafe()
@@ -203,4 +309,5 @@ public class EnemyAIController : MonoBehaviour
         if (block != null)
             block.EndBlock();
     }
+
 }

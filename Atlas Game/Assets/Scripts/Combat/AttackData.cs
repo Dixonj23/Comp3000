@@ -52,6 +52,9 @@ public class AttackData : ScriptableObject
     public float lungeDistance = 0.6f;
     public float lungeDuration = 0.15f;
 
+    [Header("Attack Spacing")]
+    public float extraCombatGap = 0f;
+
     [Header("Reactions")]
     public float hitStun;
     public float knockback;
