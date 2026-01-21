@@ -17,6 +17,7 @@ public enum DamageType
     Slashing
 }
 
+
 public class BodyHealth : MonoBehaviour
 {
     public BodyPlan plan;

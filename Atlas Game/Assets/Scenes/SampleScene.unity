@@ -2463,6 +2463,8 @@ GameObject:
   - component: {fileID: 279530633}
   - component: {fileID: 279530632}
   - component: {fileID: 279530631}
+  - component: {fileID: 279530646}
+  - component: {fileID: 279530647}
   m_Layer: 9
   m_Name: EnemyAI (3)
   m_TagString: Untagged
@@ -2691,8 +2693,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 279530642}
-  anim: {fileID: 1322990779}
   rb: {fileID: 279530644}
 --- !u!114 &279530642
 MonoBehaviour:
@@ -2763,6 +2763,31 @@ Transform:
   - {fileID: 1322990777}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -269.999, z: 0}
+--- !u!114 &279530646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279530630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+--- !u!114 &279530647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279530630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f4a2dddc74909441af651651bdc8ff8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &282145155
 GameObject:
   m_ObjectHideFlags: 0
@@ -4223,8 +4248,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 368125051}
-  anim: {fileID: 2059843550}
   rb: {fileID: 368125053}
 --- !u!114 &368125051
 MonoBehaviour:
@@ -6552,6 +6575,8 @@ GameObject:
   - component: {fileID: 568400592}
   - component: {fileID: 568400591}
   - component: {fileID: 568400590}
+  - component: {fileID: 568400605}
+  - component: {fileID: 568400606}
   m_Layer: 9
   m_Name: EnemyAI (5)
   m_TagString: Untagged
@@ -6780,8 +6805,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 568400601}
-  anim: {fileID: 658041942}
   rb: {fileID: 568400603}
 --- !u!114 &568400601
 MonoBehaviour:
@@ -6852,6 +6875,31 @@ Transform:
   - {fileID: 658041940}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -269.999, z: 0}
+--- !u!114 &568400605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568400589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+--- !u!114 &568400606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568400589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f4a2dddc74909441af651651bdc8ff8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &569859626 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -6874584590210671055, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
@@ -13916,8 +13964,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 1286422128}
-  anim: {fileID: 395210924}
   rb: {fileID: 1286422130}
 --- !u!114 &1286422128
 MonoBehaviour:
@@ -17675,6 +17721,7 @@ GameObject:
   - component: {fileID: 1783230755}
   - component: {fileID: 1783230769}
   - component: {fileID: 1783230770}
+  - component: {fileID: 1783230771}
   m_Layer: 9
   m_Name: EnemyAI
   m_TagString: Untagged
@@ -17845,8 +17892,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 1783230765}
-  anim: {fileID: 1884910151}
   rb: {fileID: 1783230767}
 --- !u!114 &1783230765
 MonoBehaviour:
@@ -17975,6 +18020,19 @@ MonoBehaviour:
   - id: Weapon
     anchor: 6
     transform: {fileID: 305493439}
+--- !u!114 &1783230771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783230754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
 --- !u!1 &1784857072 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7657966619581158213, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
@@ -18607,6 +18665,8 @@ GameObject:
   - component: {fileID: 1855725338}
   - component: {fileID: 1855725337}
   - component: {fileID: 1855725336}
+  - component: {fileID: 1855725351}
+  - component: {fileID: 1855725352}
   m_Layer: 9
   m_Name: EnemyAI (4)
   m_TagString: Untagged
@@ -18835,8 +18895,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 1855725347}
-  anim: {fileID: 1294110837}
   rb: {fileID: 1855725349}
 --- !u!114 &1855725347
 MonoBehaviour:
@@ -18907,6 +18965,31 @@ Transform:
   - {fileID: 1294110835}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -269.999, z: 0}
+--- !u!114 &1855725351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855725335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+--- !u!114 &1855725352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855725335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f4a2dddc74909441af651651bdc8ff8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1856401649
 GameObject:
   m_ObjectHideFlags: 0
@@ -19670,6 +19753,8 @@ GameObject:
   - component: {fileID: 1933276660}
   - component: {fileID: 1933276659}
   - component: {fileID: 1933276658}
+  - component: {fileID: 1933276673}
+  - component: {fileID: 1933276674}
   m_Layer: 9
   m_Name: EnemyAI (1)
   m_TagString: Untagged
@@ -19898,8 +19983,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 1933276669}
-  anim: {fileID: 567195098}
   rb: {fileID: 1933276671}
 --- !u!114 &1933276669
 MonoBehaviour:
@@ -19970,6 +20053,31 @@ Transform:
   - {fileID: 567195096}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -269.999, z: 0}
+--- !u!114 &1933276673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933276657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+--- !u!114 &1933276674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933276657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f4a2dddc74909441af651651bdc8ff8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1941485375
 GameObject:
   m_ObjectHideFlags: 0
@@ -20557,8 +20665,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 1974722214}
-  anim: {fileID: 44466699}
   rb: {fileID: 1974722216}
 --- !u!114 &1974722214
 MonoBehaviour:
@@ -21163,6 +21269,7 @@ GameObject:
   - component: {fileID: 2035543561}
   - component: {fileID: 2035543562}
   - component: {fileID: 2035543563}
+  - component: {fileID: 2035543565}
   m_Layer: 10
   m_Name: Player
   m_TagString: Player
@@ -21324,8 +21431,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 2035543552}
-  anim: {fileID: 1243142555}
   rb: {fileID: 2035543547}
 --- !u!114 &2035543555
 MonoBehaviour:
@@ -21505,6 +21610,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxCrystals: 5
   fillPerCrystal: 100
+--- !u!114 &2035543565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035543544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f4a2dddc74909441af651651bdc8ff8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &2043959536 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3742407835892290726, guid: 81bb9eea30387e442899949a80011e55, type: 3}
@@ -21765,6 +21882,8 @@ GameObject:
   - component: {fileID: 2072708371}
   - component: {fileID: 2072708370}
   - component: {fileID: 2072708369}
+  - component: {fileID: 2072708384}
+  - component: {fileID: 2072708385}
   m_Layer: 9
   m_Name: EnemyAI (2)
   m_TagString: Untagged
@@ -21993,8 +22112,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 2072708380}
-  anim: {fileID: 111613545}
   rb: {fileID: 2072708382}
 --- !u!114 &2072708380
 MonoBehaviour:
@@ -22065,6 +22182,31 @@ Transform:
   - {fileID: 111613543}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -269.999, z: 0}
+--- !u!114 &2072708384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2072708368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf1ed42ba66f604595f0fcb29c9cf13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+--- !u!114 &2072708385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2072708368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f4a2dddc74909441af651651bdc8ff8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &2085480964 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6264078077167117473, guid: 81bb9eea30387e442899949a80011e55, type: 3}

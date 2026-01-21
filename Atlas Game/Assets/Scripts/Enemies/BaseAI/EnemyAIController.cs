@@ -310,4 +310,13 @@ public class EnemyAIController : MonoBehaviour
             block.EndBlock();
     }
 
+    public void OnAttackTokenRevoked()
+    {
+        // Stop attacking gracefully
+        if (isPerformingCombo)
+            StopAllCoroutines();
+
+        isPerformingCombo = false;
+    }
+
 }

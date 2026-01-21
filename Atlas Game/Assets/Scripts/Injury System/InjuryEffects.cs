@@ -5,13 +5,27 @@ using static UnityEngine.Rendering.CoreUtils;
 
 public class InjuryEffects : MonoBehaviour
 {
-    public BodyHealth health;
-    public Animator anim;
+    public bool IsDead { get; private set; }
+
+    BodyHealth health;
+    CombatController combat;
+    EnemyAIController ai;
+    PlayerMovement movement;
+    Animator anim;
     public Rigidbody rb;
 
     private void Start()
     {
         health.OnSectionStageChanged += HandleStage;
+    }
+
+    private void Awake()
+    {
+        health = GetComponent<BodyHealth>();
+        combat = GetComponent<CombatController>();
+        ai = GetComponent<EnemyAIController>();
+        movement = GetComponent<PlayerMovement>();
+        anim = GetComponentInChildren<Animator>();
     }
 
     void HandleStage(string id, DamageStage stage)
@@ -48,9 +62,41 @@ public class InjuryEffects : MonoBehaviour
             case "Torso":
                 if (stage == DamageStage.Wounded)
                     anim.SetBool("BreathingHard", true);
+                if (stage == DamageStage.Destroyed)
+                {
+                    if (!IsDead)
+                    {
+                        Die();
+                    }
+                }
                 break;
+
 
         }
     }
 
+    public void Die()
+    {
+        if (IsDead)
+            return;
+
+        IsDead = true;
+
+        Debug.Log($"{gameObject.name} died");
+
+        // Stop combat & movement
+        if (combat) combat.enabled = false;
+        if (movement) movement.enabled = false;
+        if (ai) ai.enabled = false;
+
+        // Disable animator control
+        if (anim)
+            anim.enabled = false;
+
+        //Disable Input
+
+        
+    }
 }
+
+
