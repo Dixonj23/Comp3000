@@ -1,7 +1,8 @@
-using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
+using UnityEngine;
 
 public enum DamageStage { 
     Healthy, 
@@ -15,6 +16,13 @@ public enum DamageType
     Bludgeoning,
     Piercing,
     Slashing
+}
+
+[System.Serializable]
+public struct AnchorSectionMapping
+{
+    public HitboxAnchor anchor;
+    public string sectionId;
 }
 
 
@@ -37,6 +45,28 @@ public class BodyHealth : MonoBehaviour
     public Dictionary<string, SectionState> sections = new();
 
     public event Action<string, DamageStage> OnSectionStageChanged;
+
+    [Header("Anchor Mapping")]
+    [SerializeField] AnchorSectionMapping[] anchorMappings;
+
+    Dictionary<HitboxAnchor, string> anchorToSection;
+
+    void Awake()
+    {
+        anchorToSection = new Dictionary<HitboxAnchor, string>();
+
+        foreach (var map in anchorMappings)
+        {
+            if (!string.IsNullOrEmpty(map.sectionId))
+                anchorToSection[map.anchor] = map.sectionId;
+        }
+    }
+
+    public bool TryGetSectionId(HitboxAnchor anchor, out string sectionId)
+    {
+        return anchorToSection.TryGetValue(anchor, out sectionId);
+    }
+
 
     void Start()
     {

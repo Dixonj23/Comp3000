@@ -1,14 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum CombatInput
-{
-    Light,
-    Heavy,
-    Enhance,
-    Forward,
-    Back
-}
 
 [CreateAssetMenu(menuName = "Combat/Combo Chain")]
 public class ComboChain : ScriptableObject

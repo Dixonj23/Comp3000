@@ -4,126 +4,120 @@ public class AttackHitbox : MonoBehaviour
 {
     AttackData attack;
     CombatController owner;
-    public Transform followTarget;
+
     Transform ownerRoot;
-    public HitboxAnchor hitboxAnchor;
+    public Transform followTarget;
 
     public void Init(CombatController owner, AttackData attack)
     {
         this.owner = owner;
         this.attack = attack;
-        ownerRoot = owner.transform.root;
+
+        // CombatController is root
+        ownerRoot = owner.transform;
     }
 
     void LateUpdate()
     {
         if (followTarget)
+        {
             transform.SetPositionAndRotation(
                 followTarget.position,
                 followTarget.rotation
             );
+        }
     }
 
     void OnTriggerEnter(Collider other)
     {
+        // Ignore self
         if (other.transform.root == ownerRoot)
             return;
 
+        //dodge
+        DodgeController dodge = other.GetComponentInParent<DodgeController>();
+        if (dodge != null)
+        {
+            DodgeResult dodgeResult = dodge.EvaluateHit();
+            if (dodgeResult != DodgeResult.None)
+                return; // dodged or perfect dodged
+        }
+
+        //block/parry
+        BlockParryController block = other.GetComponentInParent<BlockParryController>();
+        BlockResult blockResult = BlockResult.None;
+
+        if (block != null)
+        {
+            blockResult = block.EvaluateHit(transform.position, attack);
+            if (blockResult == BlockResult.Parried)
+            {
+                ApplyParryCounterDamage();
+                return;
+            }
+        }
+
+        //hit reaction
         HitReactionController reaction =
             other.GetComponentInParent<HitReactionController>();
 
-        if (reaction)
+        if (reaction != null)
         {
             reaction.React(transform.position);
         }
 
-        DodgeController dodge = other.GetComponentInParent<DodgeController>();
+        //body damage
+        BodySectionTag sectionTag = other.GetComponent<BodySectionTag>();
+        if (sectionTag == null)
+            return;
 
-        DodgeResult dodgeResult = DodgeResult.None;
+        BodyHealth body = other.GetComponentInParent<BodyHealth>();
+        if (body == null)
+            return;
 
-        if (dodge)
+        float finalDamage = attack.baseDamage;
+
+        if (blockResult == BlockResult.Blocked && block != null)
         {
-            dodgeResult = dodge.EvaluateHit();
+            finalDamage = block.ModifyIncomingDamage(attack.baseDamage);
         }
-        
 
-        BlockParryController block = other.GetComponentInParent<BlockParryController>();
+        body.ApplyHit(
+            sectionTag.sectionId,
+            finalDamage,
+            attack.damageType
+        );
 
-        BlockResult result = BlockResult.None;
+        //resource
+        CombatResourceController resource =
+            owner.GetComponent<CombatResourceController>();
 
-        if (block)
+        if (resource != null)
         {
-            result = block.EvaluateHit(transform.position, attack);
-        }
-            
-
-        BodySectionTag tag = other.GetComponent<BodySectionTag>();
-        if (tag != null)
-        {
-            BodyHealth body = other.GetComponentInParent<BodyHealth>();
-            if (body != null)
-            {
-
-                CombatResourceController resource =
-                        owner.GetComponent<CombatResourceController>();
-
-                if (result == BlockResult.None)
-                {
-                    body.ApplyHit(tag.sectionId, attack.baseDamage, attack.damageType);
-                    if (resource)
-                    {
-                        resource.Gain(attack.resourceGain);
-                    }
-                }
-
-                if (result == BlockResult.Blocked)
-                {
-                    float reduced = block.ModifyIncomingDamage(attack.baseDamage);
-
-                    body.ApplyHit(tag.sectionId, reduced, attack.damageType);
-                    if (resource)
-                    {
-                        resource.Gain(attack.resourceGain / 2);
-                    }
-                }
-
-                if (result == BlockResult.Parried)
-                {
-                    ApplyParryCounterDamage(other);
-                    return;
-                }
-
-                if (result == BlockResult.BlockBroken)
-                {
-                    body.ApplyHit(tag.sectionId, attack.baseDamage, attack.damageType);
-                    if (resource)
-                    {
-                        resource.Gain(attack.resourceGain / 2);
-                    }
-                    return;
-
-                }
-            }
+            resource.Gain(
+                blockResult == BlockResult.Blocked
+                    ? attack.resourceGain * 0.5f
+                    : attack.resourceGain
+            );
         }
     }
 
-    void ApplyParryCounterDamage(Collider defender)
+    void ApplyParryCounterDamage()
     {
         BodyHealth attackerHealth =
             owner.GetComponent<BodyHealth>();
 
-        if (!attackerHealth)
+        if (attackerHealth == null)
             return;
 
-        string limbSection =
-            owner.GetSectionIdForAnchor(attack.hitboxAnchor);
+        if (!attackerHealth.TryGetSectionId(attack.hitboxAnchor, out string sectionId))
+            return;
 
-
-        attackerHealth.ApplyHit(limbSection, attack.baseDamage * 0.5f, DamageType.Bludgeoning);
-        
+        attackerHealth.ApplyHit(
+            sectionId,
+            attack.baseDamage * 0.5f,
+            DamageType.Bludgeoning
+        );
     }
 
-
-
 }
-

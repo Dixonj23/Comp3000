@@ -1,95 +1,123 @@
 using UnityEngine;
+using static ThirdPersonCam;
 
 public class InputManager : MonoBehaviour
 {
     PlayerControls playerControls;
+    public ThirdPersonCam thirdPersonCam;
+
     PlayerMovement playerMovement;
-    PlayerCombatController combatController;
+    CombatController combatController;
     AnimatorManager animatorManager;
     BlockParryController blockController;
     DodgeController dodgeController;
-
+    StanceController stanceController;
+    LockOnController lockOn;
 
     public Vector2 movementInput;
     public float moveAmount;
     public float verticalInput;
     public float horizontalInput;
 
-    public bool sprint_Input;
-    public bool jump_Input;
+    bool sprint_Input;
+    bool jump_Input;
 
-    private void Awake()
+    void Awake()
     {
         animatorManager = GetComponent<AnimatorManager>();
         playerMovement = GetComponent<PlayerMovement>();
-        combatController = GetComponent<PlayerCombatController>();
+        combatController = GetComponent<CombatController>();
         blockController = GetComponent<BlockParryController>();
         dodgeController = GetComponent<DodgeController>();
-    }
+        stanceController = GetComponent<StanceController>();
+        lockOn = GetComponent<LockOnController>();
 
-    private void OnEnable()
+}
+
+    void OnEnable()
     {
         if (playerControls == null)
         {
             playerControls = new PlayerControls();
 
-            playerControls.PlayerMovement.Movement.performed += i => movementInput = i.ReadValue<Vector2>();
-            playerControls.PlayerActions.Sprint.performed += i => sprint_Input = true;
-            playerControls.PlayerActions.Sprint.canceled += i => sprint_Input = false;
-            playerControls.PlayerActions.Jump.performed += i => jump_Input = true;
+            // Movement
+            playerControls.PlayerMovement.Movement.performed +=
+                i => movementInput = i.ReadValue<Vector2>();
 
-            //attacks
+            // Sprint / Jump
+            playerControls.PlayerActions.Sprint.performed +=
+                _ => sprint_Input = true;
+            playerControls.PlayerActions.Sprint.canceled +=
+                _ => sprint_Input = false;
+
+            playerControls.PlayerActions.Jump.performed +=
+                _ => jump_Input = true;
+
+            //combat lock on
+            playerControls.PlayerCombat.LockOn.performed += _ =>
+            {
+                lockOn?.ToggleLock();
+            };
+
+            //combat input
+
             playerControls.PlayerCombat.LightAttack.performed +=
-           i => HandleCombatInput(CombatInput.Light);
+                _ => SendCombatIntent(CombatInput.Light);
 
             playerControls.PlayerCombat.HeavyAttack.performed +=
-                i => HandleCombatInput(CombatInput.Heavy);
+                _ => SendCombatIntent(CombatInput.Heavy);
 
-            // empower/enhance
             playerControls.PlayerCombat.Empower.performed +=
-                i => HandleCombatInput(CombatInput.Enhance);
+                _ => SendCombatIntent(CombatInput.Enhance);
 
-            //Blocking
-            playerControls.PlayerCombat.Block.performed += i =>
+            // Blocking
+            playerControls.PlayerCombat.Block.performed += _ =>
             {
                 if (playerMovement.isInCombat && blockController)
                     blockController.StartBlock();
             };
 
-            playerControls.PlayerCombat.Block.canceled += i =>
+            playerControls.PlayerCombat.Block.canceled += _ =>
             {
                 if (blockController)
                     blockController.EndBlock();
             };
 
-            //dodging
-            playerControls.PlayerCombat.Dodge.performed += i =>
+            // Dodge
+            playerControls.PlayerCombat.Dodge.performed += _ =>
             {
                 if (!playerMovement.isInCombat || !playerMovement.isGrounded)
                     return;
 
-                if (dodgeController && !combatController.combatController.IsAttacking)
+                if (dodgeController && !combatController.IsAttacking)
                     dodgeController.StartDodge(movementInput);
             };
-
         }
 
         playerControls.Enable();
     }
 
-    private void OnDisable()
+    void OnDisable()
     {
         playerControls.Disable();
     }
 
+    //frame update
+
     public void HandleAllInputs()
     {
+        if (lockOn && lockOn.IsLockedOn)
+            lockOn.UpdateFacing();
+
         HandleMovementInput();
         HandleSprintingInput();
         HandleJumpInput();
+        HandleStanceInput();
     }
 
-    private void HandleMovementInput()
+    //movement
+
+    void HandleMovementInput()
     {
         verticalInput = movementInput.y;
         horizontalInput = movementInput.x;
@@ -97,36 +125,51 @@ public class InputManager : MonoBehaviour
 
         if (playerMovement.isInCombat)
         {
-            animatorManager.UpdateAnimatorValues(horizontalInput, verticalInput, playerMovement.isSprinting);
+            animatorManager.UpdateAnimatorValues(
+                horizontalInput,
+                verticalInput,
+                playerMovement.isSprinting
+            );
         }
         else
         {
-            animatorManager.UpdateAnimatorValues(0, moveAmount, playerMovement.isSprinting);
+            animatorManager.UpdateAnimatorValues(
+                0,
+                moveAmount,
+                playerMovement.isSprinting
+            );
         }
     }
 
-    private void HandleSprintingInput()
+    void HandleSprintingInput()
     {
-        if (sprint_Input && moveAmount > 0.5f)
-        {
-            playerMovement.isSprinting = true;
-        }
-        else
-        {
-            playerMovement.isSprinting = false;
-        }
+        playerMovement.isSprinting =
+            sprint_Input && moveAmount > 0.5f;
     }
 
-    private void HandleJumpInput()
+    void HandleJumpInput()
     {
-        if (jump_Input)
+        if (!jump_Input)
+            return;
+
+        jump_Input = false;
+        playerMovement.HandleJumping();
+    }
+
+    //stances
+
+    void HandleStanceInput()
+    {
+        if (lockOn != null && lockOn.IsLockedOn &&
+    thirdPersonCam.currentStyle == CameraStyle.Combat)
         {
-            jump_Input = false;
-            playerMovement.HandleJumping();
+            stanceController.SetStanceFromCamera(thirdPersonCam.stanceInput);
         }
     }
 
-    private void HandleCombatInput(CombatInput input)
+    //combat
+
+    void SendCombatIntent(CombatInput input)
     {
         if (!playerMovement.isInCombat)
             return;
@@ -134,8 +177,6 @@ public class InputManager : MonoBehaviour
         if (blockController && blockController.isBlocking)
             return;
 
-        //Debug.Log($"Combat input received: {input}");
-
-        combatController.HandleInput(input);
+        combatController.ReceiveCombatIntent(input);
     }
 }

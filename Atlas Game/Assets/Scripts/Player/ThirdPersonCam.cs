@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.LowLevel;
 
 public class ThirdPersonCam : MonoBehaviour
 {
@@ -12,9 +14,15 @@ public class ThirdPersonCam : MonoBehaviour
     public Transform playerObj;
     public Rigidbody rb;
 
+    public CinemachineCamera combatCamera;
+    public CinemachineInputAxisController inputAxis;
+    public LockOnController lockOn;
+
     public float rotationSpeed;
 
     public Transform combatLookAt;
+    [HideInInspector] public Vector2 stanceInput;
+
 
     public GameObject thirdPersonCam;
     public GameObject combatCam;
@@ -40,13 +48,14 @@ public class ThirdPersonCam : MonoBehaviour
         if (Keyboard.current.digit1Key.wasPressedThisFrame) SwitchCameraStyle(CameraStyle.Basic);
         if (Keyboard.current.digit2Key.wasPressedThisFrame) SwitchCameraStyle(CameraStyle.Combat);
         if (Keyboard.current.digit3Key.wasPressedThisFrame) SwitchCameraStyle(CameraStyle.Topdown);
+      
 
         // rotate orientation
         Vector3 viewDir = player.position - new Vector3(transform.position.x, player.position.y, transform.position.z);
         orientation.forward = viewDir.normalized;
 
         // rotate player object
-        if(currentStyle == CameraStyle.Basic || currentStyle == CameraStyle.Topdown)
+        if (currentStyle == CameraStyle.Basic || currentStyle == CameraStyle.Topdown)
         {
             Vector3 inputDir = orientation.forward * inputManager.verticalInput + orientation.right * inputManager.horizontalInput;
 
@@ -54,13 +63,31 @@ public class ThirdPersonCam : MonoBehaviour
                 playerObj.forward = Vector3.Slerp(playerObj.forward, inputDir.normalized, Time.deltaTime * rotationSpeed);
         }
 
-        else if(currentStyle == CameraStyle.Combat)
+        else if (currentStyle == CameraStyle.Combat)
         {
-            Vector3 dirToCombatLookAt = combatLookAt.position - new Vector3(transform.position.x, combatLookAt.position.y, transform.position.z);
-            orientation.forward = dirToCombatLookAt.normalized;
+            
+            Transform lookAt = combatLookAt;
 
-            playerObj.forward = dirToCombatLookAt.normalized;
+            if (lockOn != null && lockOn.IsLockedOn && lockOn.CurrentTarget != null)
+            {
+
+                lookAt = lockOn.CurrentTarget;
+            }
+
+            Vector3 dir =
+                lookAt.position -
+                new Vector3(transform.position.x, lookAt.position.y, transform.position.z);
+
+            if (dir.sqrMagnitude > 0.001f)
+            {
+                Vector3 flatDir = dir.normalized;
+
+                orientation.forward = flatDir;
+                playerObj.forward = flatDir;
+            }
         }
+
+        
     }
 
     private void SwitchCameraStyle(CameraStyle newStyle)
