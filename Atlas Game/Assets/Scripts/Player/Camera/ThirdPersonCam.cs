@@ -13,10 +13,10 @@ public class ThirdPersonCam : MonoBehaviour
     public Transform player;
     public Transform playerObj;
     public Rigidbody rb;
+    public TargetLockHandler targetLock;
 
     public CinemachineCamera combatCamera;
     public CinemachineInputAxisController inputAxis;
-    public LockOnController lockOn;
 
     public float rotationSpeed;
 
@@ -68,10 +68,9 @@ public class ThirdPersonCam : MonoBehaviour
             
             Transform lookAt = combatLookAt;
 
-            if (lockOn != null && lockOn.IsLockedOn && lockOn.CurrentTarget != null)
+            if (targetLock != null && targetLock.activeTarget)
             {
-
-                lookAt = lockOn.CurrentTarget;
+                lookAt = targetLock.currentGroupEnemy;
             }
 
             Vector3 dir =

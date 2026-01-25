@@ -12,7 +12,7 @@ public class InputManager : MonoBehaviour
     BlockParryController blockController;
     DodgeController dodgeController;
     StanceController stanceController;
-    LockOnController lockOn;
+    TargetLockHandler targetLockHandler;
 
     public Vector2 movementInput;
     public float moveAmount;
@@ -30,8 +30,7 @@ public class InputManager : MonoBehaviour
         blockController = GetComponent<BlockParryController>();
         dodgeController = GetComponent<DodgeController>();
         stanceController = GetComponent<StanceController>();
-        lockOn = GetComponent<LockOnController>();
-
+        targetLockHandler = GetComponent<TargetLockHandler>();
 }
 
     void OnEnable()
@@ -56,8 +55,11 @@ public class InputManager : MonoBehaviour
             //combat lock on
             playerControls.PlayerCombat.LockOn.performed += _ =>
             {
-                lockOn?.ToggleLock();
+                targetLockHandler.TargetLock(!targetLockHandler.activeTarget);
             };
+
+            //lock on target switch
+
 
             //combat input
 
@@ -106,9 +108,6 @@ public class InputManager : MonoBehaviour
 
     public void HandleAllInputs()
     {
-        if (lockOn && lockOn.IsLockedOn)
-            lockOn.UpdateFacing();
-
         HandleMovementInput();
         HandleSprintingInput();
         HandleJumpInput();
@@ -160,11 +159,8 @@ public class InputManager : MonoBehaviour
 
     void HandleStanceInput()
     {
-        if (lockOn != null && lockOn.IsLockedOn &&
-    thirdPersonCam.currentStyle == CameraStyle.Combat)
-        {
-            stanceController.SetStanceFromCamera(thirdPersonCam.stanceInput);
-        }
+        stanceController.SetStanceFromCamera(thirdPersonCam.stanceInput);
+        
     }
 
     //combat
