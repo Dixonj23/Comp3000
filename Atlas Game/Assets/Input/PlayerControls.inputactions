@@ -236,7 +236,7 @@
                     "id": "ada7180e-d27e-48f8-805a-5ec8f3c50582",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Hold",
                     "initialStateCheck": false
                 },
                 {
@@ -249,13 +249,31 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "LockOn",
+                    "name": "Parry",
                     "type": "Button",
-                    "id": "468371a4-b5b2-4ddf-b862-fdcef54d5487",
+                    "id": "cec761aa-1d54-4477-8c24-344b6569f63c",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "TargetModifier",
+                    "type": "Button",
+                    "id": "981f0bc8-999b-4814-8242-649cc16ab4e3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Hold",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "TargetDirection",
+                    "type": "Value",
+                    "id": "16eb6000-2c1a-4263-8374-f03c609ad573",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -338,23 +356,34 @@
                 },
                 {
                     "name": "",
-                    "id": "38452570-069d-4c2d-9f57-c548bd56ff5d",
-                    "path": "<Mouse>/middleButton",
+                    "id": "7c697e06-dd05-4644-ac4f-b24951f6ab5b",
+                    "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "LockOn",
+                    "action": "Parry",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "9eab6d5c-7a62-4aa4-88e3-59dd5b71fa03",
-                    "path": "<Gamepad>/rightStickPress",
+                    "id": "8a6234b6-125f-4196-a497-c9eb63844f4d",
+                    "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "LockOn",
+                    "action": "TargetModifier",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "90a58935-9063-4b25-85ae-67debe69fcd0",
+                    "path": "<Mouse>/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TargetDirection",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

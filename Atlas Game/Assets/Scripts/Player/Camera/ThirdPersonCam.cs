@@ -13,7 +13,6 @@ public class ThirdPersonCam : MonoBehaviour
     public Transform player;
     public Transform playerObj;
     public Rigidbody rb;
-    public TargetLockHandler targetLock;
 
     public CinemachineCamera combatCamera;
     public CinemachineInputAxisController inputAxis;
@@ -67,11 +66,6 @@ public class ThirdPersonCam : MonoBehaviour
         {
             
             Transform lookAt = combatLookAt;
-
-            if (targetLock != null && targetLock.activeTarget)
-            {
-                lookAt = targetLock.currentGroupEnemy;
-            }
 
             Vector3 dir =
                 lookAt.position -

@@ -7,12 +7,10 @@ public class InputManager : MonoBehaviour
     public ThirdPersonCam thirdPersonCam;
 
     PlayerMovement playerMovement;
-    CombatController combatController;
     AnimatorManager animatorManager;
-    BlockParryController blockController;
-    DodgeController dodgeController;
-    StanceController stanceController;
-    TargetLockHandler targetLockHandler;
+    AttackController attackController;
+    TargetingController targetingController;
+    DefenseController defenseController;
 
     public Vector2 movementInput;
     public float moveAmount;
@@ -26,12 +24,11 @@ public class InputManager : MonoBehaviour
     {
         animatorManager = GetComponent<AnimatorManager>();
         playerMovement = GetComponent<PlayerMovement>();
-        combatController = GetComponent<CombatController>();
-        blockController = GetComponent<BlockParryController>();
-        dodgeController = GetComponent<DodgeController>();
-        stanceController = GetComponent<StanceController>();
-        targetLockHandler = GetComponent<TargetLockHandler>();
-}
+
+        attackController = GetComponent<AttackController>();
+        targetingController = GetComponent<TargetingController>();
+        defenseController = GetComponent<DefenseController>();
+    }
 
     void OnEnable()
     {
@@ -52,48 +49,52 @@ public class InputManager : MonoBehaviour
             playerControls.PlayerActions.Jump.performed +=
                 _ => jump_Input = true;
 
-            //combat lock on
-            playerControls.PlayerCombat.LockOn.performed += _ =>
+            // ===== Combat =====
+
+            // Light Attack
+            playerControls.PlayerCombat.LightAttack.performed += _ =>
             {
-                targetLockHandler.TargetLock(!targetLockHandler.activeTarget);
+                attackController?.OnLightAttack();
             };
 
-            //lock on target switch
-
-
-            //combat input
-
-            playerControls.PlayerCombat.LightAttack.performed +=
-                _ => SendCombatIntent(CombatInput.Light);
-
-            playerControls.PlayerCombat.HeavyAttack.performed +=
-                _ => SendCombatIntent(CombatInput.Heavy);
-
-            playerControls.PlayerCombat.Empower.performed +=
-                _ => SendCombatIntent(CombatInput.Enhance);
-
-            // Blocking
+            // Block (hold)
             playerControls.PlayerCombat.Block.performed += _ =>
             {
-                if (playerMovement.isInCombat && blockController)
-                    blockController.StartBlock();
+                defenseController?.OnBlock(true);
             };
-
             playerControls.PlayerCombat.Block.canceled += _ =>
             {
-                if (blockController)
-                    blockController.EndBlock();
+                defenseController?.OnBlock(false);
+            };
+
+            // Parry (tap)
+            playerControls.PlayerCombat.Parry.performed += _ =>
+            {
+                defenseController?.OnParry();
             };
 
             // Dodge
             playerControls.PlayerCombat.Dodge.performed += _ =>
             {
-                if (!playerMovement.isInCombat || !playerMovement.isGrounded)
-                    return;
-
-                if (dodgeController && !combatController.IsAttacking)
-                    dodgeController.StartDodge(movementInput);
+                defenseController?.OnDodge();
             };
+
+            // Limb Targeting Modifier (hold)
+            playerControls.PlayerCombat.TargetModifier.performed += _ =>
+            {
+                targetingController?.OnTargetModifier(true);
+            };
+            playerControls.PlayerCombat.TargetModifier.canceled += _ =>
+            {
+                targetingController?.OnTargetModifier(false);
+            };
+
+            // Limb Direction (right stick / mouse)
+            playerControls.PlayerCombat.TargetDirection.performed += i =>
+            {
+                targetingController?.OnTargetDirection(i.ReadValue<Vector2>());
+            };
+
         }
 
         playerControls.Enable();
@@ -111,7 +112,7 @@ public class InputManager : MonoBehaviour
         HandleMovementInput();
         HandleSprintingInput();
         HandleJumpInput();
-        HandleStanceInput();
+        //HandleStanceInput();
     }
 
     //movement
@@ -153,26 +154,5 @@ public class InputManager : MonoBehaviour
 
         jump_Input = false;
         playerMovement.HandleJumping();
-    }
-
-    //stances
-
-    void HandleStanceInput()
-    {
-        stanceController.SetStanceFromCamera(thirdPersonCam.stanceInput);
-        
-    }
-
-    //combat
-
-    void SendCombatIntent(CombatInput input)
-    {
-        if (!playerMovement.isInCombat)
-            return;
-
-        if (blockController && blockController.isBlocking)
-            return;
-
-        combatController.ReceiveCombatIntent(input);
     }
 }

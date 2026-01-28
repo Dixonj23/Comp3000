@@ -322,7 +322,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""id"": ""ada7180e-d27e-48f8-805a-5ec8f3c50582"",
                     ""expectedControlType"": """",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Hold"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -335,13 +335,31 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""LockOn"",
+                    ""name"": ""Parry"",
                     ""type"": ""Button"",
-                    ""id"": ""468371a4-b5b2-4ddf-b862-fdcef54d5487"",
+                    ""id"": ""cec761aa-1d54-4477-8c24-344b6569f63c"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TargetModifier"",
+                    ""type"": ""Button"",
+                    ""id"": ""981f0bc8-999b-4814-8242-649cc16ab4e3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": ""Hold"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TargetDirection"",
+                    ""type"": ""Value"",
+                    ""id"": ""16eb6000-2c1a-4263-8374-f03c609ad573"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -424,23 +442,34 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""38452570-069d-4c2d-9f57-c548bd56ff5d"",
-                    ""path"": ""<Mouse>/middleButton"",
+                    ""id"": ""7c697e06-dd05-4644-ac4f-b24951f6ab5b"",
+                    ""path"": ""<Keyboard>/f"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""LockOn"",
+                    ""action"": ""Parry"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""9eab6d5c-7a62-4aa4-88e3-59dd5b71fa03"",
-                    ""path"": ""<Gamepad>/rightStickPress"",
+                    ""id"": ""8a6234b6-125f-4196-a497-c9eb63844f4d"",
+                    ""path"": ""<Keyboard>/tab"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""LockOn"",
+                    ""action"": ""TargetModifier"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""90a58935-9063-4b25-85ae-67debe69fcd0"",
+                    ""path"": ""<Mouse>/delta"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TargetDirection"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -511,7 +540,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_PlayerCombat_Empower = m_PlayerCombat.FindAction("Empower", throwIfNotFound: true);
         m_PlayerCombat_Block = m_PlayerCombat.FindAction("Block", throwIfNotFound: true);
         m_PlayerCombat_Dodge = m_PlayerCombat.FindAction("Dodge", throwIfNotFound: true);
-        m_PlayerCombat_LockOn = m_PlayerCombat.FindAction("LockOn", throwIfNotFound: true);
+        m_PlayerCombat_Parry = m_PlayerCombat.FindAction("Parry", throwIfNotFound: true);
+        m_PlayerCombat_TargetModifier = m_PlayerCombat.FindAction("TargetModifier", throwIfNotFound: true);
+        m_PlayerCombat_TargetDirection = m_PlayerCombat.FindAction("TargetDirection", throwIfNotFound: true);
         // Debug
         m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
         m_Debug_DebugKey1 = m_Debug.FindAction("Debug Key 1", throwIfNotFound: true);
@@ -807,7 +838,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_PlayerCombat_Empower;
     private readonly InputAction m_PlayerCombat_Block;
     private readonly InputAction m_PlayerCombat_Dodge;
-    private readonly InputAction m_PlayerCombat_LockOn;
+    private readonly InputAction m_PlayerCombat_Parry;
+    private readonly InputAction m_PlayerCombat_TargetModifier;
+    private readonly InputAction m_PlayerCombat_TargetDirection;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player Combat".
     /// </summary>
@@ -840,9 +873,17 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Dodge => m_Wrapper.m_PlayerCombat_Dodge;
         /// <summary>
-        /// Provides access to the underlying input action "PlayerCombat/LockOn".
+        /// Provides access to the underlying input action "PlayerCombat/Parry".
         /// </summary>
-        public InputAction @LockOn => m_Wrapper.m_PlayerCombat_LockOn;
+        public InputAction @Parry => m_Wrapper.m_PlayerCombat_Parry;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerCombat/TargetModifier".
+        /// </summary>
+        public InputAction @TargetModifier => m_Wrapper.m_PlayerCombat_TargetModifier;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerCombat/TargetDirection".
+        /// </summary>
+        public InputAction @TargetDirection => m_Wrapper.m_PlayerCombat_TargetDirection;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -884,9 +925,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Dodge.started += instance.OnDodge;
             @Dodge.performed += instance.OnDodge;
             @Dodge.canceled += instance.OnDodge;
-            @LockOn.started += instance.OnLockOn;
-            @LockOn.performed += instance.OnLockOn;
-            @LockOn.canceled += instance.OnLockOn;
+            @Parry.started += instance.OnParry;
+            @Parry.performed += instance.OnParry;
+            @Parry.canceled += instance.OnParry;
+            @TargetModifier.started += instance.OnTargetModifier;
+            @TargetModifier.performed += instance.OnTargetModifier;
+            @TargetModifier.canceled += instance.OnTargetModifier;
+            @TargetDirection.started += instance.OnTargetDirection;
+            @TargetDirection.performed += instance.OnTargetDirection;
+            @TargetDirection.canceled += instance.OnTargetDirection;
         }
 
         /// <summary>
@@ -913,9 +960,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Dodge.started -= instance.OnDodge;
             @Dodge.performed -= instance.OnDodge;
             @Dodge.canceled -= instance.OnDodge;
-            @LockOn.started -= instance.OnLockOn;
-            @LockOn.performed -= instance.OnLockOn;
-            @LockOn.canceled -= instance.OnLockOn;
+            @Parry.started -= instance.OnParry;
+            @Parry.performed -= instance.OnParry;
+            @Parry.canceled -= instance.OnParry;
+            @TargetModifier.started -= instance.OnTargetModifier;
+            @TargetModifier.performed -= instance.OnTargetModifier;
+            @TargetModifier.canceled -= instance.OnTargetModifier;
+            @TargetDirection.started -= instance.OnTargetDirection;
+            @TargetDirection.performed -= instance.OnTargetDirection;
+            @TargetDirection.canceled -= instance.OnTargetDirection;
         }
 
         /// <summary>
@@ -1136,12 +1189,26 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnDodge(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "LockOn" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Parry" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnLockOn(InputAction.CallbackContext context);
+        void OnParry(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "TargetModifier" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTargetModifier(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "TargetDirection" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTargetDirection(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Debug" which allows adding and removing callbacks.

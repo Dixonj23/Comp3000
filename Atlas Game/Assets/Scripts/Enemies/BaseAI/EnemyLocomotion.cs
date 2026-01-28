@@ -19,15 +19,11 @@ public class EnemyLocomotion : MonoBehaviour
 
     Rigidbody rb;
     Animator animator;
-    DodgeController dodge;
-    CombatController combat;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponentInChildren<Animator>();
-        dodge = GetComponent<DodgeController>();
-        combat = GetComponent<CombatController>();
 
         verticalHash = Animator.StringToHash("Vertical");
         horizontalHash = Animator.StringToHash("Horizontal");
@@ -44,9 +40,6 @@ public class EnemyLocomotion : MonoBehaviour
     {
         if (!target) return;
 
-        // Respect movement locks (full body attacks set moveLock bool; dodges lock via controller)
-        if ((dodge != null && dodge.IsMovementLocked) || (animator != null && animator.GetBool("moveLock")))
-            return;
 
         Vector3 to = target.position - transform.position;
         to.y = 0f;
@@ -91,8 +84,6 @@ public class EnemyLocomotion : MonoBehaviour
     {
         if (!target) return;
 
-        if ((dodge != null && dodge.IsMovementLocked) || (animator != null && animator.GetBool("moveLock")))
-            return;
 
         Vector3 to = target.position - transform.position;
         to.y = 0f;

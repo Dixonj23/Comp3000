@@ -33,13 +33,9 @@ public class EnemyAIController : MonoBehaviour
 
     // Attack token system
     AttackTokenManager tokenManager;
-    bool hasAttackToken;
 
     // References
     EnemyLocomotion locomotion;
-    CombatController combat;
-    DodgeController dodge;
-    BlockParryController block;
     Animator animator;
 
     bool isAttackingSequence;
@@ -48,9 +44,6 @@ public class EnemyAIController : MonoBehaviour
     void Awake()
     {
         locomotion = GetComponent<EnemyLocomotion>();
-        combat = GetComponent<CombatController>();
-        dodge = GetComponent<DodgeController>();
-        block = GetComponent<BlockParryController>();
         animator = GetComponentInChildren<Animator>();
         tokenManager = FindAnyObjectByType<AttackTokenManager>();
     }
@@ -82,8 +75,6 @@ public class EnemyAIController : MonoBehaviour
 
                 HandleMovement(dist);
 
-                if (combat.IsAttacking || isAttackingSequence)
-                    return;
 
                 Decide(dist);
                 break;
@@ -111,137 +102,15 @@ public class EnemyAIController : MonoBehaviour
         if (pressureTimer > 0f)
             pressureTimer -= Time.deltaTime;
 
-        if (PlayerIsAttacking())
-        {
-            ReactToPlayerAttack(dist);
-            return;
-        }
-
-        if (PlayerIsVulnerable(dist))
-        {
-            TryAttack();
-            return;
-        }
-
-        if (dist <= attackDistance && pressureTimer <= 0f)
-        {
-            TryAttack();
-            return;
-        }
+        
 
         locomotion.MoveToTarget(target);
     }
 
 
-    // ATTACKING
 
-    void TryAttack()
-    {
-        if (combat.IsAttacking || isAttackingSequence)
-            return;
 
-        if (tokenManager != null && !hasAttackToken)
-        {
-            if (!tokenManager.TryAcquire(this))
-                return;
 
-            hasAttackToken = true;
-        }
-
-        attackRoutine = StartCoroutine(AttackSequence());
-    }
-
-    IEnumerator AttackSequence()
-    {
-        isAttackingSequence = true;
-
-        // Simple stance-driven sequence
-        CombatInput[] sequence =
-        {
-            CombatInput.Light,
-            CombatInput.Light,
-            CombatInput.Heavy
-        };
-
-        for (int i = 0; i < sequence.Length; i++)
-        {
-            while (combat.IsAttacking)
-                yield return null;
-
-            combat.ReceiveCombatIntent(sequence[i]);
-
-            while (!combat.IsAttacking)
-                yield return null;
-
-            while (combat.IsAttacking)
-                yield return null;
-
-            yield return new WaitForSeconds(0.1f);
-        }
-
-        isAttackingSequence = false;
-
-        if (hasAttackToken && tokenManager != null)
-        {
-            tokenManager.Release(this);
-            hasAttackToken = false;
-        }
-    }
-
-    // REACTIONS
-    void ReactToPlayerAttack(float dist)
-    {
-        if (dist < attackDistance * 0.8f && dodge != null && dodge.canDodge)
-        {
-            dodge.StartDodge(Vector2.down);
-            pressureTimer = pressureAttackDelay;
-            return;
-        }
-
-        if (block != null && block.canBlock)
-        {
-            block.StartBlock();
-            Invoke(nameof(StopBlockSafe), 0.3f);
-            pressureTimer = pressureAttackDelay;
-            return;
-        }
-
-        locomotion.MoveToTarget(target);
-    }
-
-    void StopBlockSafe()
-    {
-        if (block != null)
-            block.EndBlock();
-    }
-
-    // PLAYER QUERIES
-    bool PlayerIsAttacking()
-    {
-        CombatController playerCombat = target.GetComponent<CombatController>();
-        return playerCombat != null && playerCombat.IsAttacking;
-    }
-
-    bool PlayerIsVulnerable(float dist)
-    {
-        if (dist > attackDistance)
-            return false;
-
-        CombatController playerCombat = target.GetComponent<CombatController>();
-        DodgeController playerDodge = target.GetComponent<DodgeController>();
-        BlockParryController playerBlock = target.GetComponent<BlockParryController>();
-
-        if (playerCombat != null && playerCombat.IsAttacking)
-            return false;
-
-        if (playerDodge != null && playerDodge.IsMovementLocked)
-            return false;
-
-        if (playerBlock != null && playerBlock.isBlocking)
-            return false;
-
-        return true;
-    }
 
     // TOKEN CALLBACK
     public void OnAttackTokenRevoked()
@@ -250,7 +119,7 @@ public class EnemyAIController : MonoBehaviour
             StopAllCoroutines();
 
         isAttackingSequence = false;
-        hasAttackToken = false;
+        
     }
 
 
