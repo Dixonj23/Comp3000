@@ -14,6 +14,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Look",
+                    "type": "PassThrough",
+                    "id": "2c4d3e79-6029-4f02-9ec3-3bb0984d4bcd",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -126,6 +135,28 @@
                     "action": "Movement",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "a29ddc7f-e729-419d-8b31-1e4b2260f2ad",
+                    "path": "<Mouse>/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Look",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ad3620f3-826d-4250-8e43-14c81abb9366",
+                    "path": "<Gamepad>/rightStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Look",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -258,22 +289,13 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "TargetModifier",
+                    "name": "Target",
                     "type": "Button",
-                    "id": "981f0bc8-999b-4814-8242-649cc16ab4e3",
+                    "id": "0d0070c2-7337-475f-b766-897721be7fbc",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "Hold",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "TargetDirection",
-                    "type": "Value",
-                    "id": "16eb6000-2c1a-4263-8374-f03c609ad573",
-                    "expectedControlType": "Vector2",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -367,23 +389,23 @@
                 },
                 {
                     "name": "",
-                    "id": "8a6234b6-125f-4196-a497-c9eb63844f4d",
+                    "id": "46df656f-5d81-48b2-a121-e8aacf09374e",
                     "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "TargetModifier",
+                    "action": "Target",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "90a58935-9063-4b25-85ae-67debe69fcd0",
-                    "path": "<Mouse>/delta",
+                    "id": "edd8ad05-df4b-43d0-a845-fd6e1a6dbcc9",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "TargetDirection",
+                    "action": "Target",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

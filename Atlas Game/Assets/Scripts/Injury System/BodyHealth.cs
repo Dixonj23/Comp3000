@@ -18,6 +18,13 @@ public enum DamageType
     Slashing
 }
 
+public struct HitData
+{
+    public string sectionId;
+    public float damage;
+    public DamageType damageType;
+}
+
 
 
 public class BodyHealth : MonoBehaviour
@@ -56,6 +63,10 @@ public class BodyHealth : MonoBehaviour
         }
     }
 
+    public void ApplyHit(HitData hit)
+    {
+        ApplyHit(hit.sectionId, hit.damage, hit.damageType);
+    }
 
     public void ApplyHit(string sectionID, float damage, DamageType type)
     {
@@ -78,7 +89,6 @@ public class BodyHealth : MonoBehaviour
         }
 
         UpdateLimbStage(sectionID);
-        HandleStatusEffects(sectionID);
     }
 
     void UpdateLimbStage(string sectionID)
@@ -115,15 +125,8 @@ public class BodyHealth : MonoBehaviour
         if (newStage != sec.stage)
         {
             sec.stage = newStage;
+            OnSectionStageChanged?.Invoke(sectionID, newStage);
         }
-
-        OnSectionStageChanged?.Invoke(sectionID, newStage);
-
-    }
-
-    void HandleStatusEffects(string sectionID)
-    {
-
     }
 
     void OnDrawGizmos()

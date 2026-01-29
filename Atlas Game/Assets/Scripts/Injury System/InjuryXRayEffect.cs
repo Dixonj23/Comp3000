@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class InjuryXRayFlash : MonoBehaviour
 {
@@ -89,7 +90,11 @@ public class InjuryXRayFlash : MonoBehaviour
         };
 
 
-        if (hitPos == null) return;
+        if (hitPos == null)
+        {
+            Debug.LogWarning($"Hit transform missing for {sectionId}");
+            return;
+        }
 
         float radius = limbRadius.TryGetValue(sectionId, out float r) ? r : 0.3f;
         Color color = stageColors.TryGetValue(stage, out Color c) ? c : Color.white;
@@ -106,15 +111,24 @@ public class InjuryXRayFlash : MonoBehaviour
             timer += Time.deltaTime;
             float strength = 1f - (timer / flashDuration);
 
+
             foreach (var r in renderers)
             {
+                float scale = Mathf.Max(
+                    hitPos.lossyScale.x,
+                    hitPos.lossyScale.y,
+                    hitPos.lossyScale.z
+                );
+
                 r.GetPropertyBlock(mpb);
                 mpb.SetVector("_FlashOrigin", hitPos.position);
                 mpb.SetFloat("_FlashStrength", strength);
-                mpb.SetFloat("_FlashRadius", radius);
+                mpb.SetFloat("_FlashRadius", radius * scale);
                 mpb.SetColor("_FlashColor", color);
                 r.SetPropertyBlock(mpb);
-                //Debug.Log(hitPos.name + " flash at " + hitPos.position);
+                Debug.Log(hitPos.name + " flash at " + hitPos.position);
+
+
             }
 
             yield return null;

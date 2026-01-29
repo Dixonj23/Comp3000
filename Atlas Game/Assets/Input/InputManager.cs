@@ -8,14 +8,14 @@ public class InputManager : MonoBehaviour
 
     PlayerMovement playerMovement;
     AnimatorManager animatorManager;
-    AttackController attackController;
     TargetingController targetingController;
-    DefenseController defenseController;
+
 
     public Vector2 movementInput;
     public float moveAmount;
     public float verticalInput;
     public float horizontalInput;
+    Vector2 mouseDelta;
 
     bool sprint_Input;
     bool jump_Input;
@@ -24,10 +24,8 @@ public class InputManager : MonoBehaviour
     {
         animatorManager = GetComponent<AnimatorManager>();
         playerMovement = GetComponent<PlayerMovement>();
-
-        attackController = GetComponent<AttackController>();
         targetingController = GetComponent<TargetingController>();
-        defenseController = GetComponent<DefenseController>();
+
     }
 
     void OnEnable()
@@ -49,51 +47,21 @@ public class InputManager : MonoBehaviour
             playerControls.PlayerActions.Jump.performed +=
                 _ => jump_Input = true;
 
-            // ===== Combat =====
-
-            // Light Attack
-            playerControls.PlayerCombat.LightAttack.performed += _ =>
+            //Targeting
+            playerControls.PlayerCombat.Target.performed += _ =>
             {
-                attackController?.OnLightAttack();
+                targetingController.BeginTargeting();
             };
 
-            // Block (hold)
-            playerControls.PlayerCombat.Block.performed += _ =>
+            playerControls.PlayerCombat.Target.canceled += _ =>
             {
-                defenseController?.OnBlock(true);
-            };
-            playerControls.PlayerCombat.Block.canceled += _ =>
-            {
-                defenseController?.OnBlock(false);
+                targetingController.EndTargeting();
             };
 
-            // Parry (tap)
-            playerControls.PlayerCombat.Parry.performed += _ =>
-            {
-                defenseController?.OnParry();
-            };
+            playerControls.PlayerMovement.Look.performed +=
+                 i => mouseDelta = i.ReadValue<Vector2>();
 
-            // Dodge
-            playerControls.PlayerCombat.Dodge.performed += _ =>
-            {
-                defenseController?.OnDodge();
-            };
 
-            // Limb Targeting Modifier (hold)
-            playerControls.PlayerCombat.TargetModifier.performed += _ =>
-            {
-                targetingController?.OnTargetModifier(true);
-            };
-            playerControls.PlayerCombat.TargetModifier.canceled += _ =>
-            {
-                targetingController?.OnTargetModifier(false);
-            };
-
-            // Limb Direction (right stick / mouse)
-            playerControls.PlayerCombat.TargetDirection.performed += i =>
-            {
-                targetingController?.OnTargetDirection(i.ReadValue<Vector2>());
-            };
 
         }
 
@@ -109,10 +77,11 @@ public class InputManager : MonoBehaviour
 
     public void HandleAllInputs()
     {
+        HandleTargetingInput();
         HandleMovementInput();
         HandleSprintingInput();
         HandleJumpInput();
-        //HandleStanceInput();
+        
     }
 
     //movement
@@ -155,4 +124,25 @@ public class InputManager : MonoBehaviour
         jump_Input = false;
         playerMovement.HandleJumping();
     }
+
+    void HandleTargetingInput()
+    {
+        if (targetingController == null)
+            return;
+
+        if (targetingController.IsTargeting)
+        {
+            targetingController.UpdateTargeting(mouseDelta);
+
+            // Freeze camera rotation
+            thirdPersonCam.allowRotation = false;
+        }
+        else
+        {
+            thirdPersonCam.allowRotation = true;
+        }
+
+        mouseDelta = Vector2.zero; // consume it
+    }
+
 }

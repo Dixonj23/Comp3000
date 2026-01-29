@@ -1,50 +1,109 @@
 using UnityEngine;
 
+public enum TargetDirection
+{
+    None,
+    Top,        // Head / Torso
+    TopLeft,    // Left Arm
+    TopRight,   // Right Arm
+    BottomLeft, // Left Leg
+    BottomRight // Right Leg
+}
+
 public class TargetingController : MonoBehaviour
 {
-    public LimbType selectedLimb = LimbType.Head;
+    public bool IsTargeting { get; private set; }
+    public TargetDirection CurrentDirection { get; private set; }
 
-    [Header("Slowdown")]
-    [Range(0.2f, 1f)] public float slowTimeScale = 0.65f;
-    public float stickDeadzone = 0.35f;
+    Vector2 accumulatedMouseDelta;
 
-    bool targetingActive;
-    Vector2 directionInput;
 
-    float defaultFixedDelta;
 
-    void Awake()
+    [Header("Tuning")]
+    public float directionThreshold = 30f; // pixels
+
+    public void BeginTargeting()
     {
-        defaultFixedDelta = Time.fixedDeltaTime;
+        IsTargeting = true;
+        accumulatedMouseDelta = Vector2.zero;
+        CurrentDirection = TargetDirection.None;
+
     }
 
-    void Update()
+    public void EndTargeting()
     {
-        Time.timeScale = targetingActive ? slowTimeScale : 1f;
-        Time.fixedDeltaTime = defaultFixedDelta * Time.timeScale;
-
-        if (!targetingActive) return;
-
-        if (directionInput.magnitude < stickDeadzone) return;
-
-        if (Mathf.Abs(directionInput.y) > Mathf.Abs(directionInput.x))
-            selectedLimb = directionInput.y > 0 ? LimbType.Head : LimbType.Legs;
-        else
-            selectedLimb = directionInput.x > 0 ? LimbType.RightArm : LimbType.LeftArm;
-
-        print(selectedLimb);
+        IsTargeting = false;
+        accumulatedMouseDelta = Vector2.zero;
     }
 
-    // === INPUT CALLBACKS ===
-    public void OnTargetModifier(bool active)
+
+    public void UpdateTargeting(Vector2 mouseDelta)
     {
-        targetingActive = active;
-        if (!active)
-            directionInput = Vector2.zero;
+        if (!IsTargeting)
+            return;
+
+        Debug.Log(CurrentDirection);
+
+        accumulatedMouseDelta += mouseDelta;
+
+        if (accumulatedMouseDelta.magnitude < directionThreshold)
+        {
+            CurrentDirection = TargetDirection.None;
+            return;
+        }
+
+        float angle = Mathf.Atan2(
+            accumulatedMouseDelta.y,
+            accumulatedMouseDelta.x
+        ) * Mathf.Rad2Deg;
+
+        angle = (angle + 360f) % 360f;
+
+        // TOP (Head / Torso)
+        if (angle > 60f && angle <= 120f)
+            CurrentDirection = TargetDirection.Top;
+
+        // TOP RIGHT (Right Arm)
+        else if (angle > 0f && angle <= 60f)
+            CurrentDirection = TargetDirection.TopRight;
+
+        // BOTTOM RIGHT (Right Leg)
+        else if (angle > 300f || angle <= 0f)
+            CurrentDirection = TargetDirection.BottomRight;
+
+        // BOTTOM LEFT (Left Leg)
+        else if (angle > 180f && angle <= 240f)
+            CurrentDirection = TargetDirection.BottomLeft;
+
+        // TOP LEFT (Left Arm)
+        else if (angle > 120f && angle <= 180f)
+            CurrentDirection = TargetDirection.TopLeft;
     }
 
-    public void OnTargetDirection(Vector2 dir)
+
+    public string GetTargetSectionId(BodyHealth target)
     {
-        directionInput = dir;
+        switch (CurrentDirection)
+        {
+            case TargetDirection.Top:
+                return target.sections.ContainsKey("Head") ? "Head" : "Torso";
+
+            case TargetDirection.TopLeft:
+                return "LeftArm";
+
+            case TargetDirection.TopRight:
+                return "RightArm";
+
+            case TargetDirection.BottomLeft:
+                return "LeftLeg";
+
+            case TargetDirection.BottomRight:
+                return "RightLeg";
+
+            default:
+                return "Torso";
+        }
     }
+
+
 }
