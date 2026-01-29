@@ -9,13 +9,14 @@ public class InputManager : MonoBehaviour
     PlayerMovement playerMovement;
     AnimatorManager animatorManager;
     TargetingController targetingController;
+    TargetLock targetLock;
 
 
     public Vector2 movementInput;
     public float moveAmount;
     public float verticalInput;
     public float horizontalInput;
-    Vector2 mouseDelta;
+    public Vector2 mouseDelta;
 
     bool sprint_Input;
     bool jump_Input;
@@ -25,6 +26,7 @@ public class InputManager : MonoBehaviour
         animatorManager = GetComponent<AnimatorManager>();
         playerMovement = GetComponent<PlayerMovement>();
         targetingController = GetComponent<TargetingController>();
+        targetLock = GetComponent<TargetLock>();
 
     }
 
@@ -51,6 +53,7 @@ public class InputManager : MonoBehaviour
             playerControls.PlayerCombat.Target.performed += _ =>
             {
                 targetingController.BeginTargeting();
+                //targetLock.AssignTarget();
             };
 
             playerControls.PlayerCombat.Target.canceled += _ =>

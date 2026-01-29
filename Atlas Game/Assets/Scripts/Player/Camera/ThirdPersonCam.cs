@@ -53,12 +53,13 @@ public class ThirdPersonCam : MonoBehaviour
         allowRotation = !targetingController.IsTargeting;
         if (inputAxis != null)
         {
-            inputAxis.enabled = allowRotation;
+           inputAxis.enabled = allowRotation;
         }
 
         // rotate orientation
         Vector3 viewDir = player.position - new Vector3(transform.position.x, player.position.y, transform.position.z);
         orientation.forward = viewDir.normalized;
+        
 
         // rotate player object
         if (currentStyle == CameraStyle.Basic || currentStyle == CameraStyle.Topdown)
@@ -71,8 +72,12 @@ public class ThirdPersonCam : MonoBehaviour
 
         else if (currentStyle == CameraStyle.Combat)
         {
-            
             Transform lookAt = combatLookAt;
+
+            if (targetingController.IsTargeting && targetingController.CurrentTarget != null)
+            {
+                lookAt = targetingController.CurrentTarget.transform;
+            }
 
             Vector3 dir =
                 lookAt.position -
@@ -87,7 +92,6 @@ public class ThirdPersonCam : MonoBehaviour
             }
         }
 
-        
     }
 
     private void SwitchCameraStyle(CameraStyle newStyle)
@@ -96,9 +100,21 @@ public class ThirdPersonCam : MonoBehaviour
         thirdPersonCam.SetActive(false);
         topDownCam.SetActive(false);
 
-        if (newStyle == CameraStyle.Basic) thirdPersonCam.SetActive(true);
-        if (newStyle == CameraStyle.Combat) combatCam.SetActive(true);
-        if (newStyle == CameraStyle.Topdown) topDownCam.SetActive(true);
+        if (newStyle == CameraStyle.Basic)
+        {
+            thirdPersonCam.SetActive(true);
+            thirdPersonCam.tag = "MainCamera";
+        }
+        if (newStyle == CameraStyle.Combat)
+        {
+            combatCam.SetActive(true);
+            combatCam.tag = "MainCamera";
+        }
+        if (newStyle == CameraStyle.Topdown)
+        {
+            topDownCam.SetActive(true);
+            topDownCam.tag = "MainCamera";
+        }
 
         currentStyle = newStyle;
     }
