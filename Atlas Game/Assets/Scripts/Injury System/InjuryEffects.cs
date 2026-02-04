@@ -86,7 +86,10 @@ public class InjuryEffects : MonoBehaviour
         if (movement) movement.enabled = false;
         if (ai) ai.enabled = false;
 
+
         // Disable animator control
+        if (rb)
+            rb.useGravity = false;
         if (anim)
             anim.enabled = false;
 

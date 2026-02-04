@@ -8,8 +8,6 @@ public class InputManager : MonoBehaviour
 
     PlayerMovement playerMovement;
     AnimatorManager animatorManager;
-    TargetingController targetingController;
-    TargetLock targetLock;
 
 
     public Vector2 movementInput;
@@ -18,6 +16,11 @@ public class InputManager : MonoBehaviour
     public float horizontalInput;
     public Vector2 mouseDelta;
 
+    public bool lightAttack_Input;
+    public bool heavyAttack_Input;
+    public bool dodge_Input;
+    public bool block_Input;
+
     bool sprint_Input;
     bool jump_Input;
 
@@ -25,8 +28,6 @@ public class InputManager : MonoBehaviour
     {
         animatorManager = GetComponent<AnimatorManager>();
         playerMovement = GetComponent<PlayerMovement>();
-        targetingController = GetComponent<TargetingController>();
-        targetLock = GetComponent<TargetLock>();
 
     }
 
@@ -49,21 +50,22 @@ public class InputManager : MonoBehaviour
             playerControls.PlayerActions.Jump.performed +=
                 _ => jump_Input = true;
 
-            //Targeting
-            playerControls.PlayerCombat.Target.performed += _ =>
-            {
-                targetingController.BeginTargeting();
-                //targetLock.AssignTarget();
-            };
-
-            playerControls.PlayerCombat.Target.canceled += _ =>
-            {
-                targetingController.EndTargeting();
-            };
-
+            //Camera
             playerControls.PlayerMovement.Look.performed +=
                  i => mouseDelta = i.ReadValue<Vector2>();
 
+            //Combat
+
+                // Combat attacks
+                playerControls.PlayerCombat.LightAttack.performed += _ => lightAttack_Input = true;
+                playerControls.PlayerCombat.HeavyAttack.performed += _ => heavyAttack_Input = true;
+
+                // Dodge / Block
+                playerControls.PlayerCombat.Dodge.performed += _ => dodge_Input = true;
+                playerControls.PlayerCombat.Block.performed += _ => block_Input = true;
+                playerControls.PlayerCombat.Block.canceled += _ => block_Input = false;
+            
+            
 
 
         }
@@ -80,7 +82,6 @@ public class InputManager : MonoBehaviour
 
     public void HandleAllInputs()
     {
-        HandleTargetingInput();
         HandleMovementInput();
         HandleSprintingInput();
         HandleJumpInput();
@@ -128,24 +129,5 @@ public class InputManager : MonoBehaviour
         playerMovement.HandleJumping();
     }
 
-    void HandleTargetingInput()
-    {
-        if (targetingController == null)
-            return;
-
-        if (targetingController.IsTargeting)
-        {
-            targetingController.UpdateTargeting(mouseDelta);
-
-            // Freeze camera rotation
-            thirdPersonCam.allowRotation = false;
-        }
-        else
-        {
-            thirdPersonCam.allowRotation = true;
-        }
-
-        mouseDelta = Vector2.zero; // consume it
-    }
 
 }

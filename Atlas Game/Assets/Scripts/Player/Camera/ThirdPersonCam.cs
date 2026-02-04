@@ -13,7 +13,6 @@ public class ThirdPersonCam : MonoBehaviour
     public Transform player;
     public Transform playerObj;
     public Rigidbody rb;
-    public TargetingController targetingController;
 
     public CinemachineCamera combatCamera;
     public CinemachineInputAxisController inputAxis;
@@ -50,11 +49,6 @@ public class ThirdPersonCam : MonoBehaviour
         if (Keyboard.current.digit2Key.wasPressedThisFrame) SwitchCameraStyle(CameraStyle.Combat);
         if (Keyboard.current.digit3Key.wasPressedThisFrame) SwitchCameraStyle(CameraStyle.Topdown);
 
-        allowRotation = !targetingController.IsTargeting;
-        if (inputAxis != null)
-        {
-           inputAxis.enabled = allowRotation;
-        }
 
         // rotate orientation
         Vector3 viewDir = player.position - new Vector3(transform.position.x, player.position.y, transform.position.z);
@@ -73,11 +67,6 @@ public class ThirdPersonCam : MonoBehaviour
         else if (currentStyle == CameraStyle.Combat)
         {
             Transform lookAt = combatLookAt;
-
-            if (targetingController.IsTargeting && targetingController.CurrentTarget != null)
-            {
-                lookAt = targetingController.CurrentTarget.transform;
-            }
 
             Vector3 dir =
                 lookAt.position -
