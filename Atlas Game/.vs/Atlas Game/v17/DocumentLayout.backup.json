@@ -3,15 +3,7 @@
   "WorkspaceRootPath": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\scripts\\newsystem\\attackexecution.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\attackexecution.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\scripts\\newsystem\\attackdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\attackdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\combatbrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\scripts\\newsystem\\combatbrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\combatbrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -19,12 +11,32 @@
       "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\combatintentresolver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\attackdatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\attackdatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\hitbox.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\hitbox.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\attackexecution.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\attackexecution.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\input\\inputmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\input\\inputmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\defensivecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\defensivecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\injury system\\injuryeffects.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\injury system\\injuryeffects.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\attackdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\attackdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\attackdatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\attackdatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\injury system\\bodyhealth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -38,11 +50,47 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
+              "Title": "DefensiveController.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\DefensiveController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\DefensiveController.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\DefensiveController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\NewSystem\\DefensiveController.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAwwA4AAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:52:51.762Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "InjuryEffects.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Injury System\\InjuryEffects.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Injury System\\InjuryEffects.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Injury System\\InjuryEffects.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Injury System\\InjuryEffects.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAIwFMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-04T18:01:56.327Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Hitbox.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\Hitbox.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\Hitbox.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\Hitbox.cs",
+              "RelativeToolTip": "Assets\\Scripts\\NewSystem\\Hitbox.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAowFwAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-04T17:44:45.707Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "AttackExecution.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\AttackExecution.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\AttackExecution.cs",
@@ -50,24 +98,24 @@
               "RelativeToolTip": "Assets\\Scripts\\NewSystem\\AttackExecution.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-04T17:43:53.858Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-04T17:43:53.858Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "CombatBrain.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\CombatBrain.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\CombatBrain.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\CombatBrain.cs",
               "RelativeToolTip": "Assets\\Scripts\\NewSystem\\CombatBrain.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAATAAAAAAAAAA==",
+              "ViewState": "AgIAABwAAAAAAAAAAAAgwC8AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-04T16:03:41.105Z"
+              "WhenOpened": "2026-02-04T16:03:41.105Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "AttackDatabase.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\AttackDatabase.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\AttackDatabase.cs",
@@ -79,44 +127,43 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 7,
               "Title": "AttackData.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\AttackData.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\AttackData.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\AttackData.cs",
               "RelativeToolTip": "Assets\\Scripts\\NewSystem\\AttackData.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-04T15:15:47.864Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-04T15:15:47.864Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "CombatIntentResolver.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\CombatIntentResolver.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\CombatIntentResolver.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\CombatIntentResolver.cs",
               "RelativeToolTip": "Assets\\Scripts\\NewSystem\\CombatIntentResolver.cs",
-              "ViewState": "AgIAAGsAAAAAAAAAAAAswH8AAAApAAAAAAAAAA==",
+              "ViewState": "AgIAADgAAAAAAAAAAAAuwBsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-04T15:08:04.52Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "InputManager.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Input\\InputManager.cs",
               "RelativeDocumentMoniker": "Assets\\Input\\InputManager.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Input\\InputManager.cs",
               "RelativeToolTip": "Assets\\Input\\InputManager.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAowDcAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACQAAAAAAAAAAAAowDYAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-29T11:29:34.407Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 9,
               "Title": "BodyHealth.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\Injury System\\BodyHealth.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Injury System\\BodyHealth.cs",

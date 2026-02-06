@@ -1,12 +1,14 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Windows;
 
-[RequireComponent(typeof(CombatIntentResolver))]
 public class CombatBrain : MonoBehaviour
 {
     CombatIntentResolver intentResolver;
     AttackDatabase attackDatabase;
     Animator animator;
+    InputManager input;
+    DefensiveController defensiveController;
 
     bool isAttacking;
     CombatIntent currentIntent;
@@ -17,12 +19,18 @@ public class CombatBrain : MonoBehaviour
 
     Hitbox[] hitboxes;
 
+    bool wasBlocking;
+
+    [SerializeField] bool isPlayerControlled = false;
+
     void Awake()
     {
         intentResolver = GetComponent<CombatIntentResolver>();
         attackDatabase = GetComponent<AttackDatabase>();
         animator = GetComponentInChildren<Animator>();
         hitboxes = GetComponentsInChildren<Hitbox>(true);
+        input = GetComponent<InputManager>();
+        defensiveController = GetComponent<DefensiveController>();
     }
 
     void Update()
@@ -30,17 +38,25 @@ public class CombatBrain : MonoBehaviour
         if (isAttacking)
             return;
 
-        if (intentResolver.HasBufferedIntent(out CombatIntent intent))
+        if (intentResolver != null &&
+        intentResolver.HasBufferedIntent(out CombatIntent intent))
         {
             AttackData attack = attackDatabase.ResolveAttack(intent);
-
             if (attack != null)
             {
-                currentIntent = intent;
                 intentResolver.ConsumeIntent();
+                currentIntent = intent;
                 PerformAttack(attack);
             }
         }
+
+        if (isPlayerControlled)
+        {
+            HandleBlock();
+        }
+
+        
+
     }
 
     void PerformAttack(AttackData attack)
@@ -115,6 +131,45 @@ public class CombatBrain : MonoBehaviour
         currentExecution = null;
         isAttacking = false;
     }
+
+    public void ForceStagger()
+    {
+        StopAllCoroutines();
+        DisableHitboxes();
+
+        isAttacking = false;
+        currentExecution = null;
+
+        animator.CrossFade("Hit_F", 0.1f, 2);
+    }
+
+    public bool TryForceAttack(AttackData attack)
+    {
+        if (isAttacking)
+            return false;
+
+        currentIntent = default; // no limb bias, no direction
+        PerformAttack(attack);
+        return true;
+    }
+
+    void HandleBlock()
+    {
+        if (input.block_Input && !wasBlocking)
+        {
+            defensiveController.StartBlock();
+        }
+        else if (!input.block_Input && wasBlocking)
+        {
+            defensiveController.EndBlock();
+        }
+
+        wasBlocking = input.block_Input;
+    }
+
+
+
+
 
 
 }

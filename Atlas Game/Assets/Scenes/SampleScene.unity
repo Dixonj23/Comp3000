@@ -4203,6 +4203,7 @@ GameObject:
   - component: {fileID: 376619103}
   - component: {fileID: 376619105}
   - component: {fileID: 376619104}
+  - component: {fileID: 376619106}
   m_Layer: 10
   m_Name: Player2
   m_TagString: Player
@@ -4409,6 +4410,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4dbf89e23cd855f4590cdeeb84bb0cda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isPlayerControlled: 1
+--- !u!114 &376619106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376619093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b02bbd54e5092418f2b1c8aa7850a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parryWindowDuration: 0.15
 --- !u!4 &380501777 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2563496969622287784, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
@@ -7542,7 +7557,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b3eb3a52c996254598e256e084396e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  group: 0
+  group: 1
 --- !u!136 &747999902
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -8348,6 +8363,10 @@ GameObject:
   - component: {fileID: 821416405}
   - component: {fileID: 821416404}
   - component: {fileID: 821416403}
+  - component: {fileID: 821416415}
+  - component: {fileID: 821416417}
+  - component: {fileID: 821416416}
+  - component: {fileID: 821416418}
   m_Layer: 10
   m_Name: PlayerDummy
   m_TagString: Player
@@ -8438,6 +8457,68 @@ Transform:
   - {fileID: 2099774672}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &821416415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821416402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 411b02ad7133e194ba9e4a7cfe129785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  thirdPersonCam: {fileID: 0}
+  movementInput: {x: 0, y: 0}
+  moveAmount: 0
+  verticalInput: 0
+  horizontalInput: 0
+  mouseDelta: {x: 0, y: 0}
+  lightAttack_Input: 0
+  heavyAttack_Input: 0
+  dodge_Input: 0
+  block_Input: 0
+--- !u!114 &821416416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821416402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42c3ed3b0ce47654a8242ab16010590b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attack: {fileID: 11400000, guid: 0d0b845e78d508347acd98b389aa46b3, type: 2}
+  attackInterval: 1.5
+--- !u!114 &821416417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821416402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dbf89e23cd855f4590cdeeb84bb0cda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isPlayerControlled: 0
+--- !u!114 &821416418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821416402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b02bbd54e5092418f2b1c8aa7850a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parryWindowDuration: 0.15
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

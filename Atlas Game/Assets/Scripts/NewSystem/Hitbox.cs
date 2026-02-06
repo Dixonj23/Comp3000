@@ -47,6 +47,24 @@ public class Hitbox : MonoBehaviour
         if (body == null)
             return;
 
+        DefensiveController defense = body.GetComponent<DefensiveController>();
+        if (defense != null)
+        {
+            // Parry
+            if (defense.CurrentState == DefenseState.ParryWindow)
+            {
+                HandleParry(body);
+                return;
+            }
+
+            // Block
+            if (defense.CurrentState == DefenseState.Blocking)
+            {
+                HandleBlock(body);
+                return;
+            }
+        }
+
         //prevent self hit
         if (body.gameObject == execution.attacker ||
        body.transform.IsChildOf(execution.attacker.transform))
@@ -64,4 +82,31 @@ public class Hitbox : MonoBehaviour
             execution.attack.damageType
         );
     }
+
+    void HandleBlock(BodyHealth defender)
+    {
+        DefensiveController defense =
+       defender.GetComponent<DefensiveController>();
+
+        if (defense != null)
+        {
+            defense.PlayBlockHit();
+        }
+    }
+
+    void HandleParry(BodyHealth defender)
+    {
+        // Cancel attacker attack
+        CombatBrain attackerBrain =
+            execution.attacker.GetComponent<CombatBrain>();
+
+        if (attackerBrain != null)
+            attackerBrain.ForceStagger();
+
+        // Optional effects
+        // hitstop
+        // sound
+        // camera shake
+    }
+
 }
