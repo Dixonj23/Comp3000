@@ -353,7 +353,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""id"": ""ada7180e-d27e-48f8-805a-5ec8f3c50582"",
                     ""expectedControlType"": """",
                     ""processors"": """",
-                    ""interactions"": ""Hold"",
+                    ""interactions"": ""Hold(duration=0.1)"",
                     ""initialStateCheck"": false
                 },
                 {

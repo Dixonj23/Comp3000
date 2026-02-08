@@ -60,6 +60,12 @@ public class Hitbox : MonoBehaviour
             // Block
             if (defense.CurrentState == DefenseState.Blocking)
             {
+                // Prevent multiple block hits from same attack
+                if (execution.hitTargets.Contains(body))
+                    return;
+
+                execution.hitTargets.Add(body);
+
                 HandleBlock(body);
                 return;
             }
@@ -81,6 +87,30 @@ public class Hitbox : MonoBehaviour
             execution.attack.damage,
             execution.attack.damageType
         );
+
+        HitReactionController reaction = body.GetComponent<HitReactionController>();
+
+        if (reaction != null && reaction.orientationTransform != null)
+        {
+            HitDirection dir =
+                GetHitDirection(reaction.orientationTransform);
+
+            reaction.React(dir, execution.attack.hitstunDuration);
+
+            Debug.DrawRay(
+                reaction.orientationTransform.position,
+                reaction.orientationTransform.forward,
+                Color.blue,
+                1f
+             );
+
+            Debug.DrawRay(
+                reaction.orientationTransform.position,
+                (execution.attacker.transform.position - reaction.orientationTransform.position).normalized,
+                Color.red,
+                1f
+            );
+        }
     }
 
     void HandleBlock(BodyHealth defender)
@@ -108,5 +138,26 @@ public class Hitbox : MonoBehaviour
         // sound
         // camera shake
     }
+
+    HitDirection GetHitDirection(Transform defenderOrientation)
+    {
+        Vector3 toAttacker =
+            (execution.attacker.transform.position - defenderOrientation.position).normalized;
+
+        Vector3 forward = defenderOrientation.forward;
+        Vector3 right = defenderOrientation.right;
+
+        float forwardDot = Vector3.Dot(forward, toAttacker);
+        float rightDot = Vector3.Dot(right, toAttacker);
+
+        if (Mathf.Abs(forwardDot) > Mathf.Abs(rightDot))
+            return forwardDot > 0f ? HitDirection.Front : HitDirection.Back;
+        else
+            return rightDot > 0f ? HitDirection.Right : HitDirection.Left;
+
+
+    }
+
+
 
 }

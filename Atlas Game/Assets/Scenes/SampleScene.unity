@@ -1629,6 +1629,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9100000, guid: 572431a3b9019a64db099c54be531ba3, type: 2}
     - target: {fileID: 5866666021909216657, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
+      propertyPath: m_AnimatePhysics
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
@@ -4204,6 +4208,7 @@ GameObject:
   - component: {fileID: 376619105}
   - component: {fileID: 376619104}
   - component: {fileID: 376619106}
+  - component: {fileID: 376619107}
   m_Layer: 10
   m_Name: Player2
   m_TagString: Player
@@ -4424,6 +4429,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   parryWindowDuration: 0.15
+--- !u!114 &376619107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376619093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71ef9145a531ca0479b3fa5815ae7dc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationTransform: {fileID: 541829765}
 --- !u!4 &380501777 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2563496969622287784, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
@@ -8367,6 +8385,7 @@ GameObject:
   - component: {fileID: 821416417}
   - component: {fileID: 821416416}
   - component: {fileID: 821416418}
+  - component: {fileID: 821416419}
   m_Layer: 10
   m_Name: PlayerDummy
   m_TagString: Player
@@ -8519,6 +8538,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   parryWindowDuration: 0.15
+--- !u!114 &821416419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821416402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71ef9145a531ca0479b3fa5815ae7dc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationTransform: {fileID: 2099774672}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

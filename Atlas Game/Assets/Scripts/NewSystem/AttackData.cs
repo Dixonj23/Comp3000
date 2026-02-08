@@ -1,6 +1,18 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+public enum HitReactionType
+{
+    None,
+    LightHit,
+    HeavyHit,
+    Stagger,
+    Knockdown,
+    Blocked,
+    Parried
+}
+
+
 [CreateAssetMenu(menuName = "Combat/Attack Data")]
 public class AttackData : ScriptableObject
 {
@@ -30,6 +42,10 @@ public class AttackData : ScriptableObject
 
     [Header("Hitboxes")]
     public List<HitboxGroup> activeHitboxGroups;
+
+    [Header("Hit Reaction")]
+    public HitReactionType reactionType = HitReactionType.LightHit;
+    public float hitstunDuration = 0.25f;
 
     [Header("Combo")]
     public List<AttackData> comboNext;

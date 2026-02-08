@@ -140,7 +140,20 @@ public class CombatBrain : MonoBehaviour
         isAttacking = false;
         currentExecution = null;
 
+        
         animator.CrossFade("Hit_F", 0.1f, 2);
+    }
+
+    public void DisableActions(float duration)
+    {
+        StartCoroutine(DisableRoutine(duration));
+    }
+
+    IEnumerator DisableRoutine(float duration)
+    {
+        isAttacking = true;
+        yield return new WaitForSeconds(duration);
+        isAttacking = false;
     }
 
     public bool TryForceAttack(AttackData attack)
