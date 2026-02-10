@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum DefenseState
@@ -10,13 +11,19 @@ public enum DefenseState
 public class DefensiveController : MonoBehaviour
 {
     public DefenseState CurrentState { get; private set; }
+    public Transform facingTransform;
 
     [Header("Parry")]
     public float parryWindowDuration = 0.15f;
 
     float parryTimer;
-    bool isBlocking;
 
+    [Header("Directional Block")]
+    [Range(0f, 180f)]
+    public float blockAngle = 120f; // degrees (frontal cone)
+
+
+    bool isBlocking;
     Animator animator;
     int blockLayerIndex;
 
@@ -65,4 +72,5 @@ public class DefensiveController : MonoBehaviour
     {
         animator.SetTrigger("BlockHit");
     }
+
 }

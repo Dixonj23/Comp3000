@@ -4428,7 +4428,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6b02bbd54e5092418f2b1c8aa7850a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  facingTransform: {fileID: 541829765}
   parryWindowDuration: 0.15
+  blockAngle: 120
 --- !u!114 &376619107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8537,7 +8539,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6b02bbd54e5092418f2b1c8aa7850a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  facingTransform: {fileID: 2099774672}
   parryWindowDuration: 0.15
+  blockAngle: 120
 --- !u!114 &821416419
 MonoBehaviour:
   m_ObjectHideFlags: 0

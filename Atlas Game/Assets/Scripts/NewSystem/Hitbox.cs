@@ -48,68 +48,63 @@ public class Hitbox : MonoBehaviour
             return;
 
         DefensiveController defense = body.GetComponent<DefensiveController>();
-        if (defense != null)
+        if (defense != null && defense.CurrentState != DefenseState.None)
         {
-            // Parry
-            if (defense.CurrentState == DefenseState.ParryWindow)
+            if (!IsWithinBlockAngle(defense))
             {
-                HandleParry(body);
-                return;
-            }
+                //GET HIT
 
-            // Block
-            if (defense.CurrentState == DefenseState.Blocking)
-            {
-                // Prevent multiple block hits from same attack
+                //prevent self hit
+                if (body.gameObject == execution.attacker ||
+               body.transform.IsChildOf(execution.attacker.transform))
+                    return;
+
+                // Prevent multi-hit
                 if (execution.hitTargets.Contains(body))
                     return;
 
                 execution.hitTargets.Add(body);
 
-                HandleBlock(body);
-                return;
+                body.ApplyHit(
+                    section.sectionId,
+                    execution.attack.damage,
+                    execution.attack.damageType
+                );
+
+                HitReactionController reaction = body.GetComponent<HitReactionController>();
+
+                if (reaction != null && reaction.orientationTransform != null)
+                {
+                    HitDirection dir =
+                        GetHitDirection(reaction.orientationTransform);
+
+                    reaction.React(dir, execution.attack.hitstunDuration);
+
+
+                }
             }
-        }
+            else
+            {
+                // Parry
+                if (defense.CurrentState == DefenseState.ParryWindow)
+                {
+                    HandleParry(body);
+                    return;
+                }
 
-        //prevent self hit
-        if (body.gameObject == execution.attacker ||
-       body.transform.IsChildOf(execution.attacker.transform))
-            return;
+                // Block
+                if (defense.CurrentState == DefenseState.Blocking)
+                {
+                    // Prevent multiple block hits from same attack
+                    if (execution.hitTargets.Contains(body))
+                        return;
 
-        // Prevent multi-hit
-        if (execution.hitTargets.Contains(body))
-            return;
+                    execution.hitTargets.Add(body);
 
-        execution.hitTargets.Add(body);
-
-        body.ApplyHit(
-            section.sectionId,
-            execution.attack.damage,
-            execution.attack.damageType
-        );
-
-        HitReactionController reaction = body.GetComponent<HitReactionController>();
-
-        if (reaction != null && reaction.orientationTransform != null)
-        {
-            HitDirection dir =
-                GetHitDirection(reaction.orientationTransform);
-
-            reaction.React(dir, execution.attack.hitstunDuration);
-
-            Debug.DrawRay(
-                reaction.orientationTransform.position,
-                reaction.orientationTransform.forward,
-                Color.blue,
-                1f
-             );
-
-            Debug.DrawRay(
-                reaction.orientationTransform.position,
-                (execution.attacker.transform.position - reaction.orientationTransform.position).normalized,
-                Color.red,
-                1f
-            );
+                    HandleBlock(body);
+                    return;
+                }
+            }
         }
     }
 
@@ -158,6 +153,22 @@ public class Hitbox : MonoBehaviour
 
     }
 
+    bool IsWithinBlockAngle(DefensiveController defense)
+    {
+        Transform facing = defense.facingTransform != null
+            ? defense.facingTransform
+            : defense.transform;
 
+        Vector3 toAttacker =
+            (execution.attacker.transform.position - facing.position);
+        toAttacker.y = 0f;
+
+        Vector3 forward = facing.forward;
+        forward.y = 0f;
+
+        float angle = Vector3.Angle(forward, toAttacker);
+        return angle <= defense.blockAngle * 0.5f;
+
+    }
 
 }

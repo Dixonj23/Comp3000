@@ -55,18 +55,14 @@ public class InputManager : MonoBehaviour
                  i => mouseDelta = i.ReadValue<Vector2>();
 
             //Combat
+            // Combat attacks
+            playerControls.PlayerCombat.LightAttack.performed += _ => lightAttack_Input = true;
+            playerControls.PlayerCombat.HeavyAttack.performed += _ => heavyAttack_Input = true;
 
-                // Combat attacks
-                playerControls.PlayerCombat.LightAttack.performed += _ => lightAttack_Input = true;
-                playerControls.PlayerCombat.HeavyAttack.performed += _ => heavyAttack_Input = true;
-
-                // Dodge / Block
-                playerControls.PlayerCombat.Dodge.performed += _ => dodge_Input = true;
-                playerControls.PlayerCombat.Block.performed += _ => block_Input = true;
-                playerControls.PlayerCombat.Block.canceled += _ => block_Input = false;
-            
-            
-
+            // Dodge / Block
+            playerControls.PlayerCombat.Dodge.performed += _ => dodge_Input = true;
+            playerControls.PlayerCombat.Block.performed += _ => block_Input = true;
+            playerControls.PlayerCombat.Block.canceled += _ => block_Input = false;
 
         }
 
