@@ -37,6 +37,7 @@ public class Hitbox : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+
         if (execution == null)
             return;
 
@@ -48,15 +49,38 @@ public class Hitbox : MonoBehaviour
             return;
 
         DefensiveController defense = body.GetComponent<DefensiveController>();
-        if (defense != null && defense.CurrentState != DefenseState.None)
+        if (defense != null)
         {
-            if (!IsWithinBlockAngle(defense))
+            // If blocking input and is blocking from front
+            if (defense.CurrentState != DefenseState.None && IsWithinBlockAngle(defense))
             {
-                //GET HIT
+                //Parry
+                if (defense.CurrentState == DefenseState.ParryWindow)
+                {
+                    HandleParry(body);
+                    return;
+                }
+
+                //Block
+                if (defense.CurrentState == DefenseState.Blocking)
+                {
+                    if (execution.hitTargets.Contains(body))
+                        return;
+
+                    execution.hitTargets.Add(body);
+                    HandleBlock(body);
+                    return;
+                }
+                
+            }
+            //not blocking properly
+            else
+            {
+                //get hit normally
 
                 //prevent self hit
                 if (body.gameObject == execution.attacker ||
-               body.transform.IsChildOf(execution.attacker.transform))
+                body.transform.IsChildOf(execution.attacker.transform))
                     return;
 
                 // Prevent multi-hit
@@ -71,6 +95,7 @@ public class Hitbox : MonoBehaviour
                     execution.attack.damageType
                 );
 
+                //Hit reactions
                 HitReactionController reaction = body.GetComponent<HitReactionController>();
 
                 if (reaction != null && reaction.orientationTransform != null)
@@ -82,41 +107,48 @@ public class Hitbox : MonoBehaviour
 
 
                 }
-            }
-            else
-            {
-                // Parry
-                if (defense.CurrentState == DefenseState.ParryWindow)
-                {
-                    HandleParry(body);
-                    return;
-                }
 
-                // Block
-                if (defense.CurrentState == DefenseState.Blocking)
-                {
-                    // Prevent multiple block hits from same attack
-                    if (execution.hitTargets.Contains(body))
-                        return;
+                //hitstop
+                HitstopController attackerStop = execution.attacker.GetComponent<HitstopController>();
 
-                    execution.hitTargets.Add(body);
+                HitstopController defenderStop = body.GetComponent<HitstopController>();
 
-                    HandleBlock(body);
-                    return;
-                }
+                float stopDuration = execution.attack.hitstopDuration;
+
+                //small push
+                body.transform.position -= body.transform.forward * 0.02f;
+
+                if (attackerStop != null)
+                    attackerStop.ApplyHitstop(stopDuration);
+
+                if (defenderStop != null)
+                    defenderStop.ApplyHitstop(stopDuration);
+
+
             }
         }
     }
+
+
 
     void HandleBlock(BodyHealth defender)
     {
         DefensiveController defense =
        defender.GetComponent<DefensiveController>();
 
+
         if (defense != null)
         {
             defense.PlayBlockHit();
         }
+
+        //hitstop
+        if(execution != null)
+        {
+            float stopDuration = execution.attack.hitstopDuration * 0.7f;
+        }
+        
+
     }
 
     void HandleParry(BodyHealth defender)
@@ -128,8 +160,14 @@ public class Hitbox : MonoBehaviour
         if (attackerBrain != null)
             attackerBrain.ForceStagger();
 
-        // Optional effects
-        // hitstop
+        //hitstop
+        if (execution != null)
+        {
+            float stopDuration = execution.attack.hitstopDuration * 1.5f;
+        }
+        
+
+
         // sound
         // camera shake
     }

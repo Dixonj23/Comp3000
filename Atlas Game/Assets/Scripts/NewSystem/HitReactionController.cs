@@ -40,6 +40,13 @@ public class HitReactionController : MonoBehaviour
     {
         isReacting = true;
 
+        //cancel block animation visually
+        DefensiveController defense =
+       GetComponent<DefensiveController>();
+
+        if (defense != null)
+            defense.InterruptBlock();
+
         // Stop current attack if needed
         if (combatBrain != null)
         { 

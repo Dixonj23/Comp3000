@@ -23,7 +23,7 @@ public class DefensiveController : MonoBehaviour
     public float blockAngle = 120f; // degrees (frontal cone)
 
 
-    bool isBlocking;
+    public bool isBlocking;
     Animator animator;
     int blockLayerIndex;
 
@@ -41,6 +41,7 @@ public class DefensiveController : MonoBehaviour
             if (parryTimer <= 0f)
                 CurrentState = DefenseState.Blocking;
         }
+
     }
 
     public void StartBlock()
@@ -67,6 +68,14 @@ public class DefensiveController : MonoBehaviour
         animator.SetBool("IsBlocking", false);
         animator.SetLayerWeight(blockLayerIndex, 0f);
     }
+
+    public void InterruptBlock()
+    {
+        // Visually drop block layer
+        animator.SetBool("IsBlocking", false);
+        animator.SetLayerWeight(blockLayerIndex, 0f);
+    }
+
 
     public void PlayBlockHit()
     {

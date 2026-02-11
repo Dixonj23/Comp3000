@@ -141,7 +141,7 @@ public class CombatBrain : MonoBehaviour
         currentExecution = null;
 
         
-        animator.CrossFade("Hit_F", 0.1f, 2);
+        animator.CrossFade("Front_Hit", 0.1f, 4);
     }
 
     public void DisableActions(float duration)

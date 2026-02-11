@@ -26,7 +26,6 @@ public class AttackData : ScriptableObject
     [Header("Combat")]
     public float damage = 10f;
     public DamageType damageType;
-    public float hitstop = 0.05f;
 
     [Header("Animation")]
     public string animationName;
@@ -35,6 +34,9 @@ public class AttackData : ScriptableObject
 
     [Header("Timing")]
     public float attackDuration = 0.6f;
+
+    [Header("Hitstop")]
+    public float hitstopDuration = 0.05f; //light: 0.03f, Heavy: 0.06f, Big hits: 0.1f
 
     [Header("Hitbox Timing")]
     public float hitStartTime = 0.15f;
@@ -45,7 +47,7 @@ public class AttackData : ScriptableObject
 
     [Header("Hit Reaction")]
     public HitReactionType reactionType = HitReactionType.LightHit;
-    public float hitstunDuration = 0.25f;
+    public float hitstunDuration = 0.25f; //light: 0.15f, Heavy: 0.35, Big hits: 0.6
 
     [Header("Combo")]
     public List<AttackData> comboNext;
