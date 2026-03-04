@@ -8,7 +8,6 @@ public class InjuryEffects : MonoBehaviour
     public bool IsDead { get; private set; }
 
     BodyHealth health;
-    EnemyAIController ai;
     PlayerMovement movement;
     Animator anim;
     public Rigidbody rb;
@@ -21,7 +20,6 @@ public class InjuryEffects : MonoBehaviour
     private void Awake()
     {
         health = GetComponent<BodyHealth>();
-        ai = GetComponent<EnemyAIController>();
         movement = GetComponent<PlayerMovement>();
         anim = GetComponentInChildren<Animator>();
     }
@@ -84,7 +82,6 @@ public class InjuryEffects : MonoBehaviour
 
         // Stop combat & movement
         if (movement) movement.enabled = false;
-        if (ai) ai.enabled = false;
 
 
         // Disable animator control

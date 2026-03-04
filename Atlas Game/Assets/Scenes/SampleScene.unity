@@ -3921,7 +3921,8 @@ GameObject:
   - component: {fileID: 322292190}
   - component: {fileID: 322292189}
   - component: {fileID: 322292188}
-  - component: {fileID: 322292187}
+  - component: {fileID: 322292199}
+  - component: {fileID: 322292200}
   m_Layer: 9
   m_Name: EnemyAI
   m_TagString: Enemy
@@ -3929,20 +3930,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &322292187
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 322292186}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42c3ed3b0ce47654a8242ab16010590b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  attack: {fileID: 11400000, guid: 0d0b845e78d508347acd98b389aa46b3, type: 2}
-  attackInterval: 1.5
 --- !u!114 &322292188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4092,7 +4079,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 322292186}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 70
   m_Drag: 0
   m_AngularDrag: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -4128,6 +4115,39 @@ Transform:
   - {fileID: 421215800}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &322292199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322292186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2025cf14d2d5ff148afedefb8ebd5ad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 376619094}
+  detectionRange: 15
+  attackRange: 2.2
+  closeRange: 1.2
+  fieldOfView: 140
+  visionMask:
+    serializedVersion: 2
+    m_Bits: 1729
+--- !u!114 &322292200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322292186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba7a86cef76c118438449302b4e108b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  decisionInterval: 0.25
 --- !u!1 &326665599
 GameObject:
   m_ObjectHideFlags: 0
