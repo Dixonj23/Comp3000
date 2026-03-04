@@ -10,7 +10,7 @@ public class CombatBrain : MonoBehaviour
     InputManager input;
     DefensiveController defensiveController;
 
-    bool isAttacking;
+    public bool isAttacking;
     CombatIntent currentIntent;
 
     AttackExecution currentExecution;
@@ -37,6 +37,7 @@ public class CombatBrain : MonoBehaviour
     {
         if (isAttacking)
             return;
+
 
         if (intentResolver != null &&
         intentResolver.HasBufferedIntent(out CombatIntent intent))

@@ -64,12 +64,23 @@ public class CombatIntentResolver : MonoBehaviour
         intent.attackType = type;
 
         // CONTEXT — frozen at press time
-        if (playerMovement.isSprinting)
+
+        if (Time.time - lastDodgeTime <= dodgeFollowupWindow)
+        {
+            intent.context = AttackContext.Dodge;
+        }
+        else if (playerMovement.isSprinting)
+        {
             intent.context = AttackContext.Sprint;
+        }
         else if (input.moveAmount > 0.1f)
+        {
             intent.context = AttackContext.Moving;
+        }
         else
+        {
             intent.context = AttackContext.Idle;
+        }
 
         // DIRECTION — frozen at press time
         intent.direction = ResolveDirection(input.movementInput);
@@ -101,8 +112,6 @@ public class CombatIntentResolver : MonoBehaviour
     {
         bufferedIntent = null;
     }
-
-
 
     public void RegisterDodge()
     {

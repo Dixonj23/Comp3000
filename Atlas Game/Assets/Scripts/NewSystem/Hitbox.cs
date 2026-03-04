@@ -41,12 +41,20 @@ public class Hitbox : MonoBehaviour
         if (execution == null)
             return;
 
+
         if (!other.TryGetComponent(out BodySectionTag section))
             return;
 
         BodyHealth body = other.GetComponentInParent<BodyHealth>();
         if (body == null)
             return;
+
+        InvulnerabilityController invuln = body.GetComponentInParent<InvulnerabilityController>();
+
+        if (invuln != null && invuln.IsInvulnerable)
+        {
+            return; // attack passes through
+        }
 
         DefensiveController defense = body.GetComponent<DefensiveController>();
         if (defense != null)

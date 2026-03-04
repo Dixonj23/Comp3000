@@ -81,7 +81,7 @@ public class InputManager : MonoBehaviour
         HandleMovementInput();
         HandleSprintingInput();
         HandleJumpInput();
-        
+
     }
 
     //movement
