@@ -91,7 +91,8 @@ public class DodgeController : MonoBehaviour
         if (isDodging)
             return;
 
-
+        if (!input)
+            return;
 
         if (input.dodge_Input)
         {
@@ -261,6 +262,14 @@ public class DodgeController : MonoBehaviour
         }
 
         animator.CrossFade(anim, 0.05f, dodgeLayer, 0f);
+    }
+
+    public void TriggerAIDodge()
+    {
+        if (!CanDodge())
+            return;
+
+        ExecuteDodge(Random.value > 0.5f ? DodgeType.Step : DodgeType.Roll);
     }
 
 }

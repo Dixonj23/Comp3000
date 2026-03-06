@@ -14,16 +14,17 @@ public struct CombatIntent
 }
 
 
-[RequireComponent(typeof(InputManager))]
 public class CombatIntentResolver : MonoBehaviour
 {
+    [SerializeField] bool usePlayerInput = true;
+
+
     InputManager input;
     PlayerMovement playerMovement;
-    //TargetingController targeting;
 
     CombatIntent? bufferedIntent;
     float bufferTime;
-    const float inputBufferDuration = 0.15f;
+    const float inputBufferDuration = 0.5f;
 
 
     // timing for dodge/sprint followups
@@ -34,12 +35,17 @@ public class CombatIntentResolver : MonoBehaviour
     {
         input = GetComponent<InputManager>();
         playerMovement = GetComponent<PlayerMovement>();
-        //targeting = GetComponent<TargetingController>();
     }
 
 
     public void Update()
     {
+        if (!usePlayerInput)
+            return;
+
+        if (input == null)
+            return;
+
         // Capture intent the moment the button is pressed
         if (bufferedIntent == null)
         {
@@ -63,17 +69,15 @@ public class CombatIntentResolver : MonoBehaviour
         CombatIntent intent = new CombatIntent();
         intent.attackType = type;
 
-        // CONTEXT — frozen at press time
-
         if (Time.time - lastDodgeTime <= dodgeFollowupWindow)
         {
             intent.context = AttackContext.Dodge;
         }
-        else if (playerMovement.isSprinting)
+        else if (playerMovement != null && playerMovement.isSprinting)
         {
             intent.context = AttackContext.Sprint;
         }
-        else if (input.moveAmount > 0.1f)
+        else if (input != null && input.moveAmount > 0.1f)
         {
             intent.context = AttackContext.Moving;
         }
@@ -82,11 +86,13 @@ public class CombatIntentResolver : MonoBehaviour
             intent.context = AttackContext.Idle;
         }
 
-        // DIRECTION — frozen at press time
-        intent.direction = ResolveDirection(input.movementInput);
+        intent.direction = input != null
+            ? ResolveDirection(input.movementInput)
+            : AttackDirection.Forward;
 
-        // LIMB BIAS — frozen at press time
-        intent.limbBias = ResolveLimbBias();
+        intent.limbBias = input != null
+            ? ResolveLimbBias()
+            : LimbBias.Any;
 
         return intent;
     }
@@ -131,8 +137,7 @@ public class CombatIntentResolver : MonoBehaviour
 
     LimbBias ResolveLimbBias()
     {
-       // if (targeting == null || !targeting.IsTargeting)
-       //   return LimbBias.Any;
+        //Basic for now, link to specific attacks later
 
         Vector2 mouse = input.mouseDelta;
 
@@ -144,6 +149,14 @@ public class CombatIntentResolver : MonoBehaviour
             return LimbBias.Arms;
 
         return LimbBias.Upper;
+    }
+
+    public void InjectIntent(CombatIntent intent)
+    {
+        bufferedIntent = intent;
+        bufferTime = Time.time;
+
+        //Debug.Log($"{name} injected intent");
     }
 }
 

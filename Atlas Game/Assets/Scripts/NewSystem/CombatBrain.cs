@@ -38,10 +38,12 @@ public class CombatBrain : MonoBehaviour
         if (isAttacking)
             return;
 
-
         if (intentResolver != null &&
         intentResolver.HasBufferedIntent(out CombatIntent intent))
         {
+
+            //Debug.Log($"{name} consumed intent");
+
             AttackData attack = attackDatabase.ResolveAttack(intent);
             if (attack != null)
             {
@@ -60,7 +62,7 @@ public class CombatBrain : MonoBehaviour
 
     }
 
-    void PerformAttack(AttackData attack)
+    public void PerformAttack(AttackData attack)
     {
         isAttacking = true;
         attackTimer = 0f;

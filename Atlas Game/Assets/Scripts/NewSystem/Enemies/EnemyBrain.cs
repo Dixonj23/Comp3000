@@ -23,6 +23,13 @@ public class EnemyBrain : MonoBehaviour
 
     float nextDecisionTime;
 
+    [Header("Spacing")]
+    public float approachStartRange = 2.8f;
+    public float approachStopRange = 2.0f;
+
+    float lastSeenTime;
+    public float loseSightDelay = 1.2f;
+
     void Awake()
     {
         perception = GetComponent<EnemyPerception>();
@@ -39,26 +46,39 @@ public class EnemyBrain : MonoBehaviour
 
     void EvaluateState()
     {
-        if (!perception.PlayerVisible)
+        if (perception.PlayerVisible)
+        {
+            lastSeenTime = Time.time;
+        }
+        else if (Time.time - lastSeenTime > loseSightDelay)
         {
             SetState(EnemyState.Idle);
+           // Debug.Log("Lost Player");
             return;
         }
 
-        if (!perception.PlayerInAttackRange)
+        float dist = perception.DistanceToPlayer;
+
+        // Hysteresis spacing logic
+        if (CurrentState == EnemyState.Approach)
+        {
+            if (dist <= approachStopRange)
+                SetState(EnemyState.Idle);
+
+            return;
+        }
+
+        if (dist >= approachStartRange)
         {
             SetState(EnemyState.Approach);
             return;
         }
 
-        if (perception.PlayerTooClose)
-        {
-            SetState(EnemyState.Retreat);
-            return;
-        }
-
         ChooseCombatAction();
+
+       // Debug.Log($"Dist: {dist} State: {CurrentState}");
     }
+
 
     void ChooseCombatAction()
     {
@@ -70,7 +90,7 @@ public class EnemyBrain : MonoBehaviour
         }
         else if (roll < 0.75f)
         {
-            SetState(EnemyState.Circle);
+           // SetState(EnemyState.Circle);
         }
         else if (roll < 0.9f)
         {
