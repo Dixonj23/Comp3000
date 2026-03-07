@@ -3,28 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\combatbrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\defence\\dodgecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\defence\\dodgecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\enemies\\enemycombatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\enemies\\enemycombatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\enemies\\enemybrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\enemies\\enemybrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\enemies\\enemylocomotion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\enemies\\enemylocomotion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\scripts\\newsystem\\combatbrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\combatbrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\combatintentresolver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\combatintentresolver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\scripts\\newsystem\\enemies\\enemybrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\enemies\\enemybrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\atlas game\\assets\\scripts\\newsystem\\enemies\\enemycombatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\enemies\\enemycombatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\defence\\dodgecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\defence\\dodgecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\enemies\\enemylocomotion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\newsystem\\enemies\\enemylocomotion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3ABE2110-8322-569A-891F-87A7133077AD}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Atlas Game\\assets\\scripts\\newsystem\\dummy\\dummyattacker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -74,17 +74,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "EnemyCombatController.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\Enemies\\EnemyCombatController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\Enemies\\EnemyCombatController.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\Enemies\\EnemyCombatController.cs",
               "RelativeToolTip": "Assets\\Scripts\\NewSystem\\Enemies\\EnemyCombatController.cs",
-              "ViewState": "AgIAADQAAAAAAAAAAAAiwD0AAAATAAAAAAAAAA==",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAcwH8AAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-06T18:29:22.597Z",
               "EditorCaption": ""
@@ -97,20 +97,20 @@
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\Enemies\\EnemyBrain.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\Enemies\\EnemyBrain.cs",
               "RelativeToolTip": "Assets\\Scripts\\NewSystem\\Enemies\\EnemyBrain.cs",
-              "ViewState": "AgIAAEwAAAAAAAAAAAAcwFoAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAGoAAAAAAAAAAAAuwGoAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-06T18:13:08.655Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 3,
               "Title": "EnemyLocomotion.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\Enemies\\EnemyLocomotion.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\Enemies\\EnemyLocomotion.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\Enemies\\EnemyLocomotion.cs",
               "RelativeToolTip": "Assets\\Scripts\\NewSystem\\Enemies\\EnemyLocomotion.cs",
-              "ViewState": "AgIAAHsAAAAAAAAAAAAQwIYAAAA8AAAAAAAAAA==",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAgwI8AAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-06T17:53:07.327Z",
               "EditorCaption": ""
@@ -129,20 +129,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "DodgeController.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\Defence\\DodgeController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\Defence\\DodgeController.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\Defence\\DodgeController.cs",
               "RelativeToolTip": "Assets\\Scripts\\NewSystem\\Defence\\DodgeController.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAmwFoAAAAWAAAAAAAAAA==",
+              "ViewState": "AgIAACIBAAAAAAAAAAArwDEBAABJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-04T12:28:22.771Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "CombatBrain.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\CombatBrain.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\CombatBrain.cs",
@@ -187,8 +187,7 @@
               "RelativeToolTip": "Assets\\Scripts\\NewSystem\\Dummy\\DummyAttacker.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-06T15:03:16.884Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-06T15:03:16.884Z"
             },
             {
               "$type": "Document",
@@ -240,7 +239,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "CombatIntentResolver.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Atlas Game\\Assets\\Scripts\\NewSystem\\CombatIntentResolver.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NewSystem\\CombatIntentResolver.cs",
@@ -248,8 +247,7 @@
               "RelativeToolTip": "Assets\\Scripts\\NewSystem\\CombatIntentResolver.cs",
               "ViewState": "AgIAAIwAAAAAAAAAAAAUwJkAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-04T15:08:04.52Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-04T15:08:04.52Z"
             },
             {
               "$type": "Document",

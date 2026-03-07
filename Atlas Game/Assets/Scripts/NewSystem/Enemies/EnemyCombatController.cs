@@ -62,6 +62,14 @@ public class EnemyCombatController : MonoBehaviour
             return;
 
         CombatIntent intent = BuildEnemyIntent();
+        AttackData attack = GetComponent<AttackDatabase>().ResolveAttack(intent);
+
+        if (attack == null)
+        {
+            intent.context = AttackContext.Idle;
+            intent.direction = AttackDirection.Neutral;
+        }
+
         intentResolver.InjectIntent(intent);
 
         nextActionTime = Time.time + actionCooldown;
@@ -71,9 +79,26 @@ public class EnemyCombatController : MonoBehaviour
     {
         CombatIntent intent = new CombatIntent();
 
+        // Attack type
         intent.attackType = Random.value > 0.5f ? AttackType.Light : AttackType.Heavy;
-        intent.context = AttackContext.Idle;
-        intent.direction = AttackDirection.Neutral;
+
+        // Context based on movement state
+        if (brain.CurrentState == EnemyState.Approach || brain.CurrentState == EnemyState.Circle)
+            intent.context = AttackContext.Moving;
+        else
+            intent.context = AttackContext.Idle;
+
+        // Direction based on positioning
+        float sideDot = Vector3.Dot(
+            transform.right,
+            perception.DirectionToPlayer()
+        );
+
+        if (Mathf.Abs(sideDot) < 0.3f)
+            intent.direction = AttackDirection.Forward;
+        else
+            intent.direction = sideDot > 0 ? AttackDirection.Right : AttackDirection.Left;
+
         intent.limbBias = LimbBias.Any;
 
         return intent;
@@ -99,6 +124,16 @@ public class EnemyCombatController : MonoBehaviour
     {
         if (dodgeController == null)
             return;
+
+        if (combatBrain.isAttacking)
+            return;
+
+        //stop blocking before dodge
+        if (defensiveController != null &&
+            defensiveController.CurrentState == DefenseState.Blocking)
+        {
+            defensiveController.EndBlock();
+        }
 
         dodgeController.TriggerAIDodge();
 

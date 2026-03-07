@@ -27,6 +27,8 @@ public class EnemyBrain : MonoBehaviour
     public float approachStartRange = 2.8f;
     public float approachStopRange = 2.0f;
 
+    public int circleDirection = 1;
+
     float lastSeenTime;
     public float loseSightDelay = 1.2f;
 
@@ -90,7 +92,7 @@ public class EnemyBrain : MonoBehaviour
         }
         else if (roll < 0.75f)
         {
-           // SetState(EnemyState.Circle);
+            SetState(EnemyState.Circle);
         }
         else if (roll < 0.9f)
         {
@@ -106,6 +108,11 @@ public class EnemyBrain : MonoBehaviour
     {
         if (CurrentState == newState)
             return;
+
+        if (newState == EnemyState.Circle)
+        {
+            circleDirection = Random.value > 0.5f ? 1 : -1;
+        }
 
         CurrentState = newState;
     }

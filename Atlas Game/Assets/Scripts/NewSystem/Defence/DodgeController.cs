@@ -8,6 +8,8 @@ public enum DodgeType
 }
 public class DodgeController : MonoBehaviour
 {
+    [SerializeField] bool isPlayerControlled = true;
+
     public float doubleTapWindow = 0.25f;
 
     public float stepDistance = 1f;
@@ -61,27 +63,37 @@ public class DodgeController : MonoBehaviour
     bool CanDodge()
     {
         if (isDodging)
+        {
+            Debug.Log("Fail: already dodging");
             return false;
+        }
 
-        if (playerMovement == null)
+        if (playerMovement != null && !playerMovement.isGrounded)
+        {
+            Debug.Log("Fail: not grounded");
             return false;
+        }
 
-        // Disallow while airborne
-        if (!playerMovement.isGrounded)
+        if (playerMovement != null && playerMovement.isJumping)
+        {
+            Debug.Log("Fail: jumping");
             return false;
+        }
 
-        // Disallow while jumping
-        if (playerMovement.isJumping)
-            return false;
-
-        // Disallow during attacks
         if (combatBrain != null && combatBrain.isAttacking)
+        {
+            Debug.Log("Fail: attacking");
             return false;
+        }
 
-        // Disallow while blocking
         if (defensiveController != null &&
             defensiveController.CurrentState == DefenseState.Blocking)
+        {
+            Debug.Log("Fail: blocking");
             return false;
+        }
+
+        //Debug.Log("Can dodge = TRUE");
 
         return true;
     }
@@ -129,12 +141,26 @@ public class DodgeController : MonoBehaviour
 
     Vector3 GetDodgeDirection()
     {
+        // AI path
+        if (!isPlayerControlled)
+        {
+            if (TryGetComponent<EnemyPerception>(out var perception))
+            {
+                Vector3 dir = -perception.DirectionToPlayer(); // dodge away
+                dir.y = 0f;
+                return dir.normalized;
+            }
+
+            return -transform.forward; // fallback
+        }
+
+        // PLAYER PATH (unchanged)
         Vector3 move =
             orientation.forward * input.verticalInput +
             orientation.right * input.horizontalInput;
 
         if (move.sqrMagnitude < 0.1f)
-            move = -orientation.forward; // default backstep
+            move = -orientation.forward;
 
         move.y = 0f;
         return move.normalized;
@@ -264,12 +290,33 @@ public class DodgeController : MonoBehaviour
         animator.CrossFade(anim, 0.05f, dodgeLayer, 0f);
     }
 
+    DodgeType ChooseAIDodgeType()
+    {
+        float dist = 0f;
+
+        if (TryGetComponent<EnemyPerception>(out var perception))
+            dist = perception.DistanceToPlayer;
+
+        // VERY CLOSE ? mostly step
+        if (dist < 1.5f)
+            return Random.value < 0.8f ? DodgeType.Step : DodgeType.Roll;
+
+        // MID RANGE ? balanced
+        if (dist < 3f)
+            return Random.value < 0.5f ? DodgeType.Step : DodgeType.Roll;
+
+        // FAR ? mostly roll
+        return Random.value < 0.3f ? DodgeType.Step : DodgeType.Roll;
+    }
+
     public void TriggerAIDodge()
     {
+        Debug.Log($"Can dodge: {CanDodge()}");
+
         if (!CanDodge())
             return;
 
-        ExecuteDodge(Random.value > 0.5f ? DodgeType.Step : DodgeType.Roll);
+        ExecuteDodge(ChooseAIDodgeType());
     }
 
 }

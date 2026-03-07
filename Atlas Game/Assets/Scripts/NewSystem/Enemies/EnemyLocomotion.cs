@@ -139,7 +139,9 @@ public class EnemyLocomotion : MonoBehaviour
     {
         Vector3 dir = perception.DirectionToPlayer();
 
-        Vector3 strafe = Vector3.Cross(Vector3.up, dir).normalized * circleDirection;
+        Vector3 strafe =
+            Vector3.Cross(Vector3.up, dir).normalized *
+            brain.circleDirection;
 
         rb.MovePosition(rb.position + strafe * circleSpeed * Time.fixedDeltaTime);
     }
