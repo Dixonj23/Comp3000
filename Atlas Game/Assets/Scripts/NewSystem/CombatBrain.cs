@@ -19,6 +19,10 @@ public class CombatBrain : MonoBehaviour
 
     Hitbox[] hitboxes;
 
+    [SerializeField] float attackAdjustSpeed = 3.5f;
+    [SerializeField] float attackAdjustDurationMultiplier = 0.75f;
+    public bool usingAttackAdjustment;
+
     bool wasBlocking;
 
     [SerializeField] bool isPlayerControlled = false;
@@ -45,7 +49,7 @@ public class CombatBrain : MonoBehaviour
             //Debug.Log($"{name} consumed intent");
 
             AttackData attack = attackDatabase.ResolveAttack(intent);
-            if (attack != null)
+            if (attack != null && !defensiveController.isBlocking)
             {
                 intentResolver.ConsumeIntent();
                 currentIntent = intent;
@@ -88,6 +92,8 @@ public class CombatBrain : MonoBehaviour
         {
             attackTimer += Time.deltaTime;
 
+            HandleAttackAdjustment();
+
             if (!hitboxActive && attackTimer >= currentExecution.attack.hitStartTime)
             {
                 EnableHitboxes();
@@ -104,6 +110,75 @@ public class CombatBrain : MonoBehaviour
         EndAttack();
     }
 
+    void HandleAttackAdjustment()
+    {
+        // only enemies should adjust
+        if (isPlayerControlled)
+            return;
+
+        // only before hit connects
+        if (attackTimer > currentExecution.attack.hitStartTime * 0.6f)
+            return;
+
+        if (!TryGetComponent<Rigidbody>(out var rb))
+            return;
+
+        if (!TryGetComponent<EnemyPerception>(out var perception))
+            return;
+        
+        usingAttackAdjustment = true;
+
+        Vector3 move = GetAttackAdjustmentDirection(perception);
+
+        if (attackTimer > currentExecution.attack.hitStartTime * attackAdjustDurationMultiplier)
+            return;
+
+        float distFactor = Mathf.Clamp01(perception.DistanceToPlayer / perception.attackRange);
+        float forwardBias = Vector3.Dot(move, transform.forward) > 0 ? 0.7f : 1f;
+
+        rb.MovePosition(
+            rb.position +
+            move * attackAdjustSpeed * forwardBias * (0.6f + distFactor)  * Time.deltaTime
+        );
+
+        UpdateAdjustmentAnimator(move);
+    }
+
+    Vector3 GetAttackAdjustmentDirection(EnemyPerception perception)
+    {
+        Vector3 playerVel = Vector3.zero;
+
+        if (perception.player.TryGetComponent<Rigidbody>(out var prb))
+            playerVel = prb.linearVelocity;
+
+        playerVel.y = 0f;
+
+        // If player moving sideways, intercept
+        if (playerVel.magnitude > 0.2f)
+        {
+            float sideDot = Vector3.Dot(transform.right, playerVel.normalized);
+
+            if (Mathf.Abs(sideDot) > 0.25f)
+                return transform.right * Mathf.Sign(sideDot);
+        }
+
+        // otherwise, step forwards
+        return transform.forward;
+    }
+
+    void UpdateAdjustmentAnimator(Vector3 move)
+    {
+        if (animator == null)
+            return;
+
+        Vector3 local = transform.InverseTransformDirection(move);
+
+        float h = Mathf.Clamp(local.x, -1f, 1f);
+        float v = Mathf.Clamp(local.z, -1f, 1f);
+
+        GetComponent<AnimatorManager>()
+            ?.UpdateAnimatorValues(h, v, false);
+    }
 
     void EnableHitboxes()
     {
@@ -133,6 +208,7 @@ public class CombatBrain : MonoBehaviour
         DisableHitboxes();
         currentExecution = null;
         isAttacking = false;
+        usingAttackAdjustment = false;
     }
 
     public void ForceStagger()

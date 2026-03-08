@@ -6,8 +6,8 @@ public class EnemyPerception : MonoBehaviour
 
     [Header("Ranges")]
     public float detectionRange = 15f;
-    public float attackRange = 2.2f;
-    public float closeRange = 1.2f;
+    public float attackRange = 1.2f;
+    public float closeRange = 1.0f;
 
     [Header("Vision")]
     public float fieldOfView = 140f;

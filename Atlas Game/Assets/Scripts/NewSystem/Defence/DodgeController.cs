@@ -179,10 +179,20 @@ public class DodgeController : MonoBehaviour
 
     void ExecuteDodge(DodgeType type)
     {
-        Vector3 direction = GetDodgeDirection();
+        Vector3 direction;
+        if (!isPlayerControlled)
+        {
+            direction = GetAIDodgeDirection();
+        }
+        else
+        {
+            direction = GetDodgeDirection();
+        }
+            
         direction.y = 0f;
         direction.Normalize();
 
+        
         StartCoroutine(PerformDodge(type, direction));
     }
 
@@ -307,6 +317,30 @@ public class DodgeController : MonoBehaviour
 
         // FAR ? mostly roll
         return Random.value < 0.3f ? DodgeType.Step : DodgeType.Roll;
+    }
+
+    Vector3 GetAIDodgeDirection()
+    {
+        if (!TryGetComponent<EnemyPerception>(out var perception))
+            return -transform.forward;
+
+        Vector3 playerForward =
+            perception.player.forward;
+
+        float sideDot = Vector3.Dot(transform.right, playerForward);
+
+        // Heavy frontal pressure = side dodge
+        if (Mathf.Abs(sideDot) > 0.3f)
+            return sideDot > 0 ? -transform.right : transform.right;
+
+        // Otherwise mix it up
+        float r = Random.value;
+
+        if (r < 0.4f)
+            return -transform.forward; // back
+        if (r < 0.7f)
+            return transform.right; // right
+        return -transform.right; // left
     }
 
     public void TriggerAIDodge()

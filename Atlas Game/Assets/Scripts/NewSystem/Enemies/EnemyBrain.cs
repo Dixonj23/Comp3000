@@ -15,11 +15,12 @@ public enum EnemyState
 public class EnemyBrain : MonoBehaviour
 {
     EnemyPerception perception;
+    EnemyCombatAwareness awareness;
 
-    public EnemyState CurrentState { get; private set; }
+    public EnemyState CurrentState { get; set; }
 
     [Header("Decision Timing")]
-    public float decisionInterval = 0.25f;
+    public float decisionInterval = 0.45f;
 
     float nextDecisionTime;
 
@@ -34,6 +35,7 @@ public class EnemyBrain : MonoBehaviour
 
     void Awake()
     {
+        awareness = GetComponent<EnemyCombatAwareness>();
         perception = GetComponent<EnemyPerception>();
     }
 
@@ -61,7 +63,7 @@ public class EnemyBrain : MonoBehaviour
 
         float dist = perception.DistanceToPlayer;
 
-        // Hysteresis spacing logic
+        // spacing logic
         if (CurrentState == EnemyState.Approach)
         {
             if (dist <= approachStopRange)
@@ -84,24 +86,45 @@ public class EnemyBrain : MonoBehaviour
 
     void ChooseCombatAction()
     {
-        float roll = Random.value;
+        if (awareness == null)
+            return;
 
-        if (roll < 0.55f)
+        // player Attacking = defensive reaction
+        if (awareness.PlayerAttacking)
+        {
+            float roll = Random.value;
+
+            if (roll < 0.6f)
+                SetState(EnemyState.Dodge);
+            else
+                SetState(EnemyState.Block);
+
+            return;
+        }
+
+        // player Blocking = punish
+        if (awareness.PlayerBlocking)
         {
             SetState(EnemyState.Attack);
+            return;
         }
-        else if (roll < 0.75f)
+
+        // player Vulnerable = punish fast
+        if (awareness.PlayerVulnerable)
         {
+            SetState(EnemyState.Attack);
+            return;
+        }
+
+        // otherwise normal behavior
+        float r = Random.value;
+
+        if (r < 0.5f)
+            SetState(EnemyState.Attack);
+        else if (r < 0.75f)
             SetState(EnemyState.Circle);
-        }
-        else if (roll < 0.9f)
-        {
-            SetState(EnemyState.Block);
-        }
         else
-        {
-            SetState(EnemyState.Dodge);
-        }
+            SetState(EnemyState.Block);
     }
 
     void SetState(EnemyState newState)

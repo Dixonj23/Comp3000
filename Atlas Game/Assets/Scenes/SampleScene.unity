@@ -2612,7 +2612,7 @@ PrefabInstance:
     - target: {fileID: 415287891258781815, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+      objectReference: {fileID: 2100000, guid: a5a930d621f527348936566fcce57110, type: 2}
     - target: {fileID: 919132149155446097, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
       propertyPath: m_Name
       value: PlayerObject2
@@ -2712,7 +2712,7 @@ PrefabInstance:
     - target: {fileID: 3099756089343826349, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+      objectReference: {fileID: 2100000, guid: a5a930d621f527348936566fcce57110, type: 2}
     - target: {fileID: 3135921509060577837, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -3275,8 +3275,8 @@ MonoBehaviour:
   - {fileID: 223096841}
   - {fileID: 223096814}
   flashDuration: 0.4
-  flashRadius: 0.4
-  leftArmHit: {fileID: 144131974}
+  flashRadius: 0.35
+  leftArmHit: {fileID: 620579474}
   rightArmHit: {fileID: 2127091090}
   leftForearmHit: {fileID: 480342218}
   rightForearmHit: {fileID: 1608383268}
@@ -4064,6 +4064,7 @@ GameObject:
   - component: {fileID: 322292200}
   - component: {fileID: 322292201}
   - component: {fileID: 322292202}
+  - component: {fileID: 322292205}
   m_Layer: 9
   m_Name: EnemyAI
   m_TagString: Enemy
@@ -4151,6 +4152,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isAttacking: 0
+  attackAdjustSpeed: 3.5
+  attackAdjustDurationMultiplier: 0.75
+  usingAttackAdjustment: 0
   isPlayerControlled: 0
 --- !u!114 &322292194
 MonoBehaviour:
@@ -4300,7 +4304,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce4a661b479678649a3e70154bfddde6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  actionCooldown: 0.4
+  actionCooldownRange: {x: 0.7, y: 1.1}
+  reactionDelayRange: {x: 0.15, y: 0.35}
 --- !u!114 &322292203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4335,6 +4340,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5c120c19adf99fc46823da1eacb4b3a4, type: 2}
   - {fileID: 11400000, guid: 7d3976c90e12e09478e238dada89060c, type: 2}
   - {fileID: 11400000, guid: 4473ce4730703dd4d84026b80aaa67ff, type: 2}
+--- !u!114 &322292205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322292186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02241b6dc289df7449c0de379f126ad9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  punishWindow: 0.6
 --- !u!1 &326665599
 GameObject:
   m_ObjectHideFlags: 0
@@ -5106,6 +5124,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isAttacking: 0
+  attackAdjustSpeed: 3.5
+  attackAdjustDurationMultiplier: 0.75
+  usingAttackAdjustment: 0
   isPlayerControlled: 1
 --- !u!114 &376619106
 MonoBehaviour:
@@ -7168,11 +7189,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4070920458726974039, guid: 81bb9eea30387e442899949a80011e55, type: 3}
   m_PrefabInstance: {fileID: 1246992669}
   m_PrefabAsset: {fileID: 0}
---- !u!137 &607523212 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -7252228434403314338, guid: 81bb9eea30387e442899949a80011e55, type: 3}
-  m_PrefabInstance: {fileID: 1246992669}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &607523213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7185,27 +7201,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 814499e6132520b4ca564cbe523e45e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 93999741}
-  renderers:
-  - {fileID: 1568797852}
-  - {fileID: 607523212}
+  health: {fileID: 0}
+  renderers: []
   flashDuration: 0.4
-  flashRadius: 0.4
-  leftArmHit: {fileID: 685069673}
-  rightArmHit: {fileID: 557017976}
-  leftForearmHit: {fileID: 399157025}
-  rightForearmHit: {fileID: 1546130471}
-  leftHandHit: {fileID: 1418666492}
-  rightHandHit: {fileID: 1674840641}
-  leftThighHit: {fileID: 1564293024}
-  rightThighHit: {fileID: 1924198190}
-  leftShinHit: {fileID: 1170605679}
-  rightShinHit: {fileID: 1494167422}
-  leftFootHit: {fileID: 1792460064}
-  rightFootHit: {fileID: 523222997}
-  headHit: {fileID: 302509015}
-  torsoHit: {fileID: 1068138645}
-  hipHit: {fileID: 372261409}
+  flashRadius: 0.35
+  leftArmHit: {fileID: 0}
+  rightArmHit: {fileID: 0}
+  leftForearmHit: {fileID: 0}
+  rightForearmHit: {fileID: 0}
+  leftHandHit: {fileID: 0}
+  rightHandHit: {fileID: 0}
+  leftThighHit: {fileID: 0}
+  rightThighHit: {fileID: 0}
+  leftShinHit: {fileID: 0}
+  rightShinHit: {fileID: 0}
+  leftFootHit: {fileID: 0}
+  rightFootHit: {fileID: 0}
+  headHit: {fileID: 0}
+  torsoHit: {fileID: 0}
+  hipHit: {fileID: 0}
 --- !u!1 &610280744
 GameObject:
   m_ObjectHideFlags: 0
@@ -9374,6 +9388,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isAttacking: 0
+  attackAdjustSpeed: 3.5
+  attackAdjustDurationMultiplier: 0.75
+  usingAttackAdjustment: 0
   isPlayerControlled: 0
 --- !u!114 &821416418
 MonoBehaviour:
@@ -13927,11 +13944,6 @@ CapsuleCollider:
   m_Height: 0.2557431
   m_Direction: 1
   m_Center: {x: 0, y: 0.12787154, z: 0}
---- !u!137 &1401540793 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3099756089343826349, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
-  m_PrefabInstance: {fileID: 1243142551}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1402926050 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1051571768989249988, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
@@ -13959,8 +13971,8 @@ MonoBehaviour:
   - {fileID: 1402926052}
   - {fileID: 633229627}
   flashDuration: 0.4
-  flashRadius: 0.4
-  leftArmHit: {fileID: 144131974}
+  flashRadius: 0.35
+  leftArmHit: {fileID: 685069673}
   rightArmHit: {fileID: 557017976}
   leftForearmHit: {fileID: 399157025}
   rightForearmHit: {fileID: 1546130471}
@@ -15305,11 +15317,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sectionId: LeftLegUpper
---- !u!137 &1568797852 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 1630794972795428178, guid: 81bb9eea30387e442899949a80011e55, type: 3}
-  m_PrefabInstance: {fileID: 1246992669}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1608383267
 GameObject:
   m_ObjectHideFlags: 0
@@ -15975,7 +15982,7 @@ PrefabInstance:
     - target: {fileID: 415287891258781815, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+      objectReference: {fileID: 2100000, guid: a5a930d621f527348936566fcce57110, type: 2}
     - target: {fileID: 919132149155446097, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
       propertyPath: m_Name
       value: EnemyObject
@@ -16075,7 +16082,7 @@ PrefabInstance:
     - target: {fileID: 3099756089343826349, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+      objectReference: {fileID: 2100000, guid: a5a930d621f527348936566fcce57110, type: 2}
     - target: {fileID: 3135921509060577837, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -16677,8 +16684,8 @@ MonoBehaviour:
   - {fileID: 1625210331}
   - {fileID: 1625210304}
   flashDuration: 0.4
-  flashRadius: 0.4
-  leftArmHit: {fileID: 144131974}
+  flashRadius: 0.35
+  leftArmHit: {fileID: 1188400802}
   rightArmHit: {fileID: 527138270}
   leftForearmHit: {fileID: 43294396}
   rightForearmHit: {fileID: 794872950}
@@ -17830,11 +17837,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -7764487651825262745, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
   m_PrefabInstance: {fileID: 1243142551}
   m_PrefabAsset: {fileID: 0}
---- !u!137 &1748531491 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 415287891258781815, guid: 5c3878a3aae64914d9abc52b0c728d3c, type: 3}
-  m_PrefabInstance: {fileID: 1243142551}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1748531492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17847,27 +17849,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 814499e6132520b4ca564cbe523e45e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: {fileID: 2035543552}
-  renderers:
-  - {fileID: 1748531491}
-  - {fileID: 1401540793}
+  health: {fileID: 0}
+  renderers: []
   flashDuration: 0.4
-  flashRadius: 0.4
-  leftArmHit: {fileID: 144131974}
-  rightArmHit: {fileID: 697332892}
-  leftForearmHit: {fileID: 1630530883}
-  rightForearmHit: {fileID: 1990652528}
-  leftHandHit: {fileID: 286511546}
-  rightHandHit: {fileID: 1962622601}
-  leftThighHit: {fileID: 1195584768}
-  rightThighHit: {fileID: 695534976}
-  leftShinHit: {fileID: 76993716}
-  rightShinHit: {fileID: 1956618485}
-  leftFootHit: {fileID: 1687507604}
-  rightFootHit: {fileID: 2132212962}
-  headHit: {fileID: 1801406891}
-  torsoHit: {fileID: 1111529865}
-  hipHit: {fileID: 818153562}
+  flashRadius: 0.35
+  leftArmHit: {fileID: 0}
+  rightArmHit: {fileID: 0}
+  leftForearmHit: {fileID: 0}
+  rightForearmHit: {fileID: 0}
+  leftHandHit: {fileID: 0}
+  rightHandHit: {fileID: 0}
+  leftThighHit: {fileID: 0}
+  rightThighHit: {fileID: 0}
+  leftShinHit: {fileID: 0}
+  rightShinHit: {fileID: 0}
+  leftFootHit: {fileID: 0}
+  rightFootHit: {fileID: 0}
+  headHit: {fileID: 0}
+  torsoHit: {fileID: 0}
+  hipHit: {fileID: 0}
 --- !u!1 &1754842279
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,7 +10,13 @@ public class InjuryEffects : MonoBehaviour
     BodyHealth health;
     PlayerMovement movement;
     Animator anim;
+    EnemyBrain ai;
+    EnemyLocomotion aiMove;
     public Rigidbody rb;
+
+    public bool legsDestroyed;
+    public bool leftArmDestroyed;
+    public bool rightArmDestroyed;
 
     private void Start()
     {
@@ -22,6 +28,8 @@ public class InjuryEffects : MonoBehaviour
         health = GetComponent<BodyHealth>();
         movement = GetComponent<PlayerMovement>();
         anim = GetComponentInChildren<Animator>();
+        ai = GetComponent<EnemyBrain>();
+        aiMove = GetComponent<EnemyLocomotion>();
     }
 
     void HandleStage(string id, DamageStage stage)
@@ -44,20 +52,88 @@ public class InjuryEffects : MonoBehaviour
 
         switch (id)
         {
-            //example effects, currently dont do anything
+            case "LeftLegUpper":
+                if (stage == DamageStage.Destroyed)
+                {
+                    legsDestroyed = true;
+                }
+                break;
+            case "LeftLegLower":
+                if (stage == DamageStage.Destroyed)
+                {
+                    legsDestroyed = true;
+                }
+                break;
+            case "LeftFoot":
+                if (stage == DamageStage.Destroyed)
+                {
+                    legsDestroyed = true;
+                }
+                break;
+
+            case "RightLegUpper":
+                if (stage == DamageStage.Destroyed)
+                {
+                    legsDestroyed = true;
+                }
+                break;
+            case "RightLegLower":
+                if (stage == DamageStage.Destroyed)
+                {
+                    legsDestroyed = true;
+                }
+                break;
+            case "RightFoot":
+                if (stage == DamageStage.Destroyed)
+                {
+                    legsDestroyed = true;
+                }
+                break;
+
+
             case "LeftArm":
                 if (stage == DamageStage.Destroyed)
                 {
+                    leftArmDestroyed = true;
                 }
                 break;
-            case "Head":
-                if (stage == DamageStage.Crippled)
-                    anim.SetTrigger("Stunned");
+            case "LeftForeArm":
+                if (stage == DamageStage.Destroyed)
+                {
+                    leftArmDestroyed = true;
+                }
+                break;
+            case "LeftHand":
+                if (stage == DamageStage.Destroyed)
+                {
+                    leftArmDestroyed = true;
+                }
                 break;
 
+
+            case "RightArm":
+                if (stage == DamageStage.Destroyed)
+                {
+                    rightArmDestroyed = true;
+                }
+                break;
+            case "RightForeArm":
+                if (stage == DamageStage.Destroyed)
+                {
+                    rightArmDestroyed = true;
+                }
+                break;
+            case "RightHand":
+                if (stage == DamageStage.Destroyed)
+                {
+                    rightArmDestroyed = true;
+                }
+                break;
+
+
+            case "Head":
+
             case "Torso":
-                if (stage == DamageStage.Wounded)
-                    anim.SetBool("BreathingHard", true);
                 if (stage == DamageStage.Destroyed)
                 {
                     if (!IsDead)
@@ -90,9 +166,21 @@ public class InjuryEffects : MonoBehaviour
         if (anim)
             anim.enabled = false;
 
+        //Disable ai
+        if (ai)
+        {
+            ai.CurrentState = EnemyState.Idle;
+            ai.enabled = false;
+        }
+            
+
+        if (aiMove)
+            aiMove.enabled = false;
+
+
         //Disable Input
 
-        
+
     }
 }
 

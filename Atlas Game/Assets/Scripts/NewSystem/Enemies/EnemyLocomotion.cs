@@ -18,7 +18,7 @@ public class EnemyLocomotion : MonoBehaviour
     int circleDirection = 1;
 
     public float moveSpeed = 3f;
-    public float rotationSpeed = 10f;
+    public float rotationSpeed = 4f;
     public float circleSpeed = 2f;
 
     Transform player;
@@ -96,15 +96,17 @@ public class EnemyLocomotion : MonoBehaviour
         if (animatorManager != null)
             StartCoroutine(EnterCombatDelay());
     }
-    
+
     IEnumerator EnterCombatDelay()
     {
+        StopMovement();
         yield return new WaitForSeconds(0.2f);
         animatorManager.animator.SetBool("isInCombat", true);
     }
 
     void FacePlayer()
     {
+
         Vector3 direction = player.position - transform.position;
         direction.y = 0;
 

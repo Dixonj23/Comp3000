@@ -10,6 +10,8 @@ public class InjuryXRayFlash : MonoBehaviour
     public float flashDuration = 0.25f;
     public float flashRadius = 0.35f;
 
+    Dictionary<string, Transform> damagedLimbs = new();
+    Dictionary<string, Color> limbColors = new();
 
     public Transform leftArmHit;
     public Transform rightArmHit;
@@ -65,6 +67,8 @@ public class InjuryXRayFlash : MonoBehaviour
     {
         mpb = new MaterialPropertyBlock();
         health.OnSectionStageChanged += FlashLimb;
+
+
     }
 
     void FlashLimb(string sectionId, DamageStage stage)
@@ -99,8 +103,14 @@ public class InjuryXRayFlash : MonoBehaviour
         float radius = limbRadius.TryGetValue(sectionId, out float r) ? r : 0.3f;
         Color color = stageColors.TryGetValue(stage, out Color c) ? c : Color.white;
 
+
+        damagedLimbs[sectionId] = hitPos;
+        limbColors[sectionId] = color;
+
         StartCoroutine(DoFlash(hitPos, radius, color));
     }
+
+   
 
     IEnumerator DoFlash(Transform hitPos, float radius, Color color)
     {
@@ -140,6 +150,40 @@ public class InjuryXRayFlash : MonoBehaviour
             r.GetPropertyBlock(mpb);
             mpb.SetFloat("_FlashStrength", 0);
             r.SetPropertyBlock(mpb);
+        }
+    }
+
+    void Update()
+    {
+        foreach (var re in renderers)
+        {
+            re.GetPropertyBlock(mpb);
+
+            // Reset glow first
+            mpb.SetFloat("_FlashStrength", 0f);
+
+            foreach (var pair in damagedLimbs)
+            {
+                var sectionId = pair.Key;
+                var hitPos = pair.Value;
+                var color = limbColors[sectionId];
+
+                float radius = limbRadius.TryGetValue(sectionId, out float r) ? r : 0.3f;
+
+                float scale = Mathf.Max(
+                    hitPos.lossyScale.x,
+                    hitPos.lossyScale.y,
+                    hitPos.lossyScale.z
+                );
+
+                // IMPORTANT: accumulate instead of overwrite
+                mpb.SetVector("_FlashOrigin", hitPos.position);
+                mpb.SetFloat("_FlashStrength", 0.35f);
+                mpb.SetFloat("_FlashRadius", radius * scale);
+                mpb.SetColor("_FlashColor", color);
+            }
+
+            re.SetPropertyBlock(mpb);
         }
     }
 }

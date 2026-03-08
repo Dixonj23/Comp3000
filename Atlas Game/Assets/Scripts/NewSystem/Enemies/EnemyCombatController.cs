@@ -11,14 +11,18 @@ public class EnemyCombatController : MonoBehaviour
     CombatIntentResolver intentResolver;
     DefensiveController defensiveController;
     DodgeController dodgeController;
+    InjuryEffects injury;
 
-    public float actionCooldown = 0.4f;
+    [Header("Action Timing")]
+    public Vector2 actionCooldownRange = new Vector2(0.7f, 1.1f);
     float nextActionTime;
+    public Vector2 reactionDelayRange = new Vector2(0.15f, 0.35f);
 
     void Awake()
     {
         brain = GetComponent<EnemyBrain>();
         perception = GetComponent<EnemyPerception>();
+        injury = GetComponent<InjuryEffects>();
 
         combatBrain = GetComponent<CombatBrain>();
         intentResolver = GetComponent<CombatIntentResolver>();
@@ -32,6 +36,28 @@ public class EnemyCombatController : MonoBehaviour
             return;
 
         if (combatBrain.isAttacking)
+            return;
+
+        if (!pendingReaction)
+        {
+            pendingReaction = true;
+            StartCoroutine(DelayedAction());
+        }
+    }
+
+    bool pendingReaction;
+
+    IEnumerator DelayedAction()
+    {
+        yield return new WaitForSeconds(Random.Range(reactionDelayRange.x, reactionDelayRange.y));
+
+        ExecuteStateAction();
+        pendingReaction = false;
+    }
+
+    void ExecuteStateAction()
+    {
+        if (Random.value < 0.15f)
             return;
 
         switch (brain.CurrentState)
@@ -61,7 +87,12 @@ public class EnemyCombatController : MonoBehaviour
         if (intentResolver == null)
             return;
 
-        CombatIntent intent = BuildEnemyIntent();
+        bool willAdjust = ShouldAdjustForAttack();
+
+        CombatIntent intent = BuildEnemyIntent(willAdjust);
+
+        Debug.Log($"Context: {intent.context}");
+        Debug.Log($"Direction: {intent.direction}");
         AttackData attack = GetComponent<AttackDatabase>().ResolveAttack(intent);
 
         if (attack == null)
@@ -72,10 +103,25 @@ public class EnemyCombatController : MonoBehaviour
 
         intentResolver.InjectIntent(intent);
 
-        nextActionTime = Time.time + actionCooldown;
+        nextActionTime = Time.time + Random.Range(actionCooldownRange.x, actionCooldownRange.y);
     }
 
-    CombatIntent BuildEnemyIntent()
+    bool ShouldAdjustForAttack()
+    {
+        if (!TryGetComponent<EnemyPerception>(out var perception))
+            return false;
+
+        Vector3 playerVel = Vector3.zero;
+
+        if (perception.player.TryGetComponent<Rigidbody>(out var prb))
+            playerVel = prb.linearVelocity;
+
+        playerVel.y = 0f;
+
+        return playerVel.magnitude > 0.2f;
+    }
+
+    CombatIntent BuildEnemyIntent(bool willAdjust)
     {
         CombatIntent intent = new CombatIntent();
 
@@ -83,21 +129,64 @@ public class EnemyCombatController : MonoBehaviour
         intent.attackType = Random.value > 0.5f ? AttackType.Light : AttackType.Heavy;
 
         // Context based on movement state
-        if (brain.CurrentState == EnemyState.Approach || brain.CurrentState == EnemyState.Circle)
+        if (willAdjust)
+        {
             intent.context = AttackContext.Moving;
+        }
         else
+        {
             intent.context = AttackContext.Idle;
+        }
 
         // Direction based on positioning
-        float sideDot = Vector3.Dot(
-            transform.right,
-            perception.DirectionToPlayer()
-        );
+        Vector3 playerVel = Vector3.zero;
 
-        if (Mathf.Abs(sideDot) < 0.3f)
-            intent.direction = AttackDirection.Forward;
+        if (perception.player.TryGetComponent<Rigidbody>(out var prb))
+            playerVel = prb.linearVelocity;
+
+        playerVel.y = 0f;
+
+        AttackDirection dir;
+
+        // If player moving, attack into movement
+        if (playerVel.magnitude > 0.2f)
+        {
+            float sideDot = Vector3.Dot(transform.right, playerVel.normalized);
+            float forwardDot = Vector3.Dot(transform.forward, playerVel.normalized);
+
+            if (Mathf.Abs(forwardDot) > Mathf.Abs(sideDot))
+                dir = forwardDot > 0 ? AttackDirection.Forward : AttackDirection.Back;
+            else
+                dir = sideDot > 0 ? AttackDirection.Right : AttackDirection.Left;
+        }
         else
-            intent.direction = sideDot > 0 ? AttackDirection.Right : AttackDirection.Left;
+        {
+            // fallback to positional direction
+            Vector3 toPlayer = perception.DirectionToPlayer();
+
+            float sideDot = Vector3.Dot(transform.right, toPlayer);
+            float forwardDot = Vector3.Dot(transform.forward, toPlayer);
+
+            if (Mathf.Abs(forwardDot) > Mathf.Abs(sideDot))
+                dir = forwardDot > 0 ? AttackDirection.Forward : AttackDirection.Back;
+            else
+                dir = sideDot > 0 ? AttackDirection.Right : AttackDirection.Left;
+        }
+
+        //restrict attack direction when injured
+        if (injury != null)
+        {
+            if (intent.direction == AttackDirection.Left && injury.leftArmDestroyed)
+                intent.direction = AttackDirection.Right;
+
+            if (intent.direction == AttackDirection.Right && injury.rightArmDestroyed)
+                intent.direction = AttackDirection.Left;
+        }
+        else
+        {
+            intent.direction = dir;
+        }
+            
 
         intent.limbBias = LimbBias.Any;
 
@@ -107,6 +196,9 @@ public class EnemyCombatController : MonoBehaviour
     void TryBlock()
     {
         if (defensiveController == null)
+            return;
+
+        if (injury != null && (injury.leftArmDestroyed || injury.rightArmDestroyed))
             return;
 
         defensiveController.StartBlock();
@@ -126,6 +218,9 @@ public class EnemyCombatController : MonoBehaviour
             return;
 
         if (combatBrain.isAttacking)
+            return;
+
+        if (injury != null && injury.legsDestroyed)
             return;
 
         //stop blocking before dodge
