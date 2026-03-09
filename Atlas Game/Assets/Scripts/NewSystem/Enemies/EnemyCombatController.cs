@@ -91,8 +91,8 @@ public class EnemyCombatController : MonoBehaviour
 
         CombatIntent intent = BuildEnemyIntent(willAdjust);
 
-        Debug.Log($"Context: {intent.context}");
-        Debug.Log($"Direction: {intent.direction}");
+        //Debug.Log($"Context: {intent.context}");
+        //Debug.Log($"Direction: {intent.direction}");
         AttackData attack = GetComponent<AttackDatabase>().ResolveAttack(intent);
 
         if (attack == null)

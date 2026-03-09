@@ -345,7 +345,7 @@ public class DodgeController : MonoBehaviour
 
     public void TriggerAIDodge()
     {
-        Debug.Log($"Can dodge: {CanDodge()}");
+        //Debug.Log($"Can dodge: {CanDodge()}");
 
         if (!CanDodge())
             return;

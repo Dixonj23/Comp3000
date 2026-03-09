@@ -63,7 +63,7 @@ public class HitReactionController : MonoBehaviour
 
     void PlayDirectionalReaction(HitDirection dir)
     {
-        Debug.Log(dir);
+        //Debug.Log(dir);
         switch (dir)
         {
             case HitDirection.Front:
