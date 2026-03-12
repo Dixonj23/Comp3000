@@ -35,24 +35,39 @@ public class Hitbox : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    void OnTriggerStay(Collider other)
+    {
+        Debug.Log("Stay with: " + other.name);
+    }
+
     void OnTriggerEnter(Collider other)
     {
 
         if (execution == null)
+        {
+            Debug.Log("execution null");
             return;
+        }
 
 
         if (!other.TryGetComponent(out BodySectionTag section))
+        {
+            Debug.Log("No BodySectionTag on: " + other.name);
             return;
+        }
 
         BodyHealth body = other.GetComponentInParent<BodyHealth>();
         if (body == null)
+        {
+            Debug.Log("body null");
             return;
+        }
 
         InvulnerabilityController invuln = body.GetComponentInParent<InvulnerabilityController>();
 
         if (invuln != null && invuln.IsInvulnerable)
         {
+            Debug.Log("invuln");
             return; // attack passes through
         }
 
@@ -65,6 +80,7 @@ public class Hitbox : MonoBehaviour
                 //Parry
                 if (defense.CurrentState == DefenseState.ParryWindow)
                 {
+                    Debug.Log("parried");
                     HandleParry(body);
                     return;
                 }
@@ -75,6 +91,7 @@ public class Hitbox : MonoBehaviour
                     if (execution.hitTargets.Contains(body))
                         return;
 
+                    Debug.Log("blocked");
                     execution.hitTargets.Add(body);
                     HandleBlock(body);
                     return;
@@ -89,11 +106,17 @@ public class Hitbox : MonoBehaviour
                 //prevent self hit
                 if (body.gameObject == execution.attacker ||
                 body.transform.IsChildOf(execution.attacker.transform))
+                {
+                    //Debug.Log("self hit");
                     return;
+                }
 
                 // Prevent multi-hit
                 if (execution.hitTargets.Contains(body))
+                {
+                    //Debug.Log("multi hit");
                     return;
+                }
 
                 execution.hitTargets.Add(body);
 
@@ -132,7 +155,7 @@ public class Hitbox : MonoBehaviour
                 if (defenderStop != null)
                     defenderStop.ApplyHitstop(stopDuration);
 
-
+                print(section.sectionId + " damaged for " + execution.attack.damage);
             }
         }
     }
