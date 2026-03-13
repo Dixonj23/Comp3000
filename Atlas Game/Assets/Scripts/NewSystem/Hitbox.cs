@@ -35,13 +35,9 @@ public class Hitbox : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    void OnTriggerStay(Collider other)
-    {
-        Debug.Log("Stay with: " + other.name);
-    }
-
     void OnTriggerEnter(Collider other)
     {
+        
 
         if (execution == null)
         {
@@ -52,7 +48,7 @@ public class Hitbox : MonoBehaviour
 
         if (!other.TryGetComponent(out BodySectionTag section))
         {
-            Debug.Log("No BodySectionTag on: " + other.name);
+            //Debug.Log("No BodySectionTag on: " + other.name);
             return;
         }
 
@@ -71,7 +67,7 @@ public class Hitbox : MonoBehaviour
             return; // attack passes through
         }
 
-        DefensiveController defense = body.GetComponent<DefensiveController>();
+        DefensiveController defense = body.GetComponentInParent<DefensiveController>();
         if (defense != null)
         {
             // If blocking input and is blocking from front
@@ -96,7 +92,10 @@ public class Hitbox : MonoBehaviour
                     HandleBlock(body);
                     return;
                 }
-                
+
+                //Fallthrough
+                Debug.Log("not blocked, outside angle");
+
             }
             //not blocking properly
             else
@@ -127,7 +126,7 @@ public class Hitbox : MonoBehaviour
                 );
 
                 //Hit reactions
-                HitReactionController reaction = body.GetComponent<HitReactionController>();
+                HitReactionController reaction = body.GetComponentInParent<HitReactionController>();
 
                 if (reaction != null && reaction.orientationTransform != null)
                 {
@@ -142,7 +141,7 @@ public class Hitbox : MonoBehaviour
                 //hitstop
                 HitstopController attackerStop = execution.attacker.GetComponent<HitstopController>();
 
-                HitstopController defenderStop = body.GetComponent<HitstopController>();
+                HitstopController defenderStop = body.GetComponentInParent<HitstopController>();
 
                 float stopDuration = execution.attack.hitstopDuration;
 
@@ -158,6 +157,9 @@ public class Hitbox : MonoBehaviour
                 print(section.sectionId + " damaged for " + execution.attack.damage);
             }
         }
+
+        //defence null
+        //Debug.Log("null defence");
     }
 
 

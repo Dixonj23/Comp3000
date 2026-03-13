@@ -67,11 +67,13 @@ public class EnemyCombatController : MonoBehaviour
                 break;
 
             case EnemyState.Block:
-                TryBlock();
+                if (brain.behavior.canBlock)
+                    TryBlock();
                 break;
 
             case EnemyState.Dodge:
-                TryDodge();
+                if (brain.behavior.canDodge)
+                    TryDodge();
                 break;
         }
     }

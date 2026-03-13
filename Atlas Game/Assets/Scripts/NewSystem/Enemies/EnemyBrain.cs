@@ -17,6 +17,7 @@ public class EnemyBrain : MonoBehaviour
     EnemyPerception perception;
     EnemyCombatAwareness awareness;
 
+    public EnemyBehaviorProfile behavior;
     public EnemyState CurrentState { get; set; }
 
     [Header("Decision Timing")]
@@ -62,6 +63,17 @@ public class EnemyBrain : MonoBehaviour
         }
 
         float dist = perception.DistanceToPlayer;
+
+        //rushdown logic
+        if (behavior != null && behavior.alwaysApproach)
+        {
+            if (dist <= perception.attackRange)
+                SetState(EnemyState.Attack);
+            else
+                SetState(EnemyState.Approach);
+
+            return;
+        }
 
         // spacing logic
         if (CurrentState == EnemyState.Approach)
@@ -122,7 +134,10 @@ public class EnemyBrain : MonoBehaviour
         if (r < 0.5f)
             SetState(EnemyState.Attack);
         else if (r < 0.75f)
-            SetState(EnemyState.Circle);
+            if (behavior.canStrafe)
+                SetState(EnemyState.Circle);
+            else
+                SetState(EnemyState.Approach);
         else
             SetState(EnemyState.Block);
     }
