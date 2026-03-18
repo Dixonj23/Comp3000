@@ -21,7 +21,12 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // Do damage here
+        IDamageable dmg = collision.GetComponent<IDamageable>();
+
+        if (dmg != null)
+        {
+            dmg.TakeDamage(damage);
+        }
 
         Destroy(gameObject);
     }
