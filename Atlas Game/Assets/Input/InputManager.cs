@@ -6,7 +6,7 @@ public class InputManager : MonoBehaviour
     PlayerControls playerControls;
     public ThirdPersonCam thirdPersonCam;
 
-    PlayerMovement playerMovement;
+    public PlayerMovement playerMovement;
     AnimatorManager animatorManager;
 
 
@@ -35,6 +35,7 @@ public class InputManager : MonoBehaviour
     {
         if (playerControls == null)
         {
+
             playerControls = new PlayerControls();
 
             // Movement
@@ -78,6 +79,11 @@ public class InputManager : MonoBehaviour
 
     public void HandleAllInputs()
     {
+        if (animatorManager.animator.GetBool("moveLock"))
+        {
+            return;
+        }
+
         HandleMovementInput();
         HandleSprintingInput();
         HandleJumpInput();

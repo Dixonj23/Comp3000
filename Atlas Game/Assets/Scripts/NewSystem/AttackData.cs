@@ -51,4 +51,9 @@ public class AttackData : ScriptableObject
 
     [Header("Combo")]
     public List<AttackData> comboNext;
+
+    [Header("Movement")]
+    public float forwardMovement;
+    public float lateralMovement;
+    
 }

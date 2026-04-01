@@ -26,6 +26,7 @@ public class CombatBrain : MonoBehaviour
     bool wasBlocking;
 
     [SerializeField] bool isPlayerControlled = false;
+    [SerializeField] Transform orientation;
 
     void Awake()
     {
@@ -39,8 +40,14 @@ public class CombatBrain : MonoBehaviour
 
     void Update()
     {
+
         if (isAttacking)
             return;
+
+        if (animator.GetBool("moveLock"))
+        {
+            return;
+        }
 
         if (intentResolver != null &&
         intentResolver.HasBufferedIntent(out CombatIntent intent))
@@ -94,6 +101,8 @@ public class CombatBrain : MonoBehaviour
 
             HandleAttackAdjustment();
 
+            ApplyAttackMovement();
+
             if (!hitboxActive && attackTimer >= currentExecution.attack.hitStartTime)
             {
                 EnableHitboxes();
@@ -108,6 +117,27 @@ public class CombatBrain : MonoBehaviour
         }
 
         EndAttack();
+    }
+
+    void ApplyAttackMovement()
+    {
+
+
+        if (currentExecution == null) return;
+
+        var attack = currentExecution.attack;
+
+        float t = attackTimer / attack.attackDuration;
+
+        if (attackTimer > attack.attackDuration * 0.4f)
+            return;
+
+        Vector3 move =
+            orientation.forward * attack.forwardMovement +
+            orientation.right * attack.lateralMovement;
+
+        // Apply movement
+        transform.position += move * 4 * Time.deltaTime;
     }
 
     void HandleAttackAdjustment()

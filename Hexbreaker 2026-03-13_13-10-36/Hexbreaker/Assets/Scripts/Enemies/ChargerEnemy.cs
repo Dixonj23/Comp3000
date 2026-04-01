@@ -1,143 +1,145 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
-public class ChargerEnemy : MonoBehaviour
+public class ChargerEnemy : EnemyBase
 {
-    private bool interrupted;
-    private bool isCharging;
+    private enum ChargerState
+    {
+        Idle,
+        Windup,
+        Charging,
+        Recover
+    }
+
+    [Header("Charge Settings")]
+    [SerializeField] private float chargeDistance = 6f;
+    [SerializeField] private float chargeSpeed = 12f;
+    [SerializeField] private float windupTime = 1.0f;
+    [SerializeField] private float recoveryTime = 1.0f;
+
+    [Header("Warning Line")]
+    [SerializeField] private LineRenderer warningLine;
+    [SerializeField] private Color normalColor = Color.yellow;
+    [SerializeField] private Color dangerColor = Color.red;
+
+    private ChargerState currentState = ChargerState.Idle;
 
     private Vector2 chargeDirection;
-    private Vector2 chargeTargetPosition;
+    private Vector2 chargeTarget;
 
-    public float chargeSpeed = 10f;
-    public float chargeDistance = 8f;
-    public float windupTime = 1f;
-    public float cooldown = 2f;
-
-    [Header("Warning Visual")]
-    public Color normalColor = Color.yellow;
-    public Color warningColor = Color.red;
-
-    [Range(0f, 1f)]
-    public float dangerThreshold = 0.7f;
-    public LineRenderer warningLine;
-
-    [Header("Damage")]
-    public float contactDamage = 10f;
-
-    private Transform player;
-    private Rigidbody2D rb;
-
-    void Start()
+    protected override void Update()
     {
-        player = GameObject.FindGameObjectWithTag("Player").transform;
-        rb = GetComponent<Rigidbody2D>();
+        base.Update();
 
-        StartCoroutine(BehaviourLoop());
-    }
-
-    IEnumerator BehaviourLoop()
-    {
-        while (true)
+        switch (currentState)
         {
-            yield return StartCoroutine(Windup());
-            yield return StartCoroutine(Charge());
+            case ChargerState.Idle:
 
-            yield return new WaitForSeconds(0.5f); // recovery pause
-            yield return new WaitForSeconds(cooldown);
+                if (CanSeePlayer())
+                {
+                    StartCoroutine(Windup());
+                }
+
+                break;
+
+            case ChargerState.Windup:
+
+                if (CanSeePlayer())
+                {
+                    RotateTowards(DirectionToPlayer());
+                }
+
+                break;
         }
-    }
-
-    void Update()
-    {
-        if (!isCharging)
-            RotateTowardsPlayer();
     }
 
     IEnumerator Windup()
     {
+        currentState = ChargerState.Windup;
+
         float timer = 0f;
 
         warningLine.enabled = true;
 
         while (timer < windupTime)
         {
-            chargeDirection = (player.position - transform.position).normalized;
-            chargeTargetPosition = (Vector2)transform.position + chargeDirection * chargeDistance;
+            if (!CanSeePlayer())
+            {
+                warningLine.enabled = false;
+                currentState = ChargerState.Idle;
+                yield break;
+            }
 
-            warningLine.SetPosition(0, rb.position);
-            warningLine.SetPosition(1, chargeTargetPosition);
+            chargeDirection = DirectionToPlayer();
+            chargeTarget = (Vector2)transform.position + chargeDirection * chargeDistance;
 
-            //switch based on time
+            warningLine.SetPosition(0, transform.position);
+            warningLine.SetPosition(1, chargeTarget);
+
             float progress = timer / windupTime;
 
-            if (progress >= dangerThreshold)
-            {
-                warningLine.startColor = warningColor;
-                warningLine.endColor = warningColor;
-            }
+            if (progress > 0.7f)
+                SetLineColor(dangerColor);
             else
-            {
-                warningLine.startColor = normalColor;
-                warningLine.endColor = normalColor;
-            }
+                SetLineColor(normalColor);
 
             timer += Time.deltaTime;
             yield return null;
         }
 
         warningLine.enabled = false;
-    }
 
-    void RotateTowards(Vector2 direction)
-    {
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        rb.MoveRotation(angle);
-    }
-
-    void RotateTowardsPlayer()
-    {
-        Vector2 direction = (player.position - transform.position).normalized;
-
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-
-        rb.MoveRotation(angle);
+        StartCoroutine(Charge());
     }
 
     IEnumerator Charge()
     {
-        isCharging = true;
-        interrupted = false;
+        currentState = ChargerState.Charging;
 
-        while (!interrupted &&
-               Vector2.Distance(rb.position, chargeTargetPosition) > 0.05f)
+        float angle = Mathf.Atan2(chargeDirection.y, chargeDirection.x) * Mathf.Rad2Deg;
+        rb.MoveRotation(angle);
+
+        while (Vector2.Distance(rb.position, chargeTarget) > 0.1f)
         {
             Vector2 newPos = Vector2.MoveTowards(
                 rb.position,
-                chargeTargetPosition,
+                chargeTarget,
                 chargeSpeed * Time.deltaTime
             );
 
             rb.MovePosition(newPos);
-            RotateTowards(chargeDirection);
 
             yield return null;
         }
 
-        isCharging = false;
+        StartCoroutine(Recover());
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    IEnumerator Recover()
     {
-        if (!isCharging) return;
+        currentState = ChargerState.Recover;
 
-        IDamageable dmg = collision.collider.GetComponent<IDamageable>();
+        rb.linearVelocity = Vector2.zero;
 
-        if (dmg != null)
+        yield return new WaitForSeconds(recoveryTime);
+
+        currentState = ChargerState.Idle;
+    }
+
+    private void SetLineColor(Color color)
+    {
+        warningLine.startColor = color;
+        warningLine.endColor = color;
+    }
+
+    protected override void OnCollisionEnter2D(Collision2D collision)
+    {
+        base.OnCollisionEnter2D(collision);
+
+        if (currentState == ChargerState.Charging)
         {
-            dmg.TakeDamage(contactDamage);
+            StopAllCoroutines();
+            StartCoroutine(Recover());
         }
-
-        interrupted = true; //stop charge
     }
 }

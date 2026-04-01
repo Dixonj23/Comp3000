@@ -12,6 +12,7 @@ public class InjuryEffects : MonoBehaviour
     Animator anim;
     EnemyBrain ai;
     EnemyLocomotion aiMove;
+    InputManager input;
     public Rigidbody rb;
 
     public bool legsDestroyed;
@@ -30,6 +31,7 @@ public class InjuryEffects : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
         ai = GetComponent<EnemyBrain>();
         aiMove = GetComponent<EnemyLocomotion>();
+        input = GetComponentInChildren<InputManager>();
     }
 
     void HandleStage(string id, DamageStage stage)
@@ -179,7 +181,8 @@ public class InjuryEffects : MonoBehaviour
 
 
         //Disable Input
-
+        if (input)
+            input.enabled = false;
 
     }
 }

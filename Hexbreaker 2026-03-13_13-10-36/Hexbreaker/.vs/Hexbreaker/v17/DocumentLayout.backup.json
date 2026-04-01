@@ -3,28 +3,56 @@
   "WorkspaceRootPath": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\hexbreaker 2026-03-13_13-10-36\\hexbreaker\\assets\\scripts\\spellsystem\\bounceprojectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spellsystem\\bounceprojectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\hexbreaker 2026-03-13_13-10-36\\hexbreaker\\assets\\scripts\\spellsystem\\explosiveprojectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spellsystem\\explosiveprojectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\spellsystem\\spellcaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spellsystem\\spellcaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\spellsystem\\projectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spellsystem\\projectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\hexbreaker 2026-03-13_13-10-36\\hexbreaker\\assets\\scripts\\base\\health.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\base\\health.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\spellsystem\\spellpickup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spellsystem\\spellpickup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\spellsystem\\spelldata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spellsystem\\spelldata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\enemies\\enemybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemies\\enemybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\map\\wallgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\map\\wallgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\map\\proceduralgenerationalgorithms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\map\\proceduralgenerationalgorithms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\map\\simplerandomwalkdungeongenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\map\\simplerandomwalkdungeongenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\spellsystem\\projectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spellsystem\\projectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\map\\data\\simplerandomwalkdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\map\\data\\simplerandomwalkdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C58D825-3095-D7B4-5DC7-4C7747219DAE}|Assembly-CSharp-Editor.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\editor\\randomdungeongeneratoreditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5C58D825-3095-D7B4-5DC7-4C7747219DAE}|Assembly-CSharp-Editor.csproj|solutionrelative:assets\\editor\\randomdungeongeneratoreditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\player\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\spellsystem\\spellpickup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spellsystem\\spellpickup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,24 +62,145 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Health.cs",
-              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Base\\Health.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\Base\\Health.cs",
-              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Base\\Health.cs",
-              "RelativeToolTip": "Assets\\Scripts\\Base\\Health.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "BounceProjectile.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\BounceProjectile.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\BounceProjectile.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\BounceProjectile.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\BounceProjectile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-18T15:47:24.943Z",
+              "WhenOpened": "2026-03-30T13:09:55.214Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ExplosiveProjectile.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\ExplosiveProjectile.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\ExplosiveProjectile.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\ExplosiveProjectile.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\ExplosiveProjectile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T13:09:00.869Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EnemyBase.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Enemies\\EnemyBase.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Enemies\\EnemyBase.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Enemies\\EnemyBase.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Enemies\\EnemyBase.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwDAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T12:31:39.102Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "SpellData.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\SpellData.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\SpellData.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\SpellData.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\SpellData.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwAYAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T13:47:19.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ProceduralGenerationAlgorithms.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\ProceduralGenerationAlgorithms.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Map\\ProceduralGenerationAlgorithms.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\ProceduralGenerationAlgorithms.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Map\\ProceduralGenerationAlgorithms.cs",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAewIAAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T17:55:48.72Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "WallGenerator.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\WallGenerator.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Map\\WallGenerator.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\WallGenerator.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Map\\WallGenerator.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAACEAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T19:35:03.318Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SimpleRandomWalkDungeonGenerator.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\SimpleRandomWalkDungeonGenerator.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Map\\SimpleRandomWalkDungeonGenerator.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\SimpleRandomWalkDungeonGenerator.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Map\\SimpleRandomWalkDungeonGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T18:07:25.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Projectile.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\Projectile.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\Projectile.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\Projectile.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\Projectile.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAgwB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T13:48:17.91Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RandomDungeonGeneratorEditor.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Editor\\RandomDungeonGeneratorEditor.cs",
+              "RelativeDocumentMoniker": "Assets\\Editor\\RandomDungeonGeneratorEditor.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Editor\\RandomDungeonGeneratorEditor.cs",
+              "RelativeToolTip": "Assets\\Editor\\RandomDungeonGeneratorEditor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T18:55:28.387Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SpellCaster.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\SpellCaster.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\SpellCaster.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\SpellCaster.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\SpellCaster.cs",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAwwMIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T13:49:38.402Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "SimpleRandomWalkData.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\Data\\SimpleRandomWalkData.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Map\\Data\\SimpleRandomWalkData.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\Data\\SimpleRandomWalkData.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Map\\Data\\SimpleRandomWalkData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T19:04:27.91Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "SpellPickup.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\SpellPickup.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\SpellPickup.cs",
@@ -63,51 +212,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "SpellCaster.cs",
-              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\SpellCaster.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\SpellCaster.cs",
-              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\SpellCaster.cs",
-              "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\SpellCaster.cs",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAwwGoAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-18T13:49:38.402Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Projectile.cs",
-              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\Projectile.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\Projectile.cs",
-              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\Projectile.cs",
-              "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\Projectile.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-18T13:48:17.91Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "SpellData.cs",
-              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\SpellData.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\SpellData.cs",
-              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\SpellData.cs",
-              "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\SpellData.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-18T13:47:19.698Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 11,
               "Title": "PlayerController.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Player\\PlayerController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\PlayerController.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Player\\PlayerController.cs",
               "RelativeToolTip": "Assets\\Scripts\\Player\\PlayerController.cs",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAwwCoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAB0AAAAAAAAAAAA9wCoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-18T13:10:05.869Z"
             }

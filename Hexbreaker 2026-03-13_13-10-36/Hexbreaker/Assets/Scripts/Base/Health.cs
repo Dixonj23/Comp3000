@@ -10,6 +10,7 @@ public class Health : MonoBehaviour, IDamageable
     public float maxHealth = 10f;
     private float currentHealth;
 
+
     void Awake()
     {
         currentHealth = maxHealth;
@@ -26,6 +27,7 @@ public class Health : MonoBehaviour, IDamageable
             Die();
         }
     }
+
 
     void Die()
     {
