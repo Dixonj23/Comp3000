@@ -282,7 +282,6 @@ GameObject:
   - component: {fileID: 6639545561236119149}
   - component: {fileID: 8116451225312955439}
   - component: {fileID: 502007219635841325}
-  - component: {fileID: 2634668026616914451}
   - component: {fileID: 8935340819150143456}
   m_Layer: 9
   m_Name: Zombie
@@ -572,41 +571,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   actionCooldownRange: {x: 0.7, y: 1.1}
   reactionDelayRange: {x: 0.15, y: 0.35}
---- !u!114 &2634668026616914451
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 721382455973349419}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a428f1b1927858f42a81b58d9946e83c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  health: {fileID: 3996387858076315518}
-  limbDrops:
-  - sectionId: LeftArm
-    attachedMesh: {fileID: 1101000519639155593}
-    dropPrefab: {fileID: 347679692640032314, guid: e212df4a4f211eb459c217ecb2dec965, type: 3}
-  - sectionId: LeftForeArm
-    attachedMesh: {fileID: 6006220116895123988}
-    dropPrefab: {fileID: 3221849460674895309, guid: 29630e5b3fb0b9a429f600763a901397, type: 3}
-  - sectionId: LeftHand
-    attachedMesh: {fileID: 5163692657070302921}
-    dropPrefab: {fileID: 3993411776671116749, guid: 03d56192769cc9a4aaf88bea4a1bb4d6, type: 3}
-  - sectionId: RightArm
-    attachedMesh: {fileID: 863821755293854099}
-    dropPrefab: {fileID: 558063801085988299, guid: 125d114849a6ddd4899d89233fbe8472, type: 3}
-  - sectionId: RightForeArm
-    attachedMesh: {fileID: 2438354322539880306}
-    dropPrefab: {fileID: 6507223083911413582, guid: 6a5f2ae0eeec15b48a99190985a73bdd, type: 3}
-  - sectionId: RightHand
-    attachedMesh: {fileID: 2473066111515409648}
-    dropPrefab: {fileID: 7679803131075020477, guid: de9439518f26e984e87523baf91f27a4, type: 3}
-  - sectionId: LeftLegUpper
-    attachedMesh: {fileID: 7953611087052689493}
-    dropPrefab: {fileID: 8404489687926448182, guid: 83e42a1e8de20584897ea308350668b6, type: 3}
 --- !u!114 &8935340819150143456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -622,40 +586,46 @@ MonoBehaviour:
   bodyHealth: {fileID: 3996387858076315518}
   entries:
   - sectionId: LeftArm
-    attachedMesh: {fileID: 1101000519639155593}
+    attachedMeshes: []
     dropPrefab: {fileID: 347679692640032314, guid: e212df4a4f211eb459c217ecb2dec965, type: 3}
     spawnPoint: {fileID: 1778979308779809044}
+    sectionObject: {fileID: 0}
     childSections:
     - LeftForeArm
     - LeftHand
   - sectionId: LeftForeArm
-    attachedMesh: {fileID: 6006220116895123988}
+    attachedMeshes: []
     dropPrefab: {fileID: 3221849460674895309, guid: 29630e5b3fb0b9a429f600763a901397, type: 3}
     spawnPoint: {fileID: 7964089516152014749}
+    sectionObject: {fileID: 0}
     childSections:
     - LeftHand
   - sectionId: LeftHand
-    attachedMesh: {fileID: 5163692657070302921}
+    attachedMeshes: []
     dropPrefab: {fileID: 3993411776671116749, guid: 03d56192769cc9a4aaf88bea4a1bb4d6, type: 3}
     spawnPoint: {fileID: 7715054187985726340}
+    sectionObject: {fileID: 0}
     childSections: []
   - sectionId: RightArm
-    attachedMesh: {fileID: 863821755293854099}
+    attachedMeshes: []
     dropPrefab: {fileID: 558063801085988299, guid: 125d114849a6ddd4899d89233fbe8472, type: 3}
     spawnPoint: {fileID: 5166008905744828466}
+    sectionObject: {fileID: 0}
     childSections:
     - RightForeArm
     - RightHand
   - sectionId: RightForeArm
-    attachedMesh: {fileID: 2438354322539880306}
+    attachedMeshes: []
     dropPrefab: {fileID: 6507223083911413582, guid: 6a5f2ae0eeec15b48a99190985a73bdd, type: 3}
     spawnPoint: {fileID: 5731751007202398089}
+    sectionObject: {fileID: 0}
     childSections:
     - RightHand
   - sectionId: RightHand
-    attachedMesh: {fileID: 2473066111515409648}
+    attachedMeshes: []
     dropPrefab: {fileID: 7679803131075020477, guid: de9439518f26e984e87523baf91f27a4, type: 3}
     spawnPoint: {fileID: 3831416358439646364}
+    sectionObject: {fileID: 0}
     childSections: []
 --- !u!1 &786572888963903798
 GameObject:

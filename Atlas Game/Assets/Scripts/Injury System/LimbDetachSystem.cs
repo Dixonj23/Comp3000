@@ -1,41 +1,54 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LimbDetachSystem : MonoBehaviour
+public class LimbDropSystem : MonoBehaviour
 {
     [System.Serializable]
     public class LimbDropEntry
     {
+        [Header("Section")]
         public string sectionId;
-        public SkinnedMeshRenderer attachedMesh;
-        public GameObject dropPrefab;
-        public Transform spawnPoint;
-        public List<string> childSections = new();
+
+        [Header("Attached Character Pieces")]
+        public SkinnedMeshRenderer[] attachedMeshes;   // all live meshes for this section
+        public GameObject sectionObject;               // collider/tag object to disable
+
+        [Header("Dropped Pieces")]
+        public GameObject[] dropPrefabs;               //multiple prefabs per section
+        public Transform spawnPoint;                   
+
+        [Header("Hierarchy")]
+        public List<string> childSections = new();     // remove these too if this section is removed
     }
 
+    [Header("References")]
     [SerializeField] BodyHealth bodyHealth;
     [SerializeField] List<LimbDropEntry> entries = new();
 
+    [Header("Drop Physics")]
+    [SerializeField] float forwardImpulse = 1.5f;
+    [SerializeField] float upwardImpulse = 1.25f;
+    [SerializeField] float torqueImpulse = 2f;
+
     readonly Dictionary<string, LimbDropEntry> lookup = new();
     readonly HashSet<string> removedSections = new();
-
-    readonly Dictionary<string, BodySectionTag> sectionTags = new();
 
     void Awake()
     {
         if (bodyHealth == null)
             bodyHealth = GetComponent<BodyHealth>();
 
+        lookup.Clear();
+
         foreach (var entry in entries)
         {
-            if (!string.IsNullOrWhiteSpace(entry.sectionId))
-                lookup[entry.sectionId] = entry;
-        }
+            if (entry == null || string.IsNullOrWhiteSpace(entry.sectionId))
+                continue;
 
-        foreach (var tag in GetComponentsInChildren<BodySectionTag>(true))
-        {
-            if (!sectionTags.ContainsKey(tag.sectionId))
-                sectionTags.Add(tag.sectionId, tag);
+            if (!lookup.ContainsKey(entry.sectionId))
+                lookup.Add(entry.sectionId, entry);
+            else
+                Debug.LogWarning($"LimbDropSystem: Duplicate section id '{entry.sectionId}' on {name}");
         }
     }
 
@@ -65,46 +78,79 @@ public class LimbDetachSystem : MonoBehaviour
             return;
 
         if (!lookup.TryGetValue(sectionId, out var entry))
+        {
+            Debug.LogWarning($"LimbDropSystem: No entry found for section '{sectionId}' on {name}");
             return;
+        }
 
         removedSections.Add(sectionId);
 
         DropEntry(entry);
 
-        foreach (string child in entry.childSections)
+        foreach (string childSection in entry.childSections)
         {
-            RemoveSectionRecursive(child);
+            RemoveSectionRecursive(childSection);
         }
     }
 
     void DropEntry(LimbDropEntry entry)
     {
-        if (entry.attachedMesh != null)
+        Vector3 spawnPos = transform.position;
+        Quaternion spawnRot = transform.rotation;
+
+        if (entry.spawnPoint != null)
         {
-            GameObject limbObject = entry.attachedMesh.gameObject;
+            spawnPos = entry.spawnPoint.position;
+            spawnRot = entry.spawnPoint.rotation;
+        }
+        else if (entry.attachedMeshes != null && entry.attachedMeshes.Length > 0 && entry.attachedMeshes[0] != null)
+        {
+            spawnPos = entry.attachedMeshes[0].transform.position;
+            spawnRot = entry.attachedMeshes[0].transform.rotation;
+        }
 
-            Vector3 spawnPos = entry.spawnPoint != null
-                ? entry.spawnPoint.position
-                : limbObject.transform.position;
-
-            Quaternion spawnRot = entry.spawnPoint != null
-                ? entry.spawnPoint.rotation
-                : limbObject.transform.rotation;
-
-            // disable the limb on the character
-            limbObject.SetActive(false);
-
-            //find and disable limb on the skeleton
-            if (sectionTags.TryGetValue(entry.sectionId, out var tag))
+        // Disable all live meshes for this section
+        if (entry.attachedMeshes != null)
+        {
+            foreach (var mesh in entry.attachedMeshes)
             {
-                tag.gameObject.SetActive(false);
+                if (mesh != null)
+                    mesh.gameObject.SetActive(false);
+            }
+        }
+
+        // Disable the collider/tag object for this section
+        if (entry.sectionObject != null)
+        {
+            foreach (var col in entry.sectionObject.GetComponentsInChildren<Collider>(true))
+            {
+                col.enabled = false;
             }
 
-            // spawn the dropped piece
-            if (entry.dropPrefab != null)
+            entry.sectionObject.SetActive(false);
+        }
+
+        // Spawn all dropped prefabs for this section
+        if (entry.dropPrefabs != null)
+        {
+            foreach (var prefab in entry.dropPrefabs)
             {
-                GameObject dropped = Instantiate(entry.dropPrefab, spawnPos, spawnRot);
+                if (prefab == null)
+                    continue;
+
+                GameObject dropped = Instantiate(prefab, spawnPos, spawnRot);
+
+                if (dropped.TryGetComponent<Rigidbody>(out var rb))
+                {
+                    Vector3 impulse =
+                        transform.forward * forwardImpulse +
+                        Vector3.up * upwardImpulse;
+
+                    rb.AddForce(impulse, ForceMode.Impulse);
+                    rb.AddTorque(Random.insideUnitSphere * torqueImpulse, ForceMode.Impulse);
+                }
             }
         }
     }
+
 }
