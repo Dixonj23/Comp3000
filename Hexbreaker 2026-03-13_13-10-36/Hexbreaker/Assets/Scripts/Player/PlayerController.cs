@@ -44,7 +44,7 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         HandleMovement();
-        HandleRotation();
+        //HandleRotation();
     }
 
     void HandleMovement()

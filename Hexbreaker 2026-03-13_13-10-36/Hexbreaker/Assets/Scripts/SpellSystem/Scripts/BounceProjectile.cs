@@ -2,19 +2,22 @@ using UnityEngine;
 
 public class BounceProjectile : MonoBehaviour
 {
-    Vector2 direction;
-    float speed;
-    float damage;
+    protected float speed;
+    protected float damage;
+    protected Vector2 direction;
+    protected bool canDamageCaster;
+    protected GameObject caster;
 
     int bounces = 3;
     bool damagePlayer;
 
-    public void Init(Vector2 dir, float spd, float dmg, bool canDamagePlayer)
+    public void Init(Vector2 dir, float spd, float dmg, bool canHitCaster, GameObject spellCaster)
     {
-        direction = dir;
+        direction = dir.normalized;
         speed = spd;
         damage = dmg;
-        damagePlayer = canDamagePlayer;
+        canDamageCaster = canHitCaster;
+        caster = spellCaster;
     }
 
     void Update()
@@ -24,14 +27,24 @@ public class BounceProjectile : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        IDamageable dmg = collision.collider.GetComponent<IDamageable>();
+        if (!canDamageCaster && caster != null)
+        {
+            if (collision.gameObject == caster || collision.transform.root.gameObject == caster.transform.root.gameObject)
+                return;
+        }
+
+        IDamageable dmg = collision.collider.GetComponentInParent<IDamageable>();
 
         if (dmg != null)
         {
-            if (!damagePlayer && collision.collider.CompareTag("Player"))
-                return;
-
-            dmg.TakeDamage(damage);
+            if (dmg is Health health)
+            {
+                health.TakeDamage(damage, direction);
+            }
+            else
+            {
+                dmg.TakeDamage(damage);
+            }
         }
 
         direction = Vector2.Reflect(direction, collision.contacts[0].normal);

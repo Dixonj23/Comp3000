@@ -163,10 +163,11 @@ public class InjuryEffects : MonoBehaviour
 
 
         // Disable animator control
-        if (rb)
-            rb.useGravity = false;
         if (anim)
             anim.enabled = false;
+
+        if (rb)
+            rb.AddForce( new Vector3(0,5,0), ForceMode.Impulse);
 
         //Disable ai
         if (ai)

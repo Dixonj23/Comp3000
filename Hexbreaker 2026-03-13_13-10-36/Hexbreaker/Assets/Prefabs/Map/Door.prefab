@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4150551635772709176}
   - component: {fileID: 7758245417754334705}
   - component: {fileID: 5270538125223631173}
-  - component: {fileID: 2635920248128045313}
+  - component: {fileID: -1631228567151546681}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -139,7 +139,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &2635920248128045313
+--- !u!114 &-1631228567151546681
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -148,6 +148,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 7839897751321641781}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65161eb6721f5264e97f482180870905, type: 3}
+  m_Script: {fileID: 11500000, guid: d19bc986c89e1a646b465b8f6417641a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door
+  m_EditorClassIdentifier: Assembly-CSharp::DoorController
+  doorCollider: {fileID: 5270538125223631173}
+  doorRenderer: {fileID: 7758245417754334705}

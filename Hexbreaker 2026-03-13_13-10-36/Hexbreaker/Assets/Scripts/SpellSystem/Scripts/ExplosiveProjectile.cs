@@ -2,20 +2,29 @@ using UnityEngine;
 
 public class ExplosiveProjectile : MonoBehaviour
 {
-    float speed;
-    float damage;
-    Vector2 direction;
+    protected float speed;
+    protected float damage;
+    protected Vector2 direction;
+    protected bool canDamageCaster;
+    protected GameObject caster;
 
-    public float explosionRadius = 2f;
-    [SerializeField] GameObject explosionEffect;
-    bool damagePlayer;
-    public void Init(Vector2 dir, float spd, float dmg, bool canDamagePlayer, GameObject explosion)
+    [SerializeField] private float explosionRadius = 2f;
+    [SerializeField] private GameObject explosionEffect;
+
+    public void Init(
+        Vector2 dir,
+        float spd,
+        float dmg,
+        bool canHitCaster,
+        GameObject spellCaster,
+        GameObject explosionPrefab)
     {
-        direction = dir;
+        direction = dir.normalized;
         speed = spd;
         damage = dmg;
-        damagePlayer = canDamagePlayer;
-        explosionEffect = explosion;
+        canDamageCaster = canHitCaster;
+        caster = spellCaster;
+        explosionEffect = explosionPrefab;
     }
 
     void Update()
@@ -23,7 +32,35 @@ public class ExplosiveProjectile : MonoBehaviour
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (!canDamageCaster)
+        {
+            if (collision.gameObject == caster ||
+                collision.transform.root.gameObject == caster.transform.root.gameObject)
+            {
+                return;
+            }
+        }
+
+        Explode();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!canDamageCaster)
+        {
+            if (other.gameObject == caster ||
+                other.transform.root.gameObject == caster.transform.root.gameObject)
+            {
+                return;
+            }
+        }
+
+        Explode();
+    }
+
+    private void Explode()
     {
         if (explosionEffect != null)
         {
@@ -43,13 +80,28 @@ public class ExplosiveProjectile : MonoBehaviour
 
         foreach (var hit in hits)
         {
-            IDamageable dmg = hit.GetComponent<IDamageable>();
+            if (!canDamageCaster)
+            {
+                if (hit.gameObject == caster ||
+                    hit.transform.root.gameObject == caster.transform.root.gameObject)
+                {
+                    continue;
+                }
+            }
+
+            IDamageable dmg = hit.GetComponentInParent<IDamageable>();
             if (dmg != null)
             {
-                if (!damagePlayer && collision.collider.CompareTag("Player"))
-                    return;
+                Vector2 knockbackDir = ((Vector2)hit.transform.position - (Vector2)transform.position).normalized;
 
-                dmg.TakeDamage(damage);
+                if (dmg is Health health)
+                {
+                    health.TakeDamage(damage, knockbackDir);
+                }
+                else
+                {
+                    dmg.TakeDamage(damage);
+                }
             }
         }
 

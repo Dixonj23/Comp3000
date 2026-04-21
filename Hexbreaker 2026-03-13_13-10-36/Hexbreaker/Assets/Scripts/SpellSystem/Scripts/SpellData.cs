@@ -9,6 +9,12 @@ public enum SpellType
     BounceProjectile
 }
 
+public enum SpellRangeType
+{
+    Melee,
+    Ranged
+}
+
 [CreateAssetMenu(menuName = "Spells/Spell")]
 public class SpellData : ScriptableObject
 {
@@ -17,21 +23,35 @@ public class SpellData : ScriptableObject
     [Header("Type")]
     public SpellType spellType;
 
+    [Header("Range")]
+    public SpellRangeType rangeType = SpellRangeType.Ranged;
+
     [Header("Stats")]
     public float damage = 1f;
     public float cooldown = 0.2f;
 
-    [Header("Visual Effects")]
-    public GameObject castEffect;
-
     [Header("Damage Rules")]
-    public bool damagePlayer = false;
+    public bool canDamageCaster = false;
 
     [Header("Projectile Settings")]
     public GameObject projectilePrefab;
     public float speed = 10f;
 
-    [Header("Laser Settings")]
+    [Header("Spawn Settings")]
+    public float spawnOffset = 0.6f;
+
+    [Header("Laser Telegraph")]
+    public bool telegraphLaser = true;
+    public float telegraphTime = 0.6f;
+    public float telegraphWidth = 0.05f;
+    public Color telegraphColor = Color.yellow;
+
+    [Header("Laser / Area Settings")]
     public float range = 10f;
+    public float laserWidth = 0.12f;
     public float laserDuration = 0.05f;
+    public Color laserColor = Color.red;
+
+    [Header("Visual Effects")]
+    public GameObject castEffect;
 }
