@@ -217,6 +217,24 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PickupSlot3"",
+                    ""type"": ""Button"",
+                    ""id"": ""f845f0f8-de9c-470a-b94c-349208f104ab"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""CastUltimate"",
+                    ""type"": ""Button"",
+                    ""id"": ""a238159f-94b0-47dd-a794-3cb075c7c079"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -668,6 +686,28 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""PickupSlot2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2094a361-5430-4082-a076-0d7a142647cb"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PickupSlot3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""425147ed-be3a-48a5-b0c9-2db4083356df"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CastUltimate"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1269,6 +1309,8 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Player_FireRight = m_Player.FindAction("FireRight", throwIfNotFound: true);
         m_Player_PickupSlot1 = m_Player.FindAction("PickupSlot1", throwIfNotFound: true);
         m_Player_PickupSlot2 = m_Player.FindAction("PickupSlot2", throwIfNotFound: true);
+        m_Player_PickupSlot3 = m_Player.FindAction("PickupSlot3", throwIfNotFound: true);
+        m_Player_CastUltimate = m_Player.FindAction("CastUltimate", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1376,6 +1418,8 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_FireRight;
     private readonly InputAction m_Player_PickupSlot1;
     private readonly InputAction m_Player_PickupSlot2;
+    private readonly InputAction m_Player_PickupSlot3;
+    private readonly InputAction m_Player_CastUltimate;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1444,6 +1488,14 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @PickupSlot2 => m_Wrapper.m_Player_PickupSlot2;
         /// <summary>
+        /// Provides access to the underlying input action "Player/PickupSlot3".
+        /// </summary>
+        public InputAction @PickupSlot3 => m_Wrapper.m_Player_PickupSlot3;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/CastUltimate".
+        /// </summary>
+        public InputAction @CastUltimate => m_Wrapper.m_Player_CastUltimate;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_Player; }
@@ -1511,6 +1563,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @PickupSlot2.started += instance.OnPickupSlot2;
             @PickupSlot2.performed += instance.OnPickupSlot2;
             @PickupSlot2.canceled += instance.OnPickupSlot2;
+            @PickupSlot3.started += instance.OnPickupSlot3;
+            @PickupSlot3.performed += instance.OnPickupSlot3;
+            @PickupSlot3.canceled += instance.OnPickupSlot3;
+            @CastUltimate.started += instance.OnCastUltimate;
+            @CastUltimate.performed += instance.OnCastUltimate;
+            @CastUltimate.canceled += instance.OnCastUltimate;
         }
 
         /// <summary>
@@ -1564,6 +1622,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @PickupSlot2.started -= instance.OnPickupSlot2;
             @PickupSlot2.performed -= instance.OnPickupSlot2;
             @PickupSlot2.canceled -= instance.OnPickupSlot2;
+            @PickupSlot3.started -= instance.OnPickupSlot3;
+            @PickupSlot3.performed -= instance.OnPickupSlot3;
+            @PickupSlot3.canceled -= instance.OnPickupSlot3;
+            @CastUltimate.started -= instance.OnCastUltimate;
+            @CastUltimate.performed -= instance.OnCastUltimate;
+            @CastUltimate.canceled -= instance.OnCastUltimate;
         }
 
         /// <summary>
@@ -1962,6 +2026,20 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPickupSlot2(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PickupSlot3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPickupSlot3(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CastUltimate" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCastUltimate(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

@@ -25,6 +25,11 @@ public class BounceProjectile : MonoBehaviour
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
     }
 
+    public void SetExtraBounces(int extraBounces)
+    {
+        bounces += extraBounces;
+    }
+
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (!canDamageCaster && caster != null)
@@ -45,7 +50,14 @@ public class BounceProjectile : MonoBehaviour
             {
                 dmg.TakeDamage(damage);
             }
+
+            SpellCaster Spellcaster = caster.GetComponent<SpellCaster>();
+            if (Spellcaster != null)
+            {
+                Spellcaster.AddUltimateEnergy(damage);
+            }
         }
+
 
         direction = Vector2.Reflect(direction, collision.contacts[0].normal);
 

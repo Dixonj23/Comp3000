@@ -131,6 +131,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "PickupSlot3",
+                    "type": "Button",
+                    "id": "f845f0f8-de9c-470a-b94c-349208f104ab",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "CastUltimate",
+                    "type": "Button",
+                    "id": "a238159f-94b0-47dd-a794-3cb075c7c079",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -582,6 +600,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "PickupSlot2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2094a361-5430-4082-a076-0d7a142647cb",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PickupSlot3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "425147ed-be3a-48a5-b0c9-2db4083356df",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CastUltimate",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

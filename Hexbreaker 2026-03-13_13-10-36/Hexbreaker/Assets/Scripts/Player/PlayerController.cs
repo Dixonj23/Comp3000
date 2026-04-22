@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
 
     private Rigidbody2D rb;
     private PlayerInputActions inputActions;
+    [SerializeField] private PlayerDash dash;
 
     private Vector2 moveInput;
     private Vector2 mousePos;
@@ -49,6 +50,9 @@ public class PlayerController : MonoBehaviour
 
     void HandleMovement()
     {
+        if (dash != null && dash.IsDashing)
+            return;
+
         Vector2 newPos = rb.position + moveInput * moveSpeed * Time.fixedDeltaTime;
         rb.MovePosition(newPos);
     }

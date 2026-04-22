@@ -132,7 +132,7 @@ public class RoomController : MonoBehaviour
             }
         }
 
-        Debug.Log($"{name} rebuilt. aliveEnemies={aliveEnemies}");
+        //Debug.Log($"{name} rebuilt. aliveEnemies={aliveEnemies}");
     }
 
     public void RegisterDoor(DoorController door)
@@ -188,7 +188,7 @@ public class RoomController : MonoBehaviour
     {
         roomCleared = true;
         UnlockRoom();
-        Debug.Log($"{name} cleared!");
+        //Debug.Log($"{name} cleared!");
     }
 
     private void LockRoom()
@@ -232,7 +232,7 @@ public class RoomController : MonoBehaviour
         {
             if (!IsPlayerInsideRoom())
             {
-                Debug.LogWarning($"{name}: player not inside while locked, resetting room.");
+                //Debug.LogWarning($"{name}: player not inside while locked, resetting room.");
                 FailsafeResetRoom();
                 yield break;
             }

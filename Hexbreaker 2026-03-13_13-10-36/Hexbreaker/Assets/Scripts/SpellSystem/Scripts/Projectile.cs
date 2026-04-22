@@ -42,7 +42,15 @@ public class Projectile : MonoBehaviour
             {
                 dmg.TakeDamage(damage);
             }
+
+            SpellCaster Spellcaster = caster.GetComponent<SpellCaster>();
+            if (Spellcaster != null)
+            {
+                Spellcaster.AddUltimateEnergy(damage);
+            }
         }
+
+        
 
         Destroy(gameObject);
     }

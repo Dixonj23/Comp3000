@@ -1,5 +1,4 @@
 using TMPro;
-using Unity.AppUI.UI;
 using UnityEngine;
 
 public class SpellPickup : MonoBehaviour
@@ -8,7 +7,7 @@ public class SpellPickup : MonoBehaviour
     public SpellData spell;
 
     [Header("Display")]
-    [SerializeField] private TextMeshProUGUI worldLabel;
+    [SerializeField] private TMP_Text worldLabel;
     [SerializeField] private GameObject promptObject;
 
     private void Start()
