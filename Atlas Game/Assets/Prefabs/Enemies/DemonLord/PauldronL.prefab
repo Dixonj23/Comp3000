@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1491251401955088032}
   - component: {fileID: 4110606839747102712}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PauldronL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72,7 +72,7 @@ GameObject:
   - component: {fileID: 5138324542716028043}
   - component: {fileID: 891509552383275400}
   - component: {fileID: 6279701101185038962}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: pauldron
   m_TagString: Untagged
   m_Icon: {fileID: 0}

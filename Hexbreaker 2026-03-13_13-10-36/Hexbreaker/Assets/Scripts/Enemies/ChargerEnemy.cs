@@ -22,10 +22,22 @@ public class ChargerEnemy : EnemyBase
     [SerializeField] private Color normalColor = Color.yellow;
     [SerializeField] private Color dangerColor = Color.red;
 
+    [Header("Animation")]
+    [SerializeField] private ChargerAnimationController animationController;
+
     private ChargerState currentState = ChargerState.Idle;
 
     private Vector2 chargeDirection;
     private Vector2 chargeTarget;
+    private Coroutine stateRoutine;
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        if (animationController == null)
+            animationController = GetComponentInChildren<ChargerAnimationController>();
+    }
 
     protected override void Update()
     {
@@ -34,31 +46,53 @@ public class ChargerEnemy : EnemyBase
         switch (currentState)
         {
             case ChargerState.Idle:
-
-                if (CanSeePlayer())
                 {
-                    StartCoroutine(Windup());
-                }
+                    if (CanSeePlayer())
+                    {
+                        Vector2 dir = DirectionToPlayer();
 
-                break;
+                        if (animationController != null)
+                            animationController.UpdateAnimation(false, dir);
+
+                        if (stateRoutine == null)
+                            stateRoutine = StartCoroutine(Windup());
+                    }
+                    break;
+                }
 
             case ChargerState.Windup:
-
-                if (CanSeePlayer())
                 {
-                    RotateTowards(DirectionToPlayer());
+                    if (CanSeePlayer())
+                    {
+                        Vector2 dir = DirectionToPlayer();
+
+                        if (animationController != null)
+                            animationController.UpdateAnimation(false, dir);
+                    }
+                    break;
                 }
 
-                break;
+            case ChargerState.Charging:
+                {
+                    if (animationController != null)
+                        animationController.UpdateAnimation(true, chargeDirection);
+                    break;
+                }
+
+            case ChargerState.Recover:
+                {
+                    if (animationController != null)
+                        animationController.UpdateAnimation(false, chargeDirection);
+                    break;
+                }
         }
     }
 
-    IEnumerator Windup()
+    private IEnumerator Windup()
     {
         currentState = ChargerState.Windup;
 
         float timer = 0f;
-
         warningLine.enabled = true;
 
         while (timer < windupTime)
@@ -67,37 +101,33 @@ public class ChargerEnemy : EnemyBase
             {
                 warningLine.enabled = false;
                 currentState = ChargerState.Idle;
+                stateRoutine = null;
                 yield break;
             }
 
-            chargeDirection = DirectionToPlayer();
+            chargeDirection = DirectionToPlayer().normalized;
             chargeTarget = (Vector2)transform.position + chargeDirection * chargeDistance;
+
+            if (animationController != null)
+                animationController.UpdateAnimation(false, chargeDirection);
 
             warningLine.SetPosition(0, transform.position);
             warningLine.SetPosition(1, chargeTarget);
 
             float progress = timer / windupTime;
-
-            if (progress > 0.7f)
-                SetLineColor(dangerColor);
-            else
-                SetLineColor(normalColor);
+            SetLineColor(progress > 0.7f ? dangerColor : normalColor);
 
             timer += Time.deltaTime;
             yield return null;
         }
 
         warningLine.enabled = false;
-
-        StartCoroutine(Charge());
+        stateRoutine = StartCoroutine(Charge());
     }
 
-    IEnumerator Charge()
+    private IEnumerator Charge()
     {
         currentState = ChargerState.Charging;
-
-        float angle = Mathf.Atan2(chargeDirection.y, chargeDirection.x) * Mathf.Rad2Deg;
-        rb.MoveRotation(angle);
 
         while (Vector2.Distance(rb.position, chargeTarget) > 0.1f)
         {
@@ -109,21 +139,28 @@ public class ChargerEnemy : EnemyBase
 
             rb.MovePosition(newPos);
 
+            if (animationController != null)
+                animationController.UpdateAnimation(true, chargeDirection);
+
             yield return null;
         }
 
-        StartCoroutine(Recover());
+        stateRoutine = StartCoroutine(Recover());
     }
 
-    IEnumerator Recover()
+    private IEnumerator Recover()
     {
         currentState = ChargerState.Recover;
 
         rb.linearVelocity = Vector2.zero;
 
+        if (animationController != null)
+            animationController.UpdateAnimation(false, chargeDirection);
+
         yield return new WaitForSeconds(recoveryTime);
 
         currentState = ChargerState.Idle;
+        stateRoutine = null;
     }
 
     private void SetLineColor(Color color)
@@ -139,7 +176,8 @@ public class ChargerEnemy : EnemyBase
         if (currentState == ChargerState.Charging)
         {
             StopAllCoroutines();
-            StartCoroutine(Recover());
+            warningLine.enabled = false;
+            stateRoutine = StartCoroutine(Recover());
         }
     }
 }

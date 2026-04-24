@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5907330940676858672}
   - component: {fileID: 170929600220110182}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Ring4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72,7 +72,7 @@ GameObject:
   - component: {fileID: 4035774458088705795}
   - component: {fileID: 2039286728280987417}
   - component: {fileID: 4428955145749372743}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3173804651492326933}
   - component: {fileID: 639497582314324309}
   - component: {fileID: 7520231935019007036}
+  - component: {fileID: 4384298000827999010}
   - component: {fileID: 588860174182624845}
   - component: {fileID: 7026693729884548711}
   m_Layer: 0
@@ -153,6 +154,20 @@ MonoBehaviour:
   warningLine: {fileID: 588860174182624845}
   normalColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   dangerColor: {r: 0.8679245, g: 0.8679245, b: 0.8679245, a: 0}
+  animationController: {fileID: 4384298000827999010}
+--- !u!114 &4384298000827999010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133670139204238456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cf5487f60d9ccf46a6b71abede5bfae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChargerAnimationController
+  animator: {fileID: 8981601678179579906}
 --- !u!120 &588860174182624845
 LineRenderer:
   serializedVersion: 3

@@ -3,6 +3,22 @@
   "WorkspaceRootPath": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\enemies\\chargerenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemies\\chargerenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\base\\hitreaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\base\\hitreaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\hexbreaker 2026-03-13_13-10-36\\hexbreaker\\assets\\scripts\\enemies\\chargeranimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemies\\chargeranimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\hexbreaker 2026-03-13_13-10-36\\hexbreaker\\assets\\scripts\\player\\playeranimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\playeranimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\spellsystem\\scripts\\spellcaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spellsystem\\scripts\\spellcaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -35,15 +51,11 @@
       "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spellsystem\\scripts\\spelldata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\hexbreaker 2026-03-13_13-10-36\\hexbreaker\\assets\\scripts\\player\\playerdash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\player\\playerdash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\playerdash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\base\\hitreaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\base\\hitreaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|c:\\users\\magpi\\comp3000\\hexbreaker 2026-03-13_13-10-36\\hexbreaker\\assets\\scripts\\base\\health.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\base\\health.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\base\\health.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -79,16 +91,8 @@
       "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\map\\rooms\\dungeonroom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\player\\playeranimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\playeranimationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\map\\doors\\doorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\map\\doors\\doorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\enemies\\chargerenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemies\\chargerenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{03F6C6BB-D64E-A67E-4F25-227DC1B02DEA}|Assembly-CSharp.csproj|C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\assets\\scripts\\enemies\\enemybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -102,11 +106,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 21,
+          "SelectedChildIndex": 15,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 2,
+              "Title": "ChargerAnimationController.cs",
+              "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Enemies\\ChargerAnimationController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Enemies\\ChargerAnimationController.cs",
+              "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Enemies\\ChargerAnimationController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Enemies\\ChargerAnimationController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-23T14:47:31.967Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "PlayerDash.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Player\\PlayerDash.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\PlayerDash.cs",
@@ -114,12 +131,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Player\\PlayerDash.cs",
               "ViewState": "AgIAAFAAAAAAAAAAAAAuwGsAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-22T15:55:02.341Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-22T15:55:02.341Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "GraphicEditor.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Library\\PackageCache\\com.unity.ugui@bb329a87fcdc\\Editor\\UGUI\\UI\\GraphicEditor.cs",
               "RelativeDocumentMoniker": "Library\\PackageCache\\com.unity.ugui@bb329a87fcdc\\Editor\\UGUI\\UI\\GraphicEditor.cs",
@@ -132,7 +148,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "PlayerHUD.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\UI\\PlayerHUD.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\PlayerHUD.cs",
@@ -140,12 +156,11 @@
               "RelativeToolTip": "Assets\\Scripts\\UI\\PlayerHUD.cs",
               "ViewState": "AgIAAF4AAAAAAAAAAAAQwGgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-22T14:14:03.637Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-22T14:14:03.637Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 9,
               "Title": "SpellSlotsUI.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\UI\\SpellSlotsUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\SpellSlotsUI.cs",
@@ -153,12 +168,11 @@
               "RelativeToolTip": "Assets\\Scripts\\UI\\SpellSlotsUI.cs",
               "ViewState": "AgIAAAsAAAAAAAAAAAAQwBMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-22T14:12:13.386Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-22T14:12:13.386Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 17,
               "Title": "HeartUI.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\UI\\HeartUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\HeartUI.cs",
@@ -170,7 +184,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 19,
               "Title": "DeathEffect.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Base\\DeathEffect.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Base\\DeathEffect.cs",
@@ -182,7 +196,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 1,
               "Title": "HitReaction.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Base\\HitReaction.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Base\\HitReaction.cs",
@@ -195,7 +209,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 10,
               "Title": "SpellPickup.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\Scripts\\SpellPickup.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\Scripts\\SpellPickup.cs",
@@ -203,12 +217,11 @@
               "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\Scripts\\SpellPickup.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAABJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-17T17:09:44.622Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-17T17:09:44.622Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
               "Title": "EnemySpellcaster.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Enemies\\EnemySpellcaster.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Enemies\\EnemySpellcaster.cs",
@@ -220,7 +233,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 21,
               "Title": "DungeonRoom.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\Rooms\\DungeonRoom.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Map\\Rooms\\DungeonRoom.cs",
@@ -232,7 +245,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 15,
               "Title": "RoomController.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\Rooms\\RoomController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Map\\Rooms\\RoomController.cs",
@@ -244,7 +257,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 22,
               "Title": "DoorController.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\Doors\\DoorController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Map\\Doors\\DoorController.cs",
@@ -256,7 +269,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "Health.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Base\\Health.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Base\\Health.cs",
@@ -264,12 +277,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Base\\Health.cs",
               "ViewState": "AgIAACsAAAAAAAAAAAAYwDcAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-15T15:26:30.419Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-15T15:26:30.419Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 20,
               "Title": "RoomFirstDungeonGenerator.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Map\\RoomFirstDungeonGenerator.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Map\\RoomFirstDungeonGenerator.cs",
@@ -281,19 +293,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 0,
               "Title": "ChargerEnemy.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Enemies\\ChargerEnemy.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Enemies\\ChargerEnemy.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Enemies\\ChargerEnemy.cs",
               "RelativeToolTip": "Assets\\Scripts\\Enemies\\ChargerEnemy.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAswKwAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-15T14:18:50.436Z"
+              "WhenOpened": "2026-04-15T14:18:50.436Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 14,
               "Title": "PlayerController.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Player\\PlayerController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\PlayerController.cs",
@@ -301,24 +314,24 @@
               "RelativeToolTip": "Assets\\Scripts\\Player\\PlayerController.cs",
               "ViewState": "AgIAACMAAAAAAAAAAAAIwDIAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-14T18:36:25.841Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-14T18:36:25.841Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 3,
               "Title": "PlayerAnimationController.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Player\\PlayerAnimationController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\PlayerAnimationController.cs",
               "ToolTip": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Player\\PlayerAnimationController.cs",
               "RelativeToolTip": "Assets\\Scripts\\Player\\PlayerAnimationController.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAApwCAAAAA7AAAAAAAAAA==",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAcwBcAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-14T18:07:18.143Z"
+              "WhenOpened": "2026-04-14T18:07:18.143Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "ExplosiveProjectile.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\Scripts\\ExplosiveProjectile.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\Scripts\\ExplosiveProjectile.cs",
@@ -326,12 +339,11 @@
               "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\Scripts\\ExplosiveProjectile.cs",
               "ViewState": "AgIAAEwAAAAAAAAAAAAcwGcAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T13:35:51.642Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T13:35:51.642Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "BounceProjectile.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\Scripts\\BounceProjectile.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\Scripts\\BounceProjectile.cs",
@@ -339,12 +351,11 @@
               "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\Scripts\\BounceProjectile.cs",
               "ViewState": "AgIAABsAAAAAAAAAAAAowDMAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T13:22:43.063Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T13:22:43.063Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "Projectile.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\Scripts\\Projectile.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\Scripts\\Projectile.cs",
@@ -352,12 +363,11 @@
               "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\Scripts\\Projectile.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAQwCcAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T13:30:41.529Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T13:30:41.529Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 11,
               "Title": "SpellData.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\Scripts\\SpellData.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\Scripts\\SpellData.cs",
@@ -365,12 +375,11 @@
               "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\Scripts\\SpellData.cs",
               "ViewState": "AgIAAEYAAAAAAAAAAAAswEsAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T13:29:48.19Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T13:29:48.19Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "SpellCaster.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\SpellSystem\\Scripts\\SpellCaster.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\SpellSystem\\Scripts\\SpellCaster.cs",
@@ -378,12 +387,11 @@
               "RelativeToolTip": "Assets\\Scripts\\SpellSystem\\Scripts\\SpellCaster.cs",
               "ViewState": "AgIAAPABAAAAAAAAAAAqwP8BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T13:26:17.772Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T13:26:17.772Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 23,
               "Title": "EnemyBase.cs",
               "DocumentMoniker": "C:\\Users\\Magpi\\Comp3000\\Hexbreaker 2026-03-13_13-10-36\\Hexbreaker\\Assets\\Scripts\\Enemies\\EnemyBase.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Enemies\\EnemyBase.cs",

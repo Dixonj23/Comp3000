@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4138623139784538535}
   - component: {fileID: 9139547291034573873}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BracerR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72,7 +72,7 @@ GameObject:
   - component: {fileID: 5843778818398874952}
   - component: {fileID: 2375774323414173257}
   - component: {fileID: 9093911793553917371}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}

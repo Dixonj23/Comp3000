@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6810977143922658810}
   - component: {fileID: 121371738025512112}
   - component: {fileID: 1667804360648350585}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120,7 +120,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2280440138712729540}
   - component: {fileID: 4655503507782326912}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ShoulderR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
