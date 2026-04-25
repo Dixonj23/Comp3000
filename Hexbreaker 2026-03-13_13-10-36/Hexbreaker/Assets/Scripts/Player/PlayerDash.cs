@@ -95,6 +95,22 @@ public class PlayerDash : MonoBehaviour
             yield return null;
         }
 
+        isDashing = false; 
+
+        float slowDownTime = 0.1f; 
+        float slowTimer = 0f;
+
+        Vector2 startVelocity = rb.linearVelocity;
+
+        while (slowTimer < slowDownTime)
+        {
+            float t = slowTimer / slowDownTime;
+            t = t * t; // ease-out
+            rb.linearVelocity = Vector2.Lerp(startVelocity, Vector2.zero, t);
+            slowTimer += Time.deltaTime;
+            yield return null;
+        }
+
         rb.linearVelocity = Vector2.zero;
 
         if (dashTrail != null)
@@ -106,8 +122,6 @@ public class PlayerDash : MonoBehaviour
 
         if (health != null)
             health.SetInvulnerable(false);
-
-        isDashing = false;
 
         yield return new WaitForSeconds(dashCooldown);
 

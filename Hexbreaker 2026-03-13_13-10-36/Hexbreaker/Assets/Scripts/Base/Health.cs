@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public interface IDamageable
 {
@@ -15,6 +16,14 @@ public class Health : MonoBehaviour, IDamageable
 
     private HitReaction hitReaction;
     private DeathEffect deathEffect;
+
+    [Header("Drops On Death")]
+    [SerializeField] private bool dropCoinsOnDeath = false;
+    [SerializeField] private GameObject coinPrefab;
+    [SerializeField] private int minCoinsDropped = 1;
+    [SerializeField] private int maxCoinsDropped = 3;
+    [SerializeField] private float coinScatterRadius = 0.5f;
+    [SerializeField] private bool dropPlayerCurrentCoins = false;
 
     public float MaxHealth => maxHealth;
     public float CurrentHealth => currentHealth;
@@ -92,12 +101,43 @@ public class Health : MonoBehaviour, IDamageable
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
+    private void DropCoins()
+    {
+        if (!dropCoinsOnDeath || coinPrefab == null)
+            return;
+
+        int coinAmount;
+
+        if (dropPlayerCurrentCoins && CoinManager.Instance != null)
+        {
+            coinAmount = CoinManager.Instance.CurrentCoins;
+            CoinManager.Instance.RemoveCoins(coinAmount);
+        }
+        else
+        {
+            coinAmount = Random.Range(minCoinsDropped, maxCoinsDropped + 1);
+        }
+
+        for (int i = 0; i < coinAmount; i++)
+        {
+            Vector2 offset = Random.insideUnitCircle * coinScatterRadius;
+
+            Instantiate(
+                coinPrefab,
+                (Vector2)transform.position + offset,
+                Quaternion.identity
+            );
+        }
+    }
+
     private void Die()
     {
         if (isDead)
             return;
 
         isDead = true;
+
+        DropCoins();
 
         OnDeath?.Invoke(this);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);

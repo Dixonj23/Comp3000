@@ -147,6 +147,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 80
+  dropCoinsOnDeath: 1
+  coinPrefab: {fileID: 100000, guid: c9407d749c728c6488cb45694872db38, type: 3}
+  minCoinsDropped: 1
+  maxCoinsDropped: 3
+  coinScatterRadius: 0.5
+  dropPlayerCurrentCoins: 0
 --- !u!114 &3436717963645833173
 MonoBehaviour:
   m_ObjectHideFlags: 0
