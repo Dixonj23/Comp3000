@@ -15,9 +15,15 @@ public class InjuryEffects : MonoBehaviour
     InputManager input;
     public Rigidbody rb;
 
-    public bool legsDestroyed;
+    public bool leftLegDestroyed;
+    public bool rightLegDestroyed;
+
+    public bool legsDestroyed => leftLegDestroyed && rightLegDestroyed;
+
     public bool leftArmDestroyed;
     public bool rightArmDestroyed;
+
+    public bool armsDestroyed => leftArmDestroyed && rightArmDestroyed;
 
     private void Start()
     {
@@ -55,40 +61,20 @@ public class InjuryEffects : MonoBehaviour
         switch (id)
         {
             case "LeftLegUpper":
-                if (stage == DamageStage.Destroyed)
-                {
-                    legsDestroyed = true;
-                }
-                break;
             case "LeftLegLower":
-                if (stage == DamageStage.Destroyed)
-                {
-                    legsDestroyed = true;
-                }
-                break;
             case "LeftFoot":
                 if (stage == DamageStage.Destroyed)
                 {
-                    legsDestroyed = true;
+                    leftLegDestroyed = true;
                 }
                 break;
 
             case "RightLegUpper":
-                if (stage == DamageStage.Destroyed)
-                {
-                    legsDestroyed = true;
-                }
-                break;
             case "RightLegLower":
-                if (stage == DamageStage.Destroyed)
-                {
-                    legsDestroyed = true;
-                }
-                break;
             case "RightFoot":
                 if (stage == DamageStage.Destroyed)
                 {
-                    legsDestroyed = true;
+                    rightLegDestroyed = true;
                 }
                 break;
 

@@ -18,6 +18,10 @@ public class EnemyCombatController : MonoBehaviour
     float nextActionTime;
     public Vector2 reactionDelayRange = new Vector2(0.15f, 0.35f);
 
+    [Header("Boss / Stage Modifiers")]
+    public float aggressionMultiplier = 1f;
+    public float reactionSpeedMultiplier = 1f;
+
     void Awake()
     {
         brain = GetComponent<EnemyBrain>();
@@ -49,7 +53,10 @@ public class EnemyCombatController : MonoBehaviour
 
     IEnumerator DelayedAction()
     {
-        yield return new WaitForSeconds(Random.Range(reactionDelayRange.x, reactionDelayRange.y));
+        float delay = Random.Range(reactionDelayRange.x, reactionDelayRange.y);
+        delay /= Mathf.Max(0.01f, reactionSpeedMultiplier);
+
+        yield return new WaitForSeconds(delay);
 
         ExecuteStateAction();
         pendingReaction = false;
@@ -57,7 +64,9 @@ public class EnemyCombatController : MonoBehaviour
 
     void ExecuteStateAction()
     {
-        if (Random.value < 0.15f)
+        float hesitationChance = 0.15f / Mathf.Max(0.01f, aggressionMultiplier);
+
+        if (Random.value < hesitationChance)
             return;
 
         switch (brain.CurrentState)
@@ -105,7 +114,10 @@ public class EnemyCombatController : MonoBehaviour
 
         intentResolver.InjectIntent(intent);
 
-        nextActionTime = Time.time + Random.Range(actionCooldownRange.x, actionCooldownRange.y);
+        float cooldown = Random.Range(actionCooldownRange.x, actionCooldownRange.y);
+        cooldown /= Mathf.Max(0.01f, aggressionMultiplier);
+
+        nextActionTime = Time.time + cooldown;
     }
 
     bool ShouldAdjustForAttack()
@@ -175,7 +187,9 @@ public class EnemyCombatController : MonoBehaviour
                 dir = sideDot > 0 ? AttackDirection.Right : AttackDirection.Left;
         }
 
-        //restrict attack direction when injured
+        intent.direction = dir;
+
+        // restrict attack direction when injured
         if (injury != null)
         {
             if (intent.direction == AttackDirection.Left && injury.leftArmDestroyed)
@@ -184,11 +198,7 @@ public class EnemyCombatController : MonoBehaviour
             if (intent.direction == AttackDirection.Right && injury.rightArmDestroyed)
                 intent.direction = AttackDirection.Left;
         }
-        else
-        {
-            intent.direction = dir;
-        }
-            
+
 
         intent.limbBias = LimbBias.Any;
 
@@ -235,5 +245,20 @@ public class EnemyCombatController : MonoBehaviour
         dodgeController.TriggerAIDodge();
 
         nextActionTime = Time.time + 0.6f;
+    }
+
+    public void SetAggressionMultiplier(float value)
+    {
+        aggressionMultiplier = Mathf.Max(0.01f, value);
+    }
+
+    public void SetReactionSpeedMultiplier(float value)
+    {
+        reactionSpeedMultiplier = Mathf.Max(0.01f, value);
+    }
+
+    public void SetActionCooldownRange(Vector2 newRange)
+    {
+        actionCooldownRange = newRange;
     }
 }

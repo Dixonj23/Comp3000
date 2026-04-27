@@ -153,4 +153,17 @@ public class LimbDropSystem : MonoBehaviour
         }
     }
 
+    public void RemoveSection(string sectionId)
+    {
+        RemoveSectionRecursive(sectionId);
+    }
+
+    public void RemoveSections(params string[] sectionIds)
+    {
+        foreach (string id in sectionIds)
+        {
+            RemoveSectionRecursive(id);
+        }
+    }
+
 }
