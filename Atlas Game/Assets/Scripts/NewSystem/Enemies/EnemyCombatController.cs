@@ -21,6 +21,7 @@ public class EnemyCombatController : MonoBehaviour
     [Header("Boss / Stage Modifiers")]
     public float aggressionMultiplier = 1f;
     public float reactionSpeedMultiplier = 1f;
+    public bool allowDodging = true;
 
     void Awake()
     {
@@ -226,6 +227,9 @@ public class EnemyCombatController : MonoBehaviour
 
     void TryDodge()
     {
+        if (!allowDodging)
+            return;
+
         if (dodgeController == null)
             return;
 
@@ -235,7 +239,6 @@ public class EnemyCombatController : MonoBehaviour
         if (injury != null && injury.legsDestroyed)
             return;
 
-        //stop blocking before dodge
         if (defensiveController != null &&
             defensiveController.CurrentState == DefenseState.Blocking)
         {
@@ -245,6 +248,11 @@ public class EnemyCombatController : MonoBehaviour
         dodgeController.TriggerAIDodge();
 
         nextActionTime = Time.time + 0.6f;
+    }
+
+    public void SetDodgingAllowed(bool value)
+    {
+        allowDodging = value;
     }
 
     public void SetAggressionMultiplier(float value)

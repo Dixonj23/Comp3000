@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public enum DamageStage { 
     Healthy, 
@@ -144,10 +145,12 @@ public class BodyHealth : MonoBehaviour
             if (!t) continue;
 
             // Display text above the collider/bone
-            UnityEditor.Handles.Label(
+            #if UNITY_EDITOR
+            Handles.Label(
                 t.position + Vector3.up * 0.1f,
                 $"{sectionId}\nHP: {state.health}\n{state.stage}"
             );
+            #endif
         }
     }
 

@@ -298,15 +298,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721382455973349419}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.020613706, z: -0, w: -0.9997875}
-  m_LocalPosition: {x: -5.97, y: 0.709, z: 1.07}
+  m_LocalRotation: {x: -0, y: 0.9990467, z: -0, w: -0.043655764}
+  m_LocalPosition: {x: 12.68203, y: 0.0000009536743, z: 8.8923}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5898968297183681901}
   - {fileID: 5359988624826229631}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -362.362, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -534.996, z: 0}
 --- !u!54 &5940961314198879843
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -373,9 +373,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rb: {fileID: 5940961314198879843}
-  legsDestroyed: 0
+  leftLegDestroyed: 0
+  rightLegDestroyed: 0
   leftArmDestroyed: 0
   rightArmDestroyed: 0
+  hipsDestroyed: 0
 --- !u!114 &5720188799788998309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423,6 +425,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 437a1a60cb1cc8d47befa01476d2bf16, type: 2}
   - {fileID: 11400000, guid: 4822e6f94598680449dc5bf64c5cb851, type: 2}
   - {fileID: 11400000, guid: e88bda59892aee544b729bac2176fec6, type: 2}
+  stage1Attacks: []
+  stage2Attacks: []
+  stage3Attacks: []
 --- !u!114 &7283137824071469489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -571,6 +576,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   actionCooldownRange: {x: 0.7, y: 1.1}
   reactionDelayRange: {x: 0.15, y: 0.35}
+  aggressionMultiplier: 1
+  reactionSpeedMultiplier: 1
+  allowDodging: 1
 --- !u!114 &8935340819150143456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -586,47 +594,62 @@ MonoBehaviour:
   bodyHealth: {fileID: 3996387858076315518}
   entries:
   - sectionId: LeftArm
-    attachedMeshes: []
-    dropPrefab: {fileID: 347679692640032314, guid: e212df4a4f211eb459c217ecb2dec965, type: 3}
+    attachedMeshes:
+    - {fileID: 1101000519639155593}
+    sectionObject: {fileID: 3556885487098266356}
+    dropPrefabs:
+    - {fileID: 347679692640032314, guid: e212df4a4f211eb459c217ecb2dec965, type: 3}
     spawnPoint: {fileID: 1778979308779809044}
-    sectionObject: {fileID: 0}
     childSections:
     - LeftForeArm
     - LeftHand
   - sectionId: LeftForeArm
-    attachedMeshes: []
-    dropPrefab: {fileID: 3221849460674895309, guid: 29630e5b3fb0b9a429f600763a901397, type: 3}
+    attachedMeshes:
+    - {fileID: 6006220116895123988}
+    sectionObject: {fileID: 5574304339318816337}
+    dropPrefabs:
+    - {fileID: 3221849460674895309, guid: 29630e5b3fb0b9a429f600763a901397, type: 3}
     spawnPoint: {fileID: 7964089516152014749}
-    sectionObject: {fileID: 0}
     childSections:
     - LeftHand
   - sectionId: LeftHand
-    attachedMeshes: []
-    dropPrefab: {fileID: 3993411776671116749, guid: 03d56192769cc9a4aaf88bea4a1bb4d6, type: 3}
+    attachedMeshes:
+    - {fileID: 5163692657070302921}
+    sectionObject: {fileID: 9009276987286848902}
+    dropPrefabs:
+    - {fileID: 3993411776671116749, guid: 03d56192769cc9a4aaf88bea4a1bb4d6, type: 3}
     spawnPoint: {fileID: 7715054187985726340}
-    sectionObject: {fileID: 0}
     childSections: []
   - sectionId: RightArm
-    attachedMeshes: []
-    dropPrefab: {fileID: 558063801085988299, guid: 125d114849a6ddd4899d89233fbe8472, type: 3}
+    attachedMeshes:
+    - {fileID: 863821755293854099}
+    sectionObject: {fileID: 8259422043678963104}
+    dropPrefabs:
+    - {fileID: 558063801085988299, guid: 125d114849a6ddd4899d89233fbe8472, type: 3}
     spawnPoint: {fileID: 5166008905744828466}
-    sectionObject: {fileID: 0}
     childSections:
     - RightForeArm
     - RightHand
   - sectionId: RightForeArm
-    attachedMeshes: []
-    dropPrefab: {fileID: 6507223083911413582, guid: 6a5f2ae0eeec15b48a99190985a73bdd, type: 3}
+    attachedMeshes:
+    - {fileID: 2438354322539880306}
+    sectionObject: {fileID: 8596240843656415048}
+    dropPrefabs:
+    - {fileID: 6507223083911413582, guid: 6a5f2ae0eeec15b48a99190985a73bdd, type: 3}
     spawnPoint: {fileID: 5731751007202398089}
-    sectionObject: {fileID: 0}
     childSections:
     - RightHand
   - sectionId: RightHand
-    attachedMeshes: []
-    dropPrefab: {fileID: 7679803131075020477, guid: de9439518f26e984e87523baf91f27a4, type: 3}
+    attachedMeshes:
+    - {fileID: 2473066111515409648}
+    sectionObject: {fileID: 832031400334356714}
+    dropPrefabs:
+    - {fileID: 7679803131075020477, guid: de9439518f26e984e87523baf91f27a4, type: 3}
     spawnPoint: {fileID: 3831416358439646364}
-    sectionObject: {fileID: 0}
     childSections: []
+  forwardImpulse: 1.5
+  upwardImpulse: 1.25
+  torqueImpulse: 2
 --- !u!1 &786572888963903798
 GameObject:
   m_ObjectHideFlags: 0

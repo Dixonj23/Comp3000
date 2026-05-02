@@ -1,7 +1,4 @@
-using System.Collections;
 using UnityEngine;
-using static UnityEditorInternal.VersionControl.ListControl;
-using static UnityEngine.Rendering.CoreUtils;
 
 public class InjuryEffects : MonoBehaviour
 {
@@ -24,6 +21,8 @@ public class InjuryEffects : MonoBehaviour
     public bool rightArmDestroyed;
 
     public bool armsDestroyed => leftArmDestroyed && rightArmDestroyed;
+
+    public bool hipsDestroyed;
 
     private void Start()
     {
@@ -129,6 +128,11 @@ public class InjuryEffects : MonoBehaviour
                         Die();
                     }
                 }
+                break;
+
+            case "Hips":
+                if (stage == DamageStage.Destroyed)
+                    hipsDestroyed = true;
                 break;
 
 

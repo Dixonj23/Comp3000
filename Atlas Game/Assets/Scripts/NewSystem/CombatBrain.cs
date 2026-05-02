@@ -28,6 +28,13 @@ public class CombatBrain : MonoBehaviour
     [SerializeField] bool isPlayerControlled = false;
     [SerializeField] Transform orientation;
 
+    [Header("Attack Collision")]
+    [SerializeField] LayerMask attackMovementCollisionMask;
+    [SerializeField] float attackMoveCheckRadius = 0.4f;
+    [SerializeField] float attackMovePadding = 0.15f;
+    [SerializeField] CapsuleCollider bodyCollider;
+    [SerializeField] Rigidbody rb;
+
     void Awake()
     {
         intentResolver = GetComponent<CombatIntentResolver>();
@@ -36,6 +43,11 @@ public class CombatBrain : MonoBehaviour
         hitboxes = GetComponentsInChildren<Hitbox>(true);
         input = GetComponent<InputManager>();
         defensiveController = GetComponent<DefensiveController>();
+
+        rb = GetComponent<Rigidbody>();
+
+        if (bodyCollider == null)
+            bodyCollider = GetComponentInChildren<CapsuleCollider>();
     }
 
     void Update()
@@ -119,25 +131,71 @@ public class CombatBrain : MonoBehaviour
         EndAttack();
     }
 
+    bool TryGetSafeMove(Vector3 direction, float distance, out Vector3 safeMove)
+    {
+        safeMove = Vector3.zero;
+
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.001f)
+            return false;
+
+        direction.Normalize();
+
+        Vector3 start = bodyCollider != null
+            ? bodyCollider.bounds.center
+            : transform.position + Vector3.up;
+
+        if (Physics.SphereCast(
+            start,
+            attackMoveCheckRadius,
+            direction,
+            out RaycastHit hit,
+            distance + attackMovePadding,
+            attackMovementCollisionMask,
+            QueryTriggerInteraction.Ignore))
+        {
+            float allowedDistance = Mathf.Max(hit.distance - attackMovePadding, 0f);
+
+            if (allowedDistance <= 0.01f)
+                return false;
+
+            safeMove = direction * allowedDistance;
+            return true;
+        }
+
+        safeMove = direction * distance;
+        return true;
+    }
+
     void ApplyAttackMovement()
     {
-
-
-        if (currentExecution == null) return;
+        if (currentExecution == null)
+            return;
 
         var attack = currentExecution.attack;
-
-        float t = attackTimer / attack.attackDuration;
 
         if (attackTimer > attack.attackDuration * 0.4f)
             return;
 
-        Vector3 move =
+        Vector3 moveDirection =
             orientation.forward * attack.forwardMovement +
             orientation.right * attack.lateralMovement;
 
-        // Apply movement
-        transform.position += move * 4 * Time.deltaTime;
+        moveDirection.y = 0f;
+
+        if (moveDirection.sqrMagnitude < 0.001f)
+            return;
+
+        float stepDistance = moveDirection.magnitude * 4f * Time.deltaTime;
+
+        if (!TryGetSafeMove(moveDirection.normalized, stepDistance, out Vector3 safeMove))
+            return;
+
+        if (rb != null)
+            rb.MovePosition(rb.position + safeMove);
+        else
+            transform.position += safeMove;
     }
 
     void HandleAttackAdjustment()
@@ -166,10 +224,16 @@ public class CombatBrain : MonoBehaviour
         float distFactor = Mathf.Clamp01(perception.DistanceToPlayer / perception.attackRange);
         float forwardBias = Vector3.Dot(move, transform.forward) > 0 ? 0.7f : 1f;
 
-        rb.MovePosition(
-            rb.position +
-            move * attackAdjustSpeed * forwardBias * (0.6f + distFactor)  * Time.deltaTime
-        );
+        float stepDistance =
+            attackAdjustSpeed *
+            forwardBias *
+            (0.6f + distFactor) *
+            Time.deltaTime;
+
+        if (TryGetSafeMove(move, stepDistance, out Vector3 safeMove))
+        {
+            rb.MovePosition(rb.position + safeMove);
+        }
 
         UpdateAdjustmentAnimator(move);
     }

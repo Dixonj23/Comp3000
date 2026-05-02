@@ -29,17 +29,15 @@ public class BossStageController : MonoBehaviour
     [SerializeField]
     string[] stage2SectionsToRemove =
     {
-        "Helmet",
-        "ChestArmour",
-        "LeftShoulderArmour",
-        "RightShoulderArmour",
-        "LeftGauntlet",
-        "RightGauntlet",
-        "Weapon"
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm"
     };
 
     bool stage2Triggered;
     bool stage3Triggered;
+    bool defeated = false;
 
     void Awake()
     {
@@ -57,6 +55,7 @@ public class BossStageController : MonoBehaviour
 
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
+
     }
 
     void Start()
@@ -79,6 +78,11 @@ public class BossStageController : MonoBehaviour
         if (stage2Triggered && !stage3Triggered && ShouldEnterStage3())
         {
             EnterStage3();
+        }
+
+        if (currentStage == BossStage.Stage3_LastStand && ShouldDieFromHipBreak() && defeated != true)
+        {
+            DieFromHipBreak();
         }
     }
 
@@ -104,12 +108,31 @@ public class BossStageController : MonoBehaviour
         return false;
     }
 
+    bool ShouldDieFromHipBreak()
+    {
+        return injuryEffects != null && injuryEffects.hipsDestroyed;
+    }
+
+    void DieFromHipBreak()
+    {
+        Debug.Log($"{name} died because hips were destroyed in Stage 3.");
+
+        defeated = true;
+
+        if (limbDropSystem != null)
+            limbDropSystem.RemoveSections("Hammer");
+
+        injuryEffects.Die();
+    }
+
     void EnterStage1()
     {
         currentStage = BossStage.Stage1_Armoured;
 
         if (attackDatabase != null)
             attackDatabase.SetBossStage(1);
+
+        combatController.SetDodgingAllowed(false);
 
         if (combatController != null)
         {
@@ -129,10 +152,12 @@ public class BossStageController : MonoBehaviour
         if (limbDropSystem != null)
             limbDropSystem.RemoveSections(stage2SectionsToRemove);
 
+        combatController.SetDodgingAllowed(true);
+
         if (combatController != null)
         {
-            combatController.SetAggressionMultiplier(1.6f);
-            combatController.SetReactionSpeedMultiplier(1.35f);
+            combatController.SetAggressionMultiplier(2.0f);
+            combatController.SetReactionSpeedMultiplier(2.0f);
             combatController.SetActionCooldownRange(new Vector2(0.35f, 0.65f));
         }
 
@@ -140,6 +165,9 @@ public class BossStageController : MonoBehaviour
             animator.SetTrigger("EnterFrenzy");
 
         Debug.Log($"{name} entered Stage 2: Frenzy");
+
+        //skip to stage 3 (due to lack of animations in prototype)
+        EnterStage3();
     }
 
     void EnterStage3()
@@ -150,10 +178,12 @@ public class BossStageController : MonoBehaviour
         if (attackDatabase != null)
             attackDatabase.SetBossStage(3);
 
+        combatController.SetDodgingAllowed(true);
+
         if (combatController != null)
         {
-            combatController.SetAggressionMultiplier(2f);
-            combatController.SetReactionSpeedMultiplier(1.6f);
+            combatController.SetAggressionMultiplier(5.0f);
+            combatController.SetReactionSpeedMultiplier(4.0f);
             combatController.SetActionCooldownRange(new Vector2(0.2f, 0.45f));
         }
 
